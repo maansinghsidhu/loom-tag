@@ -128,8 +128,27 @@ class ScanViewModel(
     fun dispatch(action: ScanAction) {
         when (action) {
             is ScanAction.SelectPreset -> selectDemoPreset(action.preset)
-            ScanAction.ReevaluateTier -> reevaluateWithCurrentTier()
-            is ScanAction.SetDemoBench -> handleSetDemoBench(action.useBench)
+            ScanAction.ReevaluateTier -> reevaluateScanTier(viewModelScope, container, localState, savedStateHandle)
+            is ScanAction.SetDemoBench -> {
+                savedStateHandle[KEY_USE_DEMO] = action.useBench
+                savedStateHandle[KEY_STATIC_PREVIEW] = false
+                localState.update {
+                    it.copy(
+                        useDemoBench = action.useBench,
+                        isStaticPreview = false,
+                        isFrozen = false,
+                        previewBitmap = if (action.useBench) it.previewBitmap else null,
+                        contrastBefore = if (action.useBench) it.contrastBefore else 0,
+                        contrastAfter = if (action.useBench) it.contrastAfter else 0,
+                    )
+                }
+                if (action.useBench) {
+                    val preset =
+                        DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
+                            ?: DemoCareBenchCatalog.presets.first()
+                    selectDemoPreset(preset)
+                }
+            }
             ScanAction.CameraUnavailable -> {
                 savedStateHandle[KEY_USE_DEMO] = true
                 savedStateHandle[KEY_STATIC_PREVIEW] = false
@@ -139,31 +158,11 @@ class ScanViewModel(
             }
             ScanAction.ToggleTorch -> localState.update { it.copy(torchEnabled = !it.torchEnabled) }
             ScanAction.ToggleFrozen -> localState.update { it.copy(isFrozen = !it.isFrozen) }
-            ScanAction.ToggleClahe -> toggleClahe()
+            ScanAction.ToggleClahe ->
+                toggleScanClahe(viewModelScope, container, localState) { preset -> restoreDemoPreviewBitmap(preset) }
             is ScanAction.EditSlot -> localState.update { it.copy(editingCategory = action.category) }
             is ScanAction.UpdateSlotSymbol -> updateSlotSymbol(action.category, action.symbolId)
             ScanAction.ClearStatusBanner -> localState.update { it.copy(statusBanner = null) }
-        }
-    }
-
-    private fun handleSetDemoBench(useBench: Boolean) {
-        savedStateHandle[KEY_USE_DEMO] = useBench
-        savedStateHandle[KEY_STATIC_PREVIEW] = false
-        localState.update {
-            it.copy(
-                useDemoBench = useBench,
-                isStaticPreview = false,
-                isFrozen = false,
-                previewBitmap = if (useBench) it.previewBitmap else null,
-                contrastBefore = if (useBench) it.contrastBefore else 0,
-                contrastAfter = if (useBench) it.contrastAfter else 0,
-            )
-        }
-        if (useBench) {
-            val preset =
-                DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
-                    ?: DemoCareBenchCatalog.presets.first()
-            selectDemoPreset(preset)
         }
     }
 
@@ -235,47 +234,6 @@ class ScanViewModel(
                     )
                 }
             }
-    }
-
-    private fun reevaluateWithCurrentTier() {
-        val current = localState.value
-        val tier = container.entitlementRepository.tier.value
-        if (current.ocrText.isBlank()) return
-        viewModelScope.launch {
-            val (fibers, warnings) =
-                withContext(Dispatchers.Default) {
-                    val decoded = CareTextDecoder.decode(current.ocrText)
-                    val parsedFibers =
-                        if (tier == AppTier.PRO) FiberBlendParser.parse(current.ocrText) else emptyList()
-                    val parsedWarnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
-                    parsedFibers to parsedWarnings
-                }
-            localState.update { state ->
-                val nextTag = state.currentTag.copy(fibers = fibers, warnings = warnings)
-                savedStateHandle.saveScanSnapshot(
-                    nextTag,
-                    state.ocrText,
-                    state.activePresetId,
-                    state.useDemoBench,
-                    state.isStaticPreview,
-                )
-                state.copy(currentTag = nextTag)
-            }
-        }
-    }
-
-    private fun toggleClahe() {
-        viewModelScope.launch {
-            val next = !localState.value.claheEnabled
-            container.preferencesRepository.setClaheEnabled(next)
-            localState.update { it.copy(claheEnabled = next) }
-            if (localState.value.useDemoBench) {
-                val preset =
-                    DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
-                        ?: DemoCareBenchCatalog.presets.first()
-                restoreDemoPreviewBitmap(preset)
-            }
-        }
     }
 
     suspend fun analyzeCameraBitmap(bitmap: Bitmap) {
@@ -492,6 +450,56 @@ class ScanViewModel(
 
 private fun isLiveFeedState(state: ScanUiState): Boolean =
     !state.useDemoBench && !state.isStaticPreview && !state.isFrozen
+
+private fun reevaluateScanTier(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    localState: MutableStateFlow<ScanUiState>,
+    savedStateHandle: SavedStateHandle,
+) {
+    val current = localState.value
+    val tier = container.entitlementRepository.tier.value
+    if (current.ocrText.isBlank()) return
+    scope.launch {
+        val (fibers, warnings) =
+            withContext(Dispatchers.Default) {
+                val decoded = CareTextDecoder.decode(current.ocrText)
+                val parsedFibers = if (tier == AppTier.PRO) FiberBlendParser.parse(current.ocrText) else emptyList()
+                val parsedWarnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
+                parsedFibers to parsedWarnings
+            }
+        localState.update { state ->
+            val nextTag = state.currentTag.copy(fibers = fibers, warnings = warnings)
+            savedStateHandle.saveScanSnapshot(
+                nextTag,
+                state.ocrText,
+                state.activePresetId,
+                state.useDemoBench,
+                state.isStaticPreview,
+            )
+            state.copy(currentTag = nextTag)
+        }
+    }
+}
+
+private fun toggleScanClahe(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    localState: MutableStateFlow<ScanUiState>,
+    onRestoreDemo: (DemoCareBenchPreset) -> Unit,
+) {
+    scope.launch {
+        val next = !localState.value.claheEnabled
+        container.preferencesRepository.setClaheEnabled(next)
+        localState.update { it.copy(claheEnabled = next) }
+        if (localState.value.useDemoBench) {
+            val preset =
+                DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
+                    ?: DemoCareBenchCatalog.presets.first()
+            onRestoreDemo(preset)
+        }
+    }
+}
 
 private fun restoreScanState(savedStateHandle: SavedStateHandle, container: AppContainer): ScanUiState {
     val rawSymbols = savedStateHandle.get<String>(ScanViewModel.KEY_SYMBOLS)

@@ -32,6 +32,36 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+enum class LegalDocType(val title: String) {
+    PRIVACY("Privacy Policy"),
+    TERMS("Terms of Service"),
+    LICENSES("Open-Source Licenses"),
+}
+
+sealed interface SettingsAction {
+    data class ActivatePlan(val plan: BillingPlan) : SettingsAction
+
+    data object RestorePurchases : SettingsAction
+
+    data object DismissReauthChallenge : SettingsAction
+
+    data object ClearStatus : SettingsAction
+
+    data class ImportBackup(val rawJson: String) : SettingsAction
+
+    data class SetTheme(val pref: ThemePreference) : SettingsAction
+
+    data class SetDynamicColor(val enabled: Boolean) : SettingsAction
+
+    data class SetHaptics(val enabled: Boolean) : SettingsAction
+
+    data class SetClahe(val enabled: Boolean) : SettingsAction
+
+    data class SetFahrenheit(val enabled: Boolean) : SettingsAction
+
+    data class SetByokKey(val key: String) : SettingsAction
+}
+
 data class SettingsUiState(
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
@@ -107,23 +137,40 @@ class SettingsViewModel(
             initialValue = SettingsUiState(),
         )
 
+    fun dispatch(action: SettingsAction) {
+        when (action) {
+            is SettingsAction.ActivatePlan ->
+                viewModelScope.launch {
+                    val message = container.entitlementRepository.activatePlanPreview(action.plan)
+                    internalState.update { it.copy(statusMessage = message) }
+                }
+            SettingsAction.RestorePurchases ->
+                viewModelScope.launch {
+                    val message = container.entitlementRepository.restorePurchases()
+                    internalState.update { it.copy(statusMessage = message) }
+                }
+            SettingsAction.DismissReauthChallenge ->
+                internalState.update { it.copy(reauthChallenge = null, reauthError = null, isDeleting = false) }
+            SettingsAction.ClearStatus -> internalState.update { it.copy(statusMessage = null) }
+            is SettingsAction.ImportBackup ->
+                importWardrobeBackup(viewModelScope, container, internalState, action.rawJson)
+            is SettingsAction.SetTheme ->
+                viewModelScope.launch { container.preferencesRepository.setThemePreference(action.pref) }
+            is SettingsAction.SetDynamicColor ->
+                viewModelScope.launch { container.preferencesRepository.setUseDynamicColor(action.enabled) }
+            is SettingsAction.SetHaptics ->
+                viewModelScope.launch { container.preferencesRepository.setHapticsEnabled(action.enabled) }
+            is SettingsAction.SetClahe ->
+                viewModelScope.launch { container.preferencesRepository.setClaheEnabled(action.enabled) }
+            is SettingsAction.SetFahrenheit ->
+                viewModelScope.launch { container.preferencesRepository.setUseFahrenheit(action.enabled) }
+            is SettingsAction.SetByokKey -> saveLocalByokKey(viewModelScope, container, internalState, action.key)
+        }
+    }
+
     fun toggleProPreview(enabled: Boolean) {
         viewModelScope.launch {
             container.entitlementRepository.setPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE)
-        }
-    }
-
-    fun activatePlan(plan: BillingPlan) {
-        viewModelScope.launch {
-            val message = container.entitlementRepository.activatePlanPreview(plan)
-            internalState.update { it.copy(statusMessage = message) }
-        }
-    }
-
-    fun restorePurchases() {
-        viewModelScope.launch {
-            val message = container.entitlementRepository.restorePurchases()
-            internalState.update { it.copy(statusMessage = message) }
         }
     }
 
@@ -162,11 +209,8 @@ class SettingsViewModel(
         val signedIn = authRepo.accountState.value as? AccountState.SignedIn ?: return
         internalState.update { it.copy(isDeleting = true, reauthError = null) }
         viewModelScope.launch {
-            val result =
-                authRepo.deleteAccount {
-                    syncRepo.deleteAllUserData(signedIn)
-                }
-            applyDeleteResult(result)
+            val result = authRepo.deleteAccount { syncRepo.deleteAllUserData(signedIn) }
+            applyDeleteOutcome(result, syncRepo, internalState)
         }
     }
 
@@ -195,49 +239,10 @@ class SettingsViewModel(
                     if (signedIn == null) {
                         DeleteAccountResult.Deleted
                     } else {
-                        authRepo.deleteAccount {
-                            syncRepo.deleteAllUserData(signedIn)
-                        }
+                        authRepo.deleteAccount { syncRepo.deleteAllUserData(signedIn) }
                     }
-                applyDeleteResult(result)
+                applyDeleteOutcome(result, syncRepo, internalState)
             }
-        }
-    }
-
-    fun dismissReauthChallenge() {
-        internalState.update { it.copy(reauthChallenge = null, reauthError = null, isDeleting = false) }
-    }
-
-    private suspend fun applyDeleteResult(result: DeleteAccountResult) {
-        when (result) {
-            DeleteAccountResult.Deleted -> {
-                syncRepo.clearLocalSyncMetadata()
-                internalState.update {
-                    it.copy(
-                        isDeleting = false,
-                        reauthChallenge = null,
-                        reauthError = null,
-                        statusMessage = "Account & cloud backups permanently deleted. Returned to offline mode.",
-                    )
-                }
-            }
-            is DeleteAccountResult.RequiresRecentLogin ->
-                internalState.update {
-                    it.copy(
-                        isDeleting = false,
-                        reauthChallenge = result.authMethod,
-                        reauthError = null,
-                        statusMessage = result.message,
-                    )
-                }
-            is DeleteAccountResult.Failure ->
-                internalState.update {
-                    it.copy(
-                        isDeleting = false,
-                        reauthError = result.message,
-                        statusMessage = result.message,
-                    )
-                }
         }
     }
 
@@ -263,24 +268,6 @@ class SettingsViewModel(
         }
     }
 
-    fun importWardrobeBackup(rawJson: String) {
-        viewModelScope.launch {
-            val tier = container.entitlementRepository.tier.value
-            val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
-            val imported = container.wardrobeRepository.importJson(rawJson, tier)
-            val msg =
-                when {
-                    imported > 0 && imported < parsedCount ->
-                        "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})."
-                    imported > 0 -> "Imported $imported garment care card(s)."
-                    parsedCount > 0 ->
-                        "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited."
-                    else -> "No valid garment care cards found in backup text."
-                }
-            internalState.update { it.copy(statusMessage = msg) }
-        }
-    }
-
     fun clearLocalCache(context: Context) {
         viewModelScope.launch {
             val clearedBytes =
@@ -301,43 +288,6 @@ class SettingsViewModel(
         }
     }
 
-    fun setThemePreference(pref: ThemePreference) {
-        viewModelScope.launch { container.preferencesRepository.setThemePreference(pref) }
-    }
-
-    fun setUseDynamicColor(enabled: Boolean) {
-        viewModelScope.launch { container.preferencesRepository.setUseDynamicColor(enabled) }
-    }
-
-    fun setHapticsEnabled(enabled: Boolean) {
-        viewModelScope.launch { container.preferencesRepository.setHapticsEnabled(enabled) }
-    }
-
-    fun setClaheEnabled(enabled: Boolean) {
-        viewModelScope.launch { container.preferencesRepository.setClaheEnabled(enabled) }
-    }
-
-    fun setUseFahrenheit(enabled: Boolean) {
-        viewModelScope.launch { container.preferencesRepository.setUseFahrenheit(enabled) }
-    }
-
-    fun setByokKey(key: String) {
-        viewModelScope.launch {
-            container.preferencesRepository.setByokGeminiKey(key.trim())
-            val msg =
-                if (key.isBlank()) {
-                    "Removed personal Gemini key from this device."
-                } else {
-                    "Saved personal Gemini key on this device."
-                }
-            internalState.update { it.copy(statusMessage = msg) }
-        }
-    }
-
-    fun clearStatus() {
-        internalState.update { it.copy(statusMessage = null) }
-    }
-
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
@@ -354,7 +304,83 @@ private data class SettingsBaseSnapshot(
     val plan: BillingPlan,
 )
 
-private fun folderSizeBytes(dir: File): Long {
-    if (!dir.exists()) return 0L
-    return dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+private suspend fun applyDeleteOutcome(
+    result: DeleteAccountResult,
+    syncRepo: CloudSyncRepository,
+    internalState: MutableStateFlow<SettingsInternalStatus>,
+) {
+    when (result) {
+        DeleteAccountResult.Deleted -> {
+            syncRepo.clearLocalSyncMetadata()
+            internalState.update {
+                it.copy(
+                    isDeleting = false,
+                    reauthChallenge = null,
+                    reauthError = null,
+                    statusMessage = "Account & cloud backups permanently deleted. Returned to offline mode.",
+                )
+            }
+        }
+        is DeleteAccountResult.RequiresRecentLogin ->
+            internalState.update {
+                it.copy(
+                    isDeleting = false,
+                    reauthChallenge = result.authMethod,
+                    reauthError = null,
+                    statusMessage = result.message,
+                )
+            }
+        is DeleteAccountResult.Failure ->
+            internalState.update {
+                it.copy(
+                    isDeleting = false,
+                    reauthError = result.message,
+                    statusMessage = result.message,
+                )
+            }
+    }
 }
+
+private fun importWardrobeBackup(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    internalState: MutableStateFlow<SettingsInternalStatus>,
+    rawJson: String,
+) {
+    scope.launch {
+        val tier = container.entitlementRepository.tier.value
+        val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
+        val imported = container.wardrobeRepository.importJson(rawJson, tier)
+        val msg =
+            when {
+                imported > 0 && imported < parsedCount ->
+                    "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})."
+                imported > 0 -> "Imported $imported garment care card(s)."
+                parsedCount > 0 ->
+                    "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited."
+                else -> "No valid garment care cards found in backup text."
+            }
+        internalState.update { it.copy(statusMessage = msg) }
+    }
+}
+
+private fun saveLocalByokKey(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    internalState: MutableStateFlow<SettingsInternalStatus>,
+    key: String,
+) {
+    scope.launch {
+        container.preferencesRepository.setByokGeminiKey(key.trim())
+        val msg =
+            if (key.isBlank()) {
+                "Removed personal Gemini key from this device."
+            } else {
+                "Saved personal Gemini key on this device."
+            }
+        internalState.update { it.copy(statusMessage = msg) }
+    }
+}
+
+private fun folderSizeBytes(dir: File): Long =
+    if (!dir.exists()) 0L else dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }

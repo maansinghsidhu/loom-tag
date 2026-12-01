@@ -2,6 +2,7 @@ package io.appfactory.loomtag.platform
 
 import android.content.Context
 import android.content.Intent
+import android.database.sqlite.SQLiteException
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -76,7 +77,7 @@ class LoomTagWidget : GlanceAppWidget() {
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Unable to read widget state", e)
             WidgetSnapshot("No load planned yet", 0, null)
-        } catch (e: RuntimeException) {
+        } catch (e: SQLiteException) {
             Log.w(TAG, "Unable to read widget database", e)
             WidgetSnapshot("No load planned yet", 0, null)
         }

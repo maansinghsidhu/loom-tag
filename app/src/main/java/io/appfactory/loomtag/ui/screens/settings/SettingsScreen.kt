@@ -144,7 +144,12 @@ private fun SettingsListBody(
                 )
             }
             state.statusMessage?.let { msg ->
-                item { SettingsStatusBanner(message = msg, onDismiss = viewModel::clearStatus) }
+                item {
+                    SettingsStatusBanner(
+                        message = msg,
+                        onDismiss = { viewModel.dispatch(SettingsAction.ClearStatus) },
+                    )
+                }
             }
             item {
                 AccountAndSyncCard(
@@ -165,18 +170,18 @@ private fun SettingsListBody(
             item {
                 PreferencesCard(
                     state = state,
-                    onSelectTheme = viewModel::setThemePreference,
-                    onToggleDynamic = viewModel::setUseDynamicColor,
-                    onToggleHaptics = viewModel::setHapticsEnabled,
-                    onToggleClahe = viewModel::setClaheEnabled,
-                    onToggleFahrenheit = viewModel::setUseFahrenheit,
+                    onSelectTheme = { viewModel.dispatch(SettingsAction.SetTheme(it)) },
+                    onToggleDynamic = { viewModel.dispatch(SettingsAction.SetDynamicColor(it)) },
+                    onToggleHaptics = { viewModel.dispatch(SettingsAction.SetHaptics(it)) },
+                    onToggleClahe = { viewModel.dispatch(SettingsAction.SetClahe(it)) },
+                    onToggleFahrenheit = { viewModel.dispatch(SettingsAction.SetFahrenheit(it)) },
                 )
             }
             if (state.supportsByokRemote) {
                 item {
                     ByokKeyCard(
                         savedKey = state.preferences.byokGeminiKey,
-                        onSaveKey = viewModel::setByokKey,
+                        onSaveKey = { viewModel.dispatch(SettingsAction.SetByokKey(it)) },
                     )
                 }
             }
@@ -248,7 +253,7 @@ private fun SettingsDialogsHost(
             authMethod = method,
             errorMessage = state.reauthError,
             isBusy = state.isDeletingAccount,
-            onDismiss = viewModel::dismissReauthChallenge,
+            onDismiss = { viewModel.dispatch(SettingsAction.DismissReauthChallenge) },
             onVerifyGoogle = { viewModel.reauthenticateAndDeleteWithGoogle(context.findActivity()) },
             onVerifyPassword = viewModel::reauthenticateAndDeleteWithEmail,
         )
@@ -267,7 +272,7 @@ private fun SettingsDialogsHost(
             onDismiss = onDismissImport,
             onImport = { raw ->
                 onDismissImport()
-                viewModel.importWardrobeBackup(raw)
+                viewModel.dispatch(SettingsAction.ImportBackup(raw))
             },
         )
     }
@@ -413,19 +418,39 @@ private fun SignedInAccountContent(
         }
     }
     HorizontalDivider()
+    SignedInActionButtons(
+        isCloudSyncSupported = state.isCloudSyncSupported,
+        isSyncing = state.syncStatus.isSyncing,
+        supportsCloudAccounts = state.supportsCloudAccounts,
+        onSyncNow = onSyncNow,
+        onRequestLogout = onRequestLogout,
+        onRequestDelete = onRequestDelete,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SignedInActionButtons(
+    isCloudSyncSupported: Boolean,
+    isSyncing: Boolean,
+    supportsCloudAccounts: Boolean,
+    onSyncNow: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (state.isCloudSyncSupported) {
+        if (isCloudSyncSupported) {
             Button(
                 onClick = onSyncNow,
-                enabled = !state.syncStatus.isSyncing,
+                enabled = !isSyncing,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Outlined.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(if (state.syncStatus.isSyncing) "Syncing..." else "Sync Now")
+                Text(if (isSyncing) "Syncing..." else "Sync Now")
             }
         }
         OutlinedButton(onClick = onRequestLogout, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -433,7 +458,7 @@ private fun SignedInAccountContent(
             Spacer(Modifier.width(6.dp))
             Text("Log Out")
         }
-        if (state.supportsCloudAccounts) {
+        if (supportsCloudAccounts) {
             TextButton(
                 onClick = onRequestDelete,
                 colors = ButtonDefaults.textButtonColors(contentColor = LoomTagTheme.semantic.ironRed),

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -35,17 +34,8 @@ import io.appfactory.loomtag.ui.theme.LoomTagTheme
  */
 @Composable
 fun LoomWovenTagHero(title: String, subtitle: String, modifier: Modifier = Modifier) {
-    val semantic = LoomTagTheme.semantic
-    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLowest
-    val containerColor = MaterialTheme.colorScheme.surfaceContainer
-    val stitchColor = semantic.stitchThread
-    val cobalt = semantic.cobalt
-    val mint = semantic.safeMint
-    val ironRed = semantic.ironRed
-    val weaveLine = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f)
-
     Surface(
-        color = containerColor,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier.fillMaxWidth(),
@@ -55,86 +45,7 @@ fun LoomWovenTagHero(title: String, subtitle: String, modifier: Modifier = Modif
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Canvas(modifier = Modifier.size(72.dp)) {
-                val w = size.width
-                val h = size.height
-                val loopW = w * 0.34f
-                val loopH = h * 0.14f
-                // Top woven satin loop
-                drawRoundRect(
-                    color = cobalt.copy(alpha = 0.22f),
-                    topLeft = Offset((w - loopW) / 2f, h * 0.04f),
-                    size = Size(loopW, loopH + 4f),
-                    cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-                // Tag body
-                val tagTop = h * 0.16f
-                val tagHeight = h * 0.80f
-                drawRoundRect(
-                    color = surfaceColor,
-                    topLeft = Offset(w * 0.10f, tagTop),
-                    size = Size(w * 0.80f, tagHeight),
-                    cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()),
-                )
-                // Subtle twill weave diagonal hairlines
-                val step = 7.dp.toPx()
-                var x = w * 0.12f
-                while (x < w * 0.88f) {
-                    drawLine(
-                        color = weaveLine,
-                        start = Offset(x, tagTop + 4f),
-                        end = Offset((x + 12f).coerceAtMost(w * 0.88f), tagTop + tagHeight - 4f),
-                        strokeWidth = 1.dp.toPx(),
-                    )
-                    x += step
-                }
-                // Inner dashed stitch border
-                drawRoundRect(
-                    color = stitchColor,
-                    topLeft = Offset(w * 0.16f, tagTop + 5.dp.toPx()),
-                    size = Size(w * 0.68f, tagHeight - 10.dp.toPx()),
-                    cornerRadius = CornerRadius(7.dp.toPx(), 7.dp.toPx()),
-                    style =
-                    Stroke(
-                        width = 1.3.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 4f), 0f),
-                    ),
-                )
-                // Miniature stitched ISO wash tub + care wave
-                val tubPath =
-                    Path().apply {
-                        moveTo(w * 0.28f, h * 0.42f)
-                        lineTo(w * 0.34f, h * 0.62f)
-                        lineTo(w * 0.66f, h * 0.62f)
-                        lineTo(w * 0.72f, h * 0.42f)
-                    }
-                drawPath(
-                    path = tubPath,
-                    color = cobalt,
-                    style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
-                )
-                drawLine(
-                    color = mint,
-                    start = Offset(w * 0.32f, h * 0.48f),
-                    end = Offset(w * 0.68f, h * 0.48f),
-                    strokeWidth = 1.8.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-                // Gentle underline stitch + caution dot
-                drawLine(
-                    color = cobalt,
-                    start = Offset(w * 0.36f, h * 0.70f),
-                    end = Offset(w * 0.64f, h * 0.70f),
-                    strokeWidth = 2.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-                drawCircle(
-                    color = ironRed,
-                    radius = 2.6.dp.toPx(),
-                    center = Offset(w * 0.72f, h * 0.30f),
-                )
-            }
+            WovenTagCanvas(modifier = Modifier.size(72.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = title,
@@ -151,6 +62,88 @@ fun LoomWovenTagHero(title: String, subtitle: String, modifier: Modifier = Modif
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun WovenTagCanvas(modifier: Modifier = Modifier) {
+    val semantic = LoomTagTheme.semantic
+    val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLowest
+    val stitchColor = semantic.stitchThread
+    val cobalt = semantic.cobalt
+    val mint = semantic.safeMint
+    val ironRed = semantic.ironRed
+    val weaveLine = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f)
+
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val loopW = w * 0.34f
+        val loopH = h * 0.14f
+        drawRoundRect(
+            color = cobalt.copy(alpha = 0.22f),
+            topLeft = Offset((w - loopW) / 2f, h * 0.04f),
+            size = Size(loopW, loopH + 4f),
+            cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx()),
+            style = Stroke(width = 2.dp.toPx()),
+        )
+        val tagTop = h * 0.16f
+        val tagHeight = h * 0.80f
+        drawRoundRect(
+            color = surfaceColor,
+            topLeft = Offset(w * 0.10f, tagTop),
+            size = Size(w * 0.80f, tagHeight),
+            cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()),
+        )
+        val step = 7.dp.toPx()
+        var x = w * 0.12f
+        while (x < w * 0.88f) {
+            drawLine(
+                color = weaveLine,
+                start = Offset(x, tagTop + 4f),
+                end = Offset((x + 12f).coerceAtMost(w * 0.88f), tagTop + tagHeight - 4f),
+                strokeWidth = 1.dp.toPx(),
+            )
+            x += step
+        }
+        drawRoundRect(
+            color = stitchColor,
+            topLeft = Offset(w * 0.16f, tagTop + 5.dp.toPx()),
+            size = Size(w * 0.68f, tagHeight - 10.dp.toPx()),
+            cornerRadius = CornerRadius(7.dp.toPx(), 7.dp.toPx()),
+            style =
+            Stroke(
+                width = 1.3.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 4f), 0f),
+            ),
+        )
+        val tubPath =
+            Path().apply {
+                moveTo(w * 0.28f, h * 0.42f)
+                lineTo(w * 0.34f, h * 0.62f)
+                lineTo(w * 0.66f, h * 0.62f)
+                lineTo(w * 0.72f, h * 0.42f)
+            }
+        drawPath(
+            path = tubPath,
+            color = cobalt,
+            style = Stroke(width = 2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
+        drawLine(
+            color = mint,
+            start = Offset(w * 0.32f, h * 0.48f),
+            end = Offset(w * 0.68f, h * 0.48f),
+            strokeWidth = 1.8.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = cobalt,
+            start = Offset(w * 0.36f, h * 0.70f),
+            end = Offset(w * 0.64f, h * 0.70f),
+            strokeWidth = 2.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+        drawCircle(color = ironRed, radius = 2.6.dp.toPx(), center = Offset(w * 0.72f, h * 0.30f))
     }
 }
 

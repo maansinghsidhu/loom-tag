@@ -39,12 +39,6 @@ import io.appfactory.loomtag.platform.AuthMethod
 import io.appfactory.loomtag.platform.DistributionInfo
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 
-enum class LegalDocType(val title: String) {
-    PRIVACY("Privacy Policy"),
-    TERMS("Terms of Service"),
-    LICENSES("Open-Source Licenses"),
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LegalInfoSheet(docType: LegalDocType, onDismiss: () -> Unit) {

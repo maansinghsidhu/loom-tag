@@ -60,6 +60,7 @@ import io.appfactory.loomtag.platform.DistributionInfo
 import io.appfactory.loomtag.ui.components.LoomWovenTagHero
 import io.appfactory.loomtag.ui.screens.settings.LegalDocType
 import io.appfactory.loomtag.ui.screens.settings.LegalInfoSheet
+import io.appfactory.loomtag.ui.screens.settings.SettingsAction
 import io.appfactory.loomtag.ui.screens.settings.SettingsViewModel
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
@@ -105,7 +106,10 @@ fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifie
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                            TextButton(onClick = viewModel::clearStatus, modifier = Modifier.heightIn(min = 48.dp)) {
+                            TextButton(
+                                onClick = { viewModel.dispatch(SettingsAction.ClearStatus) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
                                 Text("OK")
                             }
                         }
@@ -118,12 +122,12 @@ fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifie
                     selectedPlan = selectedPlan,
                     isProActive = state.tier == AppTier.PRO,
                     onSelectPlan = { selectedPlan = it },
-                    onActivatePlan = { viewModel.activatePlan(selectedPlan) },
+                    onActivatePlan = { viewModel.dispatch(SettingsAction.ActivatePlan(selectedPlan)) },
                 )
             }
             item {
                 PlanUtilityActions(
-                    onRestorePurchases = viewModel::restorePurchases,
+                    onRestorePurchases = { viewModel.dispatch(SettingsAction.RestorePurchases) },
                     onManagePlaySubscription = { openPlaySubscriptions(context) },
                     onOpenPrivacy = { activeLegalDoc = LegalDocType.PRIVACY },
                     onOpenTerms = { activeLegalDoc = LegalDocType.TERMS },

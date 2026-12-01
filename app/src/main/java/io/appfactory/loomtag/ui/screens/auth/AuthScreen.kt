@@ -82,6 +82,36 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
         }
     }
 
+    AuthScreenBody(
+        state = state,
+        onBack = onDone,
+        onGoogleContinue = { viewModel.continueWithGoogle(context.findActivity()) },
+        onOpenForgot = { showForgotDialog = true },
+        viewModel = viewModel,
+        modifier = modifier,
+    )
+
+    if (showForgotDialog) {
+        ForgotPasswordDialog(
+            initialEmail = state.email,
+            onDismiss = { showForgotDialog = false },
+            onSendReset = { email ->
+                showForgotDialog = false
+                viewModel.sendPasswordReset(email)
+            },
+        )
+    }
+}
+
+@Composable
+private fun AuthScreenBody(
+    state: AuthUiState,
+    onBack: () -> Unit,
+    onGoogleContinue: () -> Unit,
+    onOpenForgot: () -> Unit,
+    viewModel: AuthViewModel,
+    modifier: Modifier = Modifier,
+) {
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -89,7 +119,7 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { AuthTopBar(onBack = onDone) }
+            item { AuthTopBar(onBack = onBack) }
             item {
                 LoomWovenTagHero(
                     title = if (state.supportsCloudAccounts) "Optional Cloud Backup" else "Offline-First Privacy",
@@ -107,7 +137,7 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
                         displayName = state.displayName,
                         onDisplayNameChange = viewModel::updateDisplayName,
                         onSaveLocal = viewModel::submitEmailAuth,
-                        onContinueOffline = onDone,
+                        onContinueOffline = onBack,
                     )
                 }
             } else {
@@ -118,7 +148,7 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
                     GoogleContinueCard(
                         isSubmitting = state.isSubmitting,
                         isFirebaseConfigured = state.isFirebaseConfigured,
-                        onClick = { viewModel.continueWithGoogle(context.findActivity()) },
+                        onClick = onGoogleContinue,
                     )
                 }
                 item {
@@ -130,12 +160,12 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
                         onPasswordChange = viewModel::updatePassword,
                         onTogglePasswordVisibility = viewModel::togglePasswordVisibility,
                         onSubmit = viewModel::submitEmailAuth,
-                        onOpenForgot = { showForgotDialog = true },
+                        onOpenForgot = onOpenForgot,
                     )
                 }
                 item {
                     OutlinedButton(
-                        onClick = onDone,
+                        onClick = onBack,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
                         Text("Continue Offline (Not Now)")
@@ -143,17 +173,6 @@ fun AuthScreen(viewModel: AuthViewModel, onDone: () -> Unit, modifier: Modifier 
                 }
             }
         }
-    }
-
-    if (showForgotDialog) {
-        ForgotPasswordDialog(
-            initialEmail = state.email,
-            onDismiss = { showForgotDialog = false },
-            onSendReset = { email ->
-                showForgotDialog = false
-                viewModel.sendPasswordReset(email)
-            },
-        )
     }
 }
 
