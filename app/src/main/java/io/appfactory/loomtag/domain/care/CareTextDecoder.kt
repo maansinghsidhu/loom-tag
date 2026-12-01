@@ -19,8 +19,8 @@ object CareTextDecoder {
             rule(
                 CareCategory.WASH,
                 "wash_no",
-                """do\s*not\s*(machine\s*)?wash""",
-                """don'?t\s*(machine\s*)?wash""",
+                """do\s*not\s*(?:machine\s*|hand\s*)?wash""",
+                """don'?t\s*(?:machine\s*|hand\s*)?wash""",
                 """nicht\s*waschen""",
                 """ne\s*pas\s*laver""",
                 """no\s*lavar""",
@@ -114,10 +114,17 @@ object CareTextDecoder {
             rx("""keep\s*away\s*from\s*fire|flammable""") to "Keep away from fire",
             rx("""wash\s*with\s*like\s*colou?rs""") to "Wash with like colours",
             rx("""dry\s*clean\s*only""") to "Dry clean only",
-            rx("""shrink""") to "Shrinkage risk — follow temperature exactly",
+            rx("""(?<!pre[- ])(?<!not\s)may\s+shrink|shrinkage|\bshrinks?\b""") to
+                "Shrinkage risk — follow temperature exactly",
         )
 
-    private val tempRegex = Regex("""(?<!\d)(30|40|50|60|70|95)\s*(?:°|º|o\s*c|deg|\s*c\b)""", RegexOption.IGNORE_CASE)
+    private val tempRegex =
+        Regex(
+            """(?<!\d)(30|40|50|60|70|95)\s*(?:°(?!\s*f\b)|º(?!\s*f\b)|o\s*c|deg(?!\s*f\b)|\s*c\b)""",
+            RegexOption.IGNORE_CASE,
+        )
+    private val fahrenheitTempRegex =
+        Regex("""(?<!\d)(8[056]|10[045]|120|140|160|200)\s*(?:°|º|deg)?\s*f\b""", RegexOption.IGNORE_CASE)
     private val coldRegex = rx("""wash\s*cold|cold\s*wash|cold\s*water""")
     private val warmRegex = rx("""wash\s*warm|warm\s*water""")
     private val gentleRegex = rx("""gentle|delicate|permanent\s*press|synthetic""")
@@ -144,11 +151,16 @@ object CareTextDecoder {
         }
         val warnings =
             warningPatterns
-                .filter { it.first.containsMatchIn(normalized) }
+                .filter { (pattern, _) ->
+                    pattern.containsMatchIn(normalized) &&
+                        !(pattern.pattern.contains("shrink") && nonShrinkRegex.containsMatchIn(normalized))
+                }
                 .map { it.second }
                 .distinct()
         return TextDecodeResult(symbols, warnings, temp)
     }
+
+    private val nonShrinkRegex = rx("""pre[-\s]*shrunk|does\s*not\s*shrink|won'?t\s*shrink|shrink[-\s]*resistant""")
 
     private fun inferWashSymbolIfMissing(normalized: String, temp: Int?): String? {
         if (temp == null && !machineRegex.containsMatchIn(normalized)) return null
@@ -163,12 +175,21 @@ object CareTextDecoder {
         return CareSymbolCatalog.washFor(cappedTemp, agitation)?.id
     }
 
-    fun detectWashTemp(text: String): Int? {
-        tempRegex.find(text)?.let { return it.groupValues[1].toInt() }
-        return when {
+    fun detectWashTemp(text: String): Int? = tempRegex.find(text)?.groupValues?.get(1)?.toInt()
+        ?: fahrenheitTempRegex.find(text)?.let { match ->
+            when (match.groupValues[1].toIntOrNull()) {
+                in 80..90 -> 30
+                in 100..110 -> 40
+                120 -> 50
+                140 -> 60
+                160 -> 70
+                200 -> 95
+                else -> null
+            }
+        }
+        ?: when {
             coldRegex.containsMatchIn(text) -> 30
             warmRegex.containsMatchIn(text) -> 40
             else -> null
         }
-    }
 }

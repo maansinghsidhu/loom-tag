@@ -12,16 +12,22 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 
 class PlatformTagOcrEngine : TagOcrEngine {
     private val mutex = Mutex()
+    private val isClosed = AtomicBoolean(false)
     private var recognizer: TextRecognizer? = null
 
     override suspend fun recognizeText(bitmap: Bitmap): TagOcrResult = withContext(Dispatchers.Default) {
-        if (bitmap.isRecycled || bitmap.width < MIN_OCR_DIM || bitmap.height < MIN_OCR_DIM) {
+        if (isClosed.get() || bitmap.isRecycled || bitmap.width < MIN_OCR_DIM || bitmap.height < MIN_OCR_DIM) {
             return@withContext TagOcrResult(text = "", engineName = ENGINE_NAME)
         }
         mutex.withLock {
+            if (isClosed.get()) {
+                releaseRecognizer()
+                return@withLock TagOcrResult(text = "", engineName = ENGINE_NAME)
+            }
             val text =
                 try {
                     val client = getOrCreateRecognizer()
@@ -43,11 +49,23 @@ class PlatformTagOcrEngine : TagOcrEngine {
                     Log.w(TAG, "ML Kit runtime failure", e)
                     ""
                 }
+            if (isClosed.get()) releaseRecognizer()
             TagOcrResult(text = text, engineName = ENGINE_NAME)
         }
     }
 
     override fun close() {
+        isClosed.set(true)
+        if (mutex.tryLock()) {
+            try {
+                releaseRecognizer()
+            } finally {
+                mutex.unlock()
+            }
+        }
+    }
+
+    private fun releaseRecognizer() {
         try {
             recognizer?.close()
         } catch (e: IllegalStateException) {

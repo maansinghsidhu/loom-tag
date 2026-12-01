@@ -27,18 +27,23 @@ fun RinseDrumSpinner(
     size: Dp = 28.dp,
     tint: Color = MaterialTheme.colorScheme.primary,
 ) {
-    val transition = rememberInfiniteTransition(label = "drumSpin")
-    val angle by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec =
-        infiniteRepeatable(
-            animation = tween(durationMillis = 2_400, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "drumAngle",
-    )
-    val drawAngle = if (isSpinning) angle else 0f
+    val drawAngle =
+        if (isSpinning) {
+            val transition = rememberInfiniteTransition(label = "drumSpin")
+            val angle by transition.animateFloat(
+                initialValue = 0f,
+                targetValue = 360f,
+                animationSpec =
+                infiniteRepeatable(
+                    animation = tween(durationMillis = 2_400, easing = LinearEasing),
+                    repeatMode = RepeatMode.Restart,
+                ),
+                label = "drumAngle",
+            )
+            angle
+        } else {
+            0f
+        }
     Canvas(modifier = modifier.size(size)) {
         val w = this.size.width
         val strokePx = (w * 0.085f).coerceAtLeast(1.8f)

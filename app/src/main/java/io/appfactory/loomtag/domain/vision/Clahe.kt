@@ -118,7 +118,7 @@ object Clahe {
             val i0 = if (gx < 0f) 0 else gx.toInt().coerceIn(0, tx - 1)
             val i1 = min(i0 + 1, tx - 1)
             val fx = (gx - i0).coerceIn(0f, 1f)
-            val v = src.data[y * src.width + x]
+            val v = src.data[y * src.width + x].coerceIn(0, 255)
             val top = luts[j0][i0][v] * (1f - fx) + luts[j0][i1][v] * fx
             val bottom = luts[j1][i0][v] * (1f - fx) + luts[j1][i1][v] * fx
             out[y * src.width + x] = (top * (1f - fy) + bottom * fy).toInt().coerceIn(0, 255)
@@ -135,7 +135,7 @@ object Clahe {
         var maxVal = 0
         for (y in y0 until yEnd) {
             for (x in x0 until xEnd) {
-                val v = src.data[y * src.width + x]
+                val v = src.data[y * src.width + x].coerceIn(0, 255)
                 hist[v]++
                 count++
                 if (v < minVal) minVal = v

@@ -4,5 +4,7 @@ keystore.properties
 *.keystore
 *.jks
 .gradle/
+.kotlin/
 build/
 .idea/
+graphify-out/

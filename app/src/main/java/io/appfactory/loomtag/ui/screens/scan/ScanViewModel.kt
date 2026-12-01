@@ -45,6 +45,7 @@ data class ScanUiState(
     val isFrozen: Boolean = false,
     val claheEnabled: Boolean = true,
     val hapticsEnabled: Boolean = true,
+    val useFahrenheit: Boolean = false,
     val activePresetId: String = DemoCareBenchCatalog.presets.first().id,
     val currentTag: CareTag = CareTag(),
     val sources: Map<CareCategory, SlotSource> = emptyMap(),
@@ -103,6 +104,7 @@ class ScanViewModel(
                 tier = tier,
                 hapticsEnabled = prefs.hapticsEnabled,
                 claheEnabled = prefs.claheEnabled,
+                useFahrenheit = prefs.useFahrenheit,
                 savedCount = garments.size,
             )
         }.stateIn(
@@ -112,27 +114,22 @@ class ScanViewModel(
         )
 
     init {
-        if (localState.value.currentTag.isEmpty) {
+        val current = localState.value
+        if (current.currentTag.isEmpty) {
             selectDemoPreset(DemoCareBenchCatalog.presets.first())
+        } else if (current.useDemoBench && current.previewBitmap == null) {
+            val preset =
+                DemoCareBenchCatalog.presets.firstOrNull { it.id == current.activePresetId }
+                    ?: DemoCareBenchCatalog.presets.first()
+            restoreDemoPreviewBitmap(preset)
         }
     }
 
     fun dispatch(action: ScanAction) {
         when (action) {
             is ScanAction.SelectPreset -> selectDemoPreset(action.preset)
-            ScanAction.ReevaluateTier -> reevaluateWithCurrentTier()
-            is ScanAction.SetDemoBench -> {
-                savedStateHandle[KEY_USE_DEMO] = action.useBench
-                savedStateHandle[KEY_STATIC_PREVIEW] = false
-                localState.update {
-                    it.copy(
-                        useDemoBench = action.useBench,
-                        isStaticPreview = false,
-                        isFrozen = false,
-                    )
-                }
-                if (action.useBench) reevaluateWithCurrentTier()
-            }
+            ScanAction.ReevaluateTier -> reevaluateScanTier(viewModelScope, container, localState, savedStateHandle)
+            is ScanAction.SetDemoBench -> setDemoBench(action.useBench)
             ScanAction.CameraUnavailable -> {
                 savedStateHandle[KEY_USE_DEMO] = true
                 savedStateHandle[KEY_STATIC_PREVIEW] = false
@@ -142,10 +139,62 @@ class ScanViewModel(
             }
             ScanAction.ToggleTorch -> localState.update { it.copy(torchEnabled = !it.torchEnabled) }
             ScanAction.ToggleFrozen -> localState.update { it.copy(isFrozen = !it.isFrozen) }
-            ScanAction.ToggleClahe -> toggleClahe()
+            ScanAction.ToggleClahe ->
+                toggleScanClahe(viewModelScope, container, localState) { preset -> restoreDemoPreviewBitmap(preset) }
             is ScanAction.EditSlot -> localState.update { it.copy(editingCategory = action.category) }
             is ScanAction.UpdateSlotSymbol -> updateSlotSymbol(action.category, action.symbolId)
             ScanAction.ClearStatusBanner -> localState.update { it.copy(statusBanner = null) }
+        }
+    }
+
+    private fun setDemoBench(useBench: Boolean) {
+        savedStateHandle[KEY_USE_DEMO] = useBench
+        savedStateHandle[KEY_STATIC_PREVIEW] = false
+        localState.update {
+            if (useBench) {
+                it.copy(useDemoBench = true, isStaticPreview = false, isFrozen = false)
+            } else {
+                it.copy(
+                    useDemoBench = false,
+                    isStaticPreview = false,
+                    isFrozen = false,
+                    previewBitmap = null,
+                    contrastBefore = 0,
+                    contrastAfter = 0,
+                )
+            }
+        }
+        if (useBench) {
+            val preset =
+                DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
+                    ?: DemoCareBenchCatalog.presets.first()
+            selectDemoPreset(preset)
+        }
+    }
+
+    private fun restoreDemoPreviewBitmap(preset: DemoCareBenchPreset) {
+        viewModelScope.launch {
+            val clahe = localState.value.claheEnabled
+            val (before, after, bitmap) =
+                withContext(Dispatchers.Default) {
+                    val frame = SyntheticTagRasterizer.render(preset.symbolIds)
+                    val (fusion, enhanced) =
+                        VisionFusion.analyze(
+                            frame = frame,
+                            ocrText = preset.simulatedOcrText,
+                            includeFibersAndWarnings = false,
+                            applyClahe = clahe,
+                        )
+                    Triple(fusion.contrastBefore, fusion.contrastAfter, ImageBitmapUtils.lumaToBitmap(enhanced))
+                }
+            localState.update {
+                it.copy(
+                    contrastBefore = before,
+                    contrastAfter = after,
+                    ocrEngineName = "Care Label Bench",
+                    previewBitmap = bitmap,
+                )
+            }
         }
     }
 
@@ -185,52 +234,12 @@ class ScanViewModel(
                         sources = fusion.sources,
                         contrastBefore = fusion.contrastBefore,
                         contrastAfter = fusion.contrastAfter,
-                        ocrEngineName = "CLAHE + Glyph Bench",
+                        ocrEngineName = "Care Label Bench",
                         ocrText = preset.simulatedOcrText,
                         previewBitmap = analysis.third,
                     )
                 }
             }
-    }
-
-    private fun reevaluateWithCurrentTier() {
-        val current = localState.value
-        val tier = container.entitlementRepository.tier.value
-        if (current.useDemoBench) {
-            val preset = DemoCareBenchCatalog.presets.firstOrNull { it.id == current.activePresetId }
-            if (preset != null) selectDemoPreset(preset)
-        } else if (current.ocrText.isNotBlank()) {
-            viewModelScope.launch {
-                val (fibers, warnings) =
-                    withContext(Dispatchers.Default) {
-                        val decoded = CareTextDecoder.decode(current.ocrText)
-                        val parsedFibers =
-                            if (tier == AppTier.PRO) FiberBlendParser.parse(current.ocrText) else emptyList()
-                        val parsedWarnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
-                        parsedFibers to parsedWarnings
-                    }
-                localState.update { state ->
-                    val nextTag = state.currentTag.copy(fibers = fibers, warnings = warnings)
-                    savedStateHandle.saveScanSnapshot(
-                        nextTag,
-                        state.ocrText,
-                        state.activePresetId,
-                        state.useDemoBench,
-                        state.isStaticPreview,
-                    )
-                    state.copy(currentTag = nextTag)
-                }
-            }
-        }
-    }
-
-    private fun toggleClahe() {
-        viewModelScope.launch {
-            val next = !localState.value.claheEnabled
-            container.preferencesRepository.setClaheEnabled(next)
-            localState.update { it.copy(claheEnabled = next) }
-            if (localState.value.useDemoBench) reevaluateWithCurrentTier()
-        }
     }
 
     suspend fun analyzeCameraBitmap(bitmap: Bitmap) {
@@ -246,28 +255,54 @@ class ScanViewModel(
 
     fun analyzeSharedOrPickedImage(context: Context, uri: Uri) {
         activeAnalysisJob?.cancel()
+        val priorUseDemo = localState.value.useDemoBench
+        val priorStatic = localState.value.isStaticPreview
         activeAnalysisJob =
             viewModelScope.launch {
-                localState.update { it.copy(isAnalyzing = true, useDemoBench = false, isStaticPreview = true) }
+                localState.update { it.copy(isAnalyzing = true) }
                 var bitmap: Bitmap? = null
                 try {
                     bitmap = ImageBitmapUtils.decodeUprightBitmapFromUri(context, uri)
                     if (bitmap == null) {
                         localState.update {
-                            it.copy(statusBanner = "Could not decode selected care-tag image.")
+                            it.copy(
+                                useDemoBench = priorUseDemo,
+                                isStaticPreview = priorStatic,
+                                statusBanner = "Could not decode selected care-tag image.",
+                            )
                         }
-                        return@launch
+                    } else {
+                        val luma = withContext(Dispatchers.Default) { ImageBitmapUtils.bitmapToLuma(bitmap) }
+                        val ocr = container.ocrEngine.recognizeText(bitmap)
+                        if (luma != null) {
+                            applyVisionFrame(luma, ocr.text, ocr.engineName, isStaticPreview = true)
+                            localState.update { it.copy(useDemoBench = false, isFrozen = true, isStaticPreview = true) }
+                        } else {
+                            localState.update {
+                                it.copy(
+                                    useDemoBench = priorUseDemo,
+                                    isStaticPreview = priorStatic,
+                                    statusBanner = "Could not read pixels from selected image.",
+                                )
+                            }
+                        }
                     }
-                    val luma = withContext(Dispatchers.Default) { ImageBitmapUtils.bitmapToLuma(bitmap) }
-                    val ocr = container.ocrEngine.recognizeText(bitmap)
-                    if (luma != null) {
-                        applyVisionFrame(luma, ocr.text, ocr.engineName, isStaticPreview = true)
-                    }
-                    localState.update { it.copy(isFrozen = true, isStaticPreview = true) }
                 } catch (_: OutOfMemoryError) {
-                    localState.update { it.copy(statusBanner = "Image too large to analyze.") }
+                    localState.update {
+                        it.copy(
+                            useDemoBench = priorUseDemo,
+                            isStaticPreview = priorStatic,
+                            statusBanner = "Image too large to analyze.",
+                        )
+                    }
                 } catch (_: RuntimeException) {
-                    localState.update { it.copy(statusBanner = "Unable to analyze selected image.") }
+                    localState.update {
+                        it.copy(
+                            useDemoBench = priorUseDemo,
+                            isStaticPreview = priorStatic,
+                            statusBanner = "Unable to analyze selected image.",
+                        )
+                    }
                 } finally {
                     if (bitmap != null && !bitmap.isRecycled) bitmap.recycle()
                     localState.update { it.copy(isAnalyzing = false) }
@@ -301,6 +336,10 @@ class ScanViewModel(
                     it.copy(
                         useDemoBench = false,
                         isStaticPreview = true,
+                        isFrozen = false,
+                        previewBitmap = null,
+                        contrastBefore = 0,
+                        contrastAfter = 0,
                         currentTag = tag,
                         sources = sources,
                         ocrText = bounded,
@@ -328,7 +367,8 @@ class ScanViewModel(
                         includeFibersAndWarnings = tier == AppTier.PRO,
                         applyClahe = clahe,
                     )
-                res to ImageBitmapUtils.lumaToBitmap(enhanced)
+                val previewBmp = if (isStaticPreview) ImageBitmapUtils.lumaToBitmap(enhanced) else null
+                res to previewBmp
             }
         savedStateHandle.saveScanSnapshot(
             fusion.tag,
@@ -339,6 +379,7 @@ class ScanViewModel(
         )
         localState.update {
             it.copy(
+                useDemoBench = false,
                 isStaticPreview = isStaticPreview,
                 currentTag = fusion.tag,
                 sources = fusion.sources,
@@ -390,7 +431,7 @@ class ScanViewModel(
                 when (result) {
                     is SaveGarmentResult.Saved -> "Saved \"$cleanName\" to Digital Wardrobe."
                     SaveGarmentResult.FreeLimitReached ->
-                        "Free wardrobe limit (15 cards) reached. Switch to Pro Preview in Settings for unlimited."
+                        "Free wardrobe limit (15 cards) reached. Upgrade to Pro in Settings for unlimited cards."
                 }
             localState.update { it.copy(statusBanner = msg) }
         }
@@ -413,7 +454,58 @@ class ScanViewModel(
     }
 }
 
-private fun isLiveFeedState(state: ScanUiState): Boolean = !state.useDemoBench && !state.isStaticPreview
+private fun isLiveFeedState(state: ScanUiState): Boolean =
+    !state.useDemoBench && !state.isStaticPreview && !state.isFrozen
+
+private fun reevaluateScanTier(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    localState: MutableStateFlow<ScanUiState>,
+    savedStateHandle: SavedStateHandle,
+) {
+    val current = localState.value
+    val tier = container.entitlementRepository.tier.value
+    if (current.ocrText.isBlank()) return
+    scope.launch {
+        val (fibers, warnings) =
+            withContext(Dispatchers.Default) {
+                val decoded = CareTextDecoder.decode(current.ocrText)
+                val parsedFibers = if (tier == AppTier.PRO) FiberBlendParser.parse(current.ocrText) else emptyList()
+                val parsedWarnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
+                parsedFibers to parsedWarnings
+            }
+        localState.update { state ->
+            val nextTag = state.currentTag.copy(fibers = fibers, warnings = warnings)
+            savedStateHandle.saveScanSnapshot(
+                nextTag,
+                state.ocrText,
+                state.activePresetId,
+                state.useDemoBench,
+                state.isStaticPreview,
+            )
+            state.copy(currentTag = nextTag)
+        }
+    }
+}
+
+private fun toggleScanClahe(
+    scope: kotlinx.coroutines.CoroutineScope,
+    container: AppContainer,
+    localState: MutableStateFlow<ScanUiState>,
+    onRestoreDemo: (DemoCareBenchPreset) -> Unit,
+) {
+    scope.launch {
+        val next = !localState.value.claheEnabled
+        container.preferencesRepository.setClaheEnabled(next)
+        localState.update { it.copy(claheEnabled = next) }
+        if (localState.value.useDemoBench) {
+            val preset =
+                DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
+                    ?: DemoCareBenchCatalog.presets.first()
+            onRestoreDemo(preset)
+        }
+    }
+}
 
 private fun restoreScanState(savedStateHandle: SavedStateHandle, container: AppContainer): ScanUiState {
     val rawSymbols = savedStateHandle.get<String>(ScanViewModel.KEY_SYMBOLS)
@@ -423,21 +515,22 @@ private fun restoreScanState(savedStateHandle: SavedStateHandle, container: AppC
         ?: DemoCareBenchCatalog.presets.first().id
     val useDemo = savedStateHandle.get<Boolean>(ScanViewModel.KEY_USE_DEMO) ?: true
     val isStaticPreview = savedStateHandle.get<Boolean>(ScanViewModel.KEY_STATIC_PREVIEW) ?: false
-    if (restoredSymbols.isEmpty() && restoredOcr.isBlank()) {
-        return ScanUiState(activePresetId = presetId, useDemoBench = useDemo, isStaticPreview = isStaticPreview)
+    return if (restoredSymbols.isEmpty() && restoredOcr.isBlank()) {
+        ScanUiState(activePresetId = presetId, useDemoBench = useDemo, isStaticPreview = isStaticPreview)
+    } else {
+        val tier = container.entitlementRepository.tier.value
+        val decoded = CareTextDecoder.decode(restoredOcr)
+        val fibers = if (tier == AppTier.PRO) FiberBlendParser.parse(restoredOcr) else emptyList()
+        val warnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
+        ScanUiState(
+            useDemoBench = useDemo,
+            isStaticPreview = isStaticPreview,
+            activePresetId = presetId,
+            currentTag = CareTag(symbols = restoredSymbols, fibers = fibers, warnings = warnings),
+            sources = restoredSymbols.keys.associateWith { SlotSource.MANUAL },
+            ocrText = restoredOcr,
+        )
     }
-    val tier = container.entitlementRepository.tier.value
-    val decoded = CareTextDecoder.decode(restoredOcr)
-    val fibers = if (tier == AppTier.PRO) FiberBlendParser.parse(restoredOcr) else emptyList()
-    val warnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
-    return ScanUiState(
-        useDemoBench = useDemo,
-        isStaticPreview = isStaticPreview,
-        activePresetId = presetId,
-        currentTag = CareTag(symbols = restoredSymbols, fibers = fibers, warnings = warnings),
-        sources = restoredSymbols.keys.associateWith { SlotSource.MANUAL },
-        ocrText = restoredOcr,
-    )
 }
 
 private fun SavedStateHandle.saveScanSnapshot(

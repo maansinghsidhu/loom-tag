@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -65,22 +66,22 @@ fun StitchedCareBadge(
         label = "stitchScale",
     )
     val semantics = LoomTagTheme.semantic
-    val (bgColor, accentColor, labelColor) = resolveBadgeColors(symbol, semantics)
+    val palette = resolveBadgePalette(symbol, semantics)
     val stitchColor =
         if (symbol == null) {
-            semantics.stitchThread.copy(alpha = 0.65f)
+            semantics.stitchThread
         } else {
-            accentColor.copy(alpha = 0.42f)
+            palette.accent.copy(alpha = 0.48f)
         }
     val a11yText =
         if (symbol != null) {
-            "${symbol.accessibilityLabel}. Tap to adjust."
+            "${category.label}: ${symbol.accessibilityLabel}. ${symbol.description}"
         } else {
-            "${category.label}: Not set. Tap to choose."
+            "${category.label}: Not assigned"
         }
 
     Surface(
-        color = bgColor,
+        color = palette.background,
         shape = RoundedCornerShape(14.dp),
         modifier =
         modifier
@@ -91,7 +92,11 @@ fun StitchedCareBadge(
                 scaleY = scale
             }
             .clip(RoundedCornerShape(14.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(
+                role = Role.Button,
+                onClickLabel = "Adjust ${category.label} symbol",
+                onClick = onClick,
+            )
             .semantics(mergeDescendants = true) { contentDescription = a11yText },
     ) {
         Box(
@@ -119,39 +124,37 @@ fun StitchedCareBadge(
                 category = category,
                 symbol = symbol,
                 source = source,
-                glyphColor = accentColor,
-                labelColor = labelColor,
+                palette = palette,
             )
         }
     }
 }
 
+private data class BadgePalette(val background: Color, val accent: Color, val titleText: Color, val bodyText: Color)
+
 @Composable
-private fun BadgeTileContent(
-    category: CareCategory,
-    symbol: CareSymbol?,
-    source: SlotSource?,
-    glyphColor: Color,
-    labelColor: Color,
-) {
+private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source: SlotSource?, palette: BadgePalette) {
+    val isLargeFont = LocalDensity.current.fontScale >= 1.3f
+    val maxTextLines = if (isLargeFont) 4 else 2
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = category.label.uppercase(),
                 style = MaterialTheme.typography.labelSmall,
-                color = labelColor,
+                color = palette.accent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             if (source != null && symbol != null) {
                 Text(
-                    text = source.name,
+                    text = source.displayTag(),
                     style = TabularMetricStyle.copy(fontSize = MaterialTheme.typography.labelSmall.fontSize),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.bodyText,
                     maxLines = 1,
                 )
             }
@@ -162,23 +165,23 @@ private fun BadgeTileContent(
         ) {
             CareSymbolGlyph(
                 symbol = symbol,
-                size = 42.dp,
-                tint = if (symbol != null) glyphColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                size = 40.dp,
+                tint = if (symbol != null) palette.accent else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = symbol?.title ?: "Tap to assign",
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
+                    color = palette.titleText,
+                    maxLines = maxTextLines,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (symbol != null) {
                     Text(
                         text = symbol.description,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        color = palette.bodyText,
+                        maxLines = maxTextLines,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -187,21 +190,44 @@ private fun BadgeTileContent(
     }
 }
 
+private fun SlotSource.displayTag(): String = when (this) {
+    SlotSource.GLYPH -> "Icon"
+    SlotSource.TEXT -> "Text"
+    SlotSource.FUSED -> "Matched"
+    SlotSource.MANUAL -> "Edited"
+}
+
 @Composable
-private fun resolveBadgeColors(
+private fun resolveBadgePalette(
     symbol: CareSymbol?,
     semantic: io.appfactory.loomtag.ui.theme.LoomSemanticColors,
-): Triple<Color, Color, Color> = when (symbol?.severity) {
+): BadgePalette = when (symbol?.severity) {
     CareSeverity.PROHIBITED ->
-        Triple(semantic.ironRedContainer.copy(alpha = 0.72f), semantic.ironRed, semantic.onIronRedContainer)
+        BadgePalette(
+            background = semantic.ironRedContainer.copy(alpha = 0.78f),
+            accent = semantic.ironRed,
+            titleText = semantic.onIronRedContainer,
+            bodyText = semantic.onIronRedContainer.copy(alpha = 0.84f),
+        )
     CareSeverity.RELAXED ->
-        Triple(semantic.safeMintContainer.copy(alpha = 0.72f), semantic.safeMint, semantic.onSafeMintContainer)
+        BadgePalette(
+            background = semantic.safeMintContainer.copy(alpha = 0.78f),
+            accent = semantic.safeMint,
+            titleText = semantic.onSafeMintContainer,
+            bodyText = semantic.onSafeMintContainer.copy(alpha = 0.84f),
+        )
     CareSeverity.CAUTION ->
-        Triple(MaterialTheme.colorScheme.surfaceContainer, semantic.cobalt, semantic.cobalt)
+        BadgePalette(
+            background = MaterialTheme.colorScheme.surfaceContainer,
+            accent = semantic.cobalt,
+            titleText = MaterialTheme.colorScheme.onSurface,
+            bodyText = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     null ->
-        Triple(
-            MaterialTheme.colorScheme.surfaceContainerLowest,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.onSurfaceVariant,
+        BadgePalette(
+            background = MaterialTheme.colorScheme.surfaceContainerLowest,
+            accent = MaterialTheme.colorScheme.onSurfaceVariant,
+            titleText = MaterialTheme.colorScheme.onSurface,
+            bodyText = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 }

@@ -82,15 +82,16 @@ object VisionFusion {
         )
     }
 
-    /** Full on-device pipeline over a luminance frame: CLAHE → glyph row → fusion with OCR text. */
+    /** Full on-device pipeline over a luminance frame: downscale -> CLAHE -> glyph row -> fusion with OCR text. */
     fun analyze(
         frame: LumaImage,
         ocrText: String,
         includeFibersAndWarnings: Boolean,
         applyClahe: Boolean = true,
     ): Pair<FusionResult, LumaImage> {
-        val before = frame.contrastSpread()
-        val enhanced = if (applyClahe) Clahe.apply(frame) else frame
+        val working = frame.downscaled(MAX_ENHANCE_EDGE)
+        val before = working.contrastSpread()
+        val enhanced = if (applyClahe) Clahe.apply(working) else working
         val glyphs = GlyphRowDetector.detect(enhanced)
         val result =
             fuse(
@@ -102,4 +103,6 @@ object VisionFusion {
             )
         return result to enhanced
     }
+
+    private const val MAX_ENHANCE_EDGE = 960
 }

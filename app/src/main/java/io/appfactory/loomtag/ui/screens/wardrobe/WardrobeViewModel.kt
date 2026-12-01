@@ -1,15 +1,19 @@
 package io.appfactory.loomtag.ui.screens.wardrobe
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.care.LoadCompatibilityEngine
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
 import io.appfactory.loomtag.domain.care.LoadGarmentInput
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
+import io.appfactory.loomtag.domain.wardrobe.WardrobeExportFormatter
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.LoomTagWidgetUpdater
@@ -34,6 +38,7 @@ data class WardrobeUiState(
     val selectedForLoadIds: Set<Long> = emptySet(),
     val loadReport: LoadCompatibilityReport? = null,
     val expandedSeasonalId: Long? = null,
+    val lastDeletedGarment: GarmentCard? = null,
     val statusBanner: String? = null,
 )
 
@@ -48,13 +53,18 @@ sealed interface WardrobeAction {
 
     data class SelectAllForLoad(val ids: List<Long>) : WardrobeAction
 
+    data object ClearLoadSelection : WardrobeAction
+
     data class ToggleSeasonalExpanded(val id: Long) : WardrobeAction
 
     data object ClearBanner : WardrobeAction
 }
 
-class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
-    private val localState = MutableStateFlow(WardrobeUiState())
+class WardrobeViewModel(
+    private val container: AppContainer,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val localState = MutableStateFlow(restoreWardrobeState(savedStateHandle))
 
     val uiState: StateFlow<WardrobeUiState> =
         combine(
@@ -94,16 +104,24 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = WardrobeUiState(),
+            initialValue = localState.value,
         )
 
     fun dispatch(action: WardrobeAction) {
         when (action) {
-            is WardrobeAction.SetTab -> localState.update { it.copy(activeTab = action.tab) }
-            is WardrobeAction.UpdateSearch -> localState.update { it.copy(searchQuery = action.query) }
+            is WardrobeAction.SetTab -> {
+                savedStateHandle[KEY_TAB] = action.tab.name
+                localState.update { it.copy(activeTab = action.tab) }
+            }
+            is WardrobeAction.UpdateSearch -> {
+                savedStateHandle[KEY_QUERY] = action.query
+                localState.update { it.copy(searchQuery = action.query) }
+            }
             is WardrobeAction.SelectCycleFilter ->
                 localState.update { state ->
-                    state.copy(selectedCycleFilter = if (state.selectedCycleFilter == action.tag) null else action.tag)
+                    val next = if (state.selectedCycleFilter == action.tag) null else action.tag
+                    savedStateHandle[KEY_CYCLE] = next?.name
+                    state.copy(selectedCycleFilter = next)
                 }
             is WardrobeAction.ToggleLoadSelection ->
                 localState.update { state ->
@@ -117,11 +135,13 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
                 }
             is WardrobeAction.SelectAllForLoad ->
                 localState.update { it.copy(selectedForLoadIds = action.ids.take(6).toSet()) }
+            WardrobeAction.ClearLoadSelection ->
+                localState.update { it.copy(selectedForLoadIds = emptySet()) }
             is WardrobeAction.ToggleSeasonalExpanded ->
                 localState.update { state ->
                     state.copy(expandedSeasonalId = if (state.expandedSeasonalId == action.id) null else action.id)
                 }
-            WardrobeAction.ClearBanner -> localState.update { it.copy(statusBanner = null) }
+            WardrobeAction.ClearBanner -> localState.update { it.copy(statusBanner = null, lastDeletedGarment = null) }
         }
     }
 
@@ -129,7 +149,7 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.preferencesRepository.setPlannedLoadSummary(summary)
             LoomTagWidgetUpdater.refreshAll(context.applicationContext)
-            localState.update { it.copy(statusBanner = "Pinned load plan to Home Widget.") }
+            localState.update { it.copy(statusBanner = "Pinned load plan to Home Widget.", lastDeletedGarment = null) }
         }
     }
 
@@ -145,16 +165,30 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    fun deleteGarment(id: Long) {
+    fun deleteGarment(card: GarmentCard) {
         viewModelScope.launch {
-            container.wardrobeRepository.delete(id)
+            container.wardrobeRepository.delete(card.id)
+            localState.update {
+                it.copy(
+                    lastDeletedGarment = card.copy(id = 0L),
+                    statusBanner = "Removed \"${card.name}\".",
+                )
+            }
+        }
+    }
+
+    fun undoLastDelete() {
+        val card = localState.value.lastDeletedGarment ?: return
+        viewModelScope.launch {
+            container.wardrobeRepository.save(card, container.entitlementRepository.tier.value)
+            localState.update { it.copy(lastDeletedGarment = null, statusBanner = "Restored \"${card.name}\".") }
         }
     }
 
     fun seedSampleWardrobe() {
         viewModelScope.launch {
             container.wardrobeRepository.seedStarterPile()
-            localState.update { it.copy(statusBanner = "Added 4 sample wardrobe cards.") }
+            localState.update { it.copy(statusBanner = "Added 4 sample wardrobe cards.", lastDeletedGarment = null) }
         }
     }
 
@@ -167,7 +201,7 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
                 content = md,
                 mimeType = "text/markdown",
                 chooserTitle = "Export Wardrobe Care Sheet",
-            )?.let { msg -> localState.update { it.copy(statusBanner = msg) } }
+            )?.let { msg -> localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) } }
         }
     }
 
@@ -180,29 +214,51 @@ class WardrobeViewModel(private val container: AppContainer) : ViewModel() {
                 content = json,
                 mimeType = "application/json",
                 chooserTitle = "Export Wardrobe Backup",
-            )?.let { msg -> localState.update { it.copy(statusBanner = msg) } }
+            )?.let { msg -> localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) } }
         }
     }
 
     fun importJsonBackup(rawJson: String) {
         viewModelScope.launch {
-            val count = container.wardrobeRepository.importJson(rawJson, container.entitlementRepository.tier.value)
+            val tier = container.entitlementRepository.tier.value
+            val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
+            val imported = container.wardrobeRepository.importJson(rawJson, tier)
             val msg =
-                if (count > 0) {
-                    "Imported $count garment care card(s)."
-                } else {
-                    "No garments imported (invalid JSON or free limit ${WardrobeRepository.FREE_LIMIT} reached)."
+                when {
+                    imported > 0 && imported < parsedCount ->
+                        "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})."
+                    imported > 0 -> "Imported $imported garment care card(s)."
+                    parsedCount > 0 ->
+                        "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited."
+                    else -> "No valid garment care cards found in backup text."
                 }
-            localState.update { it.copy(statusBanner = msg) }
+            localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) }
         }
     }
 
     companion object {
+        internal const val KEY_TAB = "wardrobe_tab"
+        internal const val KEY_QUERY = "wardrobe_query"
+        internal const val KEY_CYCLE = "wardrobe_cycle"
+
         fun factory(container: AppContainer): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = WardrobeViewModel(container) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T =
+                WardrobeViewModel(container, extras.createSavedStateHandle()) as T
         }
     }
+}
+
+private fun restoreWardrobeState(savedStateHandle: SavedStateHandle): WardrobeUiState {
+    val tab =
+        runCatching { WardrobeTab.valueOf(savedStateHandle.get<String>(WardrobeViewModel.KEY_TAB).orEmpty()) }
+            .getOrDefault(WardrobeTab.CLOSET)
+    val query = savedStateHandle.get<String>(WardrobeViewModel.KEY_QUERY).orEmpty()
+    val cycle =
+        savedStateHandle.get<String>(WardrobeViewModel.KEY_CYCLE)?.let { name ->
+            runCatching { WashCycleTag.valueOf(name) }.getOrNull()
+        }
+    return WardrobeUiState(activeTab = tab, searchQuery = query, selectedCycleFilter = cycle)
 }
 
 private suspend fun exportAndShare(

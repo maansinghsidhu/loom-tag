@@ -24,7 +24,7 @@ LoomTag is built around a **Tactile Woven Textile & Clean Utility Lab** design l
 
 ## Free & Pro Features
 
-LoomTag ships with a zero-billing two-tier architecture (`AppTier.FREE` / `AppTier.PRO` via `EntitlementRepository`, `BuildConfig.BILLING_ENABLED = false`). Switch between **Free** and **Pro Preview** anytime in **Settings**.
+LoomTag provides full core features for free, optional LoomTag Pro plans (testable anytime via Developer & Preview in Settings), and strictly optional cloud wardrobe sync in the Play edition.
 
 ### Free
 - **Live Macro CameraX + CLAHE + Torch**: Real-time CameraX macro scanning with torch toggle, photo import, Demo Care-Tag Bench, and CLAHE contrast enhancement for faded labels.
@@ -43,11 +43,12 @@ LoomTag ships with a zero-billing two-tier architecture (`AppTier.FREE` / `AppTi
 
 ---
 
-## Privacy Guarantee
+## Privacy Guarantee & Cloud Backup
 
 | Guarantee | LoomTag Behavior |
 | :--- | :--- |
 | **Network Access (`foss`)** | **Zero `INTERNET` permission** in the open-source `foss` flavor — offline by manifest enforcement |
+| **Network Access (`play`)** | Tenant-isolated Firebase Auth & named Firestore `loom-tag` backup (strictly opt-in via Settings with in-app account deletion) |
 | **Offline Execution** | **100% on-device** CLAHE vision pipeline, OCR, ISO symbol decoding, fiber parsing, and stain triage |
 | **Ads & Trackers** | **Zero ads, zero ad SDKs, zero analytics, zero telemetry** |
 | **Account & Login Wall** | **Zero mandatory sign-up** — opens directly onto the Scan bench |
