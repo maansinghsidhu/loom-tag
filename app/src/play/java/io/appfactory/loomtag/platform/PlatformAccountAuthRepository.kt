@@ -21,11 +21,11 @@ import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import io.appfactory.loomtag.BuildConfig
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.tasks.await
-import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Play-flavor tenant-isolated Firebase Auth + Credential Manager Google Sign-In repository.
@@ -58,10 +58,9 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
     }
 
     override val isFirebaseConfigured: Boolean
-        get() =
-            !isRobolectric &&
-                BuildConfig.FIREBASE_TENANT_ID.isNotBlank() &&
-                FirebaseApp.getApps(context).isNotEmpty()
+        get() = !isRobolectric &&
+            BuildConfig.FIREBASE_TENANT_ID.isNotBlank() &&
+            FirebaseApp.getApps(context).isNotEmpty()
 
     private fun tenantAuth(): FirebaseAuth = FirebaseAuth.getInstance().apply {
         val configuredTenantId = BuildConfig.FIREBASE_TENANT_ID.trim()
@@ -138,10 +137,8 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         }
     }
 
-    private suspend fun performFirebaseEmailSignIn(
-        email: String,
-        password: String,
-    ): Result<AccountState.SignedIn> = try {
+    private suspend fun performFirebaseEmailSignIn(email: String, password: String): Result<AccountState.SignedIn> =
+        try {
         val authResult = tenantAuth().signInWithEmailAndPassword(email, password).await()
         val user = checkNotNull(authResult.user)
         lastAuthEpochMs.set(System.currentTimeMillis())

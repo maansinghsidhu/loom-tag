@@ -223,11 +223,7 @@ private fun AuthFeedbackBanners(errorMessage: String?, infoMessage: String?) {
 }
 
 @Composable
-private fun GoogleContinueCard(
-    isSubmitting: Boolean,
-    isFirebaseConfigured: Boolean,
-    onClick: () -> Unit,
-) {
+private fun GoogleContinueCard(isSubmitting: Boolean, isFirebaseConfigured: Boolean, onClick: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
@@ -436,11 +432,7 @@ private fun FossOfflineProfileCard(
 }
 
 @Composable
-private fun ForgotPasswordDialog(
-    initialEmail: String,
-    onDismiss: () -> Unit,
-    onSendReset: (String) -> Unit,
-) {
+private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, onSendReset: (String) -> Unit) {
     var email by rememberSaveable(initialEmail) { mutableStateOf(initialEmail) }
     AlertDialog(
         onDismissRequest = onDismiss,

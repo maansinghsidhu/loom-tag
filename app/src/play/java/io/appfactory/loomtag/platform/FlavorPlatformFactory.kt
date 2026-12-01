@@ -12,13 +12,12 @@ object FlavorPlatformFactory {
         wardrobeRepository: WardrobeRepository,
         preferencesRepository: LoomTagPreferencesRepository,
         entitlementRepository: EntitlementRepository,
-    ): CloudSyncRepository =
-        PlatformCloudSyncRepository(
-            context = context,
-            wardrobeRepository = wardrobeRepository,
-            preferencesRepository = preferencesRepository,
-            entitlementRepository = entitlementRepository,
-        )
+    ): CloudSyncRepository = PlatformCloudSyncRepository(
+        context = context,
+        wardrobeRepository = wardrobeRepository,
+        preferencesRepository = preferencesRepository,
+        entitlementRepository = entitlementRepository,
+    )
 
     fun createTagOcrEngine(@Suppress("UNUSED_PARAMETER") context: Context): TagOcrEngine = PlatformTagOcrEngine()
 

@@ -130,20 +130,10 @@ fun StitchedCareBadge(
     }
 }
 
-private data class BadgePalette(
-    val background: Color,
-    val accent: Color,
-    val titleText: Color,
-    val bodyText: Color,
-)
+private data class BadgePalette(val background: Color, val accent: Color, val titleText: Color, val bodyText: Color)
 
 @Composable
-private fun BadgeTileContent(
-    category: CareCategory,
-    symbol: CareSymbol?,
-    source: SlotSource?,
-    palette: BadgePalette,
-) {
+private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source: SlotSource?, palette: BadgePalette) {
     val isLargeFont = LocalDensity.current.fontScale >= 1.3f
     val maxTextLines = if (isLargeFont) 4 else 2
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

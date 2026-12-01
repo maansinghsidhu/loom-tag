@@ -15,6 +15,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import io.appfactory.loomtag.BuildConfig
 import io.appfactory.loomtag.data.preferences.LoomTagPreferencesRepository
 import io.appfactory.loomtag.data.repository.WardrobeRepository
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,7 +27,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import org.json.JSONArray
-import java.io.IOException
 
 private val Context.cloudSyncMetaStore by preferencesDataStore(
     name = "cloud_sync_meta",
@@ -55,12 +55,11 @@ class PlatformCloudSyncRepository(
     private val isRobolectric: Boolean
         get() = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 
-    private fun isLiveFirestoreReady(account: AccountState.SignedIn): Boolean =
-        !isRobolectric &&
-            !account.isPreviewSession &&
-            BuildConfig.FIREBASE_TENANT_ID.isNotBlank() &&
-            BuildConfig.FIRESTORE_DATABASE_ID.isNotBlank() &&
-            FirebaseApp.getApps(context).isNotEmpty()
+    private fun isLiveFirestoreReady(account: AccountState.SignedIn): Boolean = !isRobolectric &&
+        !account.isPreviewSession &&
+        BuildConfig.FIREBASE_TENANT_ID.isNotBlank() &&
+        BuildConfig.FIRESTORE_DATABASE_ID.isNotBlank() &&
+        FirebaseApp.getApps(context).isNotEmpty()
 
     private fun namedFirestore(): FirebaseFirestore =
         FirebaseFirestore.getInstance(FirebaseApp.getInstance(), BuildConfig.FIRESTORE_DATABASE_ID)
@@ -143,9 +142,7 @@ class PlatformCloudSyncRepository(
         _syncStatus.value = CloudSyncStatus()
     }
 
-    private suspend fun restoreRemoteIfLocalEmpty(
-        backupRef: com.google.firebase.firestore.DocumentReference,
-    ): Int {
+    private suspend fun restoreRemoteIfLocalEmpty(backupRef: com.google.firebase.firestore.DocumentReference): Int {
         val localEmpty = wardrobeRepository.databaseCountOrZero() == 0
         if (!localEmpty) return 0
         val snapshot = backupRef.get().await()
@@ -160,10 +157,7 @@ class PlatformCloudSyncRepository(
     private suspend fun WardrobeRepository.databaseCountOrZero(): Int =
         runCatching { JSONArray(exportJson()).length() }.getOrDefault(0)
 
-    private suspend fun uploadSafePreferences(
-        userDoc: com.google.firebase.firestore.DocumentReference,
-        nowMs: Long,
-    ) {
+    private suspend fun uploadSafePreferences(userDoc: com.google.firebase.firestore.DocumentReference, nowMs: Long) {
         val prefs = preferencesRepository.getSync()
         val safePrefs =
             mapOf(
@@ -214,12 +208,11 @@ class PlatformCloudSyncRepository(
         _syncStatus.value = CloudSyncStatus(lastSyncedAtMs = timestampMs, isSyncing = false, lastSummary = summary)
     }
 
-    private fun buildSyncSummary(uploadedCount: Int, restoredCount: Int): String =
-        if (restoredCount > 0) {
-            "Synced $uploadedCount card(s) · restored $restoredCount from cloud"
-        } else {
-            "Backed up $uploadedCount care card(s)"
-        }
+    private fun buildSyncSummary(uploadedCount: Int, restoredCount: Int): String = if (restoredCount > 0) {
+        "Synced $uploadedCount card(s) · restored $restoredCount from cloud"
+    } else {
+        "Backed up $uploadedCount care card(s)"
+    }
 
     private companion object {
         const val TAG = "PlatformCloudSync"

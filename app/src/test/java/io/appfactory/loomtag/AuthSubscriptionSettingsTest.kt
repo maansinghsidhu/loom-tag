@@ -348,9 +348,7 @@ private class FakeAccountAuthRepository(
     }
 }
 
-private class FakeCloudSyncRepository(
-    private val events: MutableList<String>,
-) : CloudSyncRepository {
+private class FakeCloudSyncRepository(private val events: MutableList<String>) : CloudSyncRepository {
     private val _syncStatus = MutableStateFlow(CloudSyncStatus(lastSyncedAtMs = 1_000L, lastSummary = "Synced"))
     override val syncStatus: StateFlow<CloudSyncStatus> = _syncStatus.asStateFlow()
     override val isCloudSyncSupported: Boolean = true

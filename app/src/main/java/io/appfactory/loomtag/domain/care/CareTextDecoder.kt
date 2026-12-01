@@ -175,22 +175,21 @@ object CareTextDecoder {
         return CareSymbolCatalog.washFor(cappedTemp, agitation)?.id
     }
 
-    fun detectWashTemp(text: String): Int? =
-        tempRegex.find(text)?.groupValues?.get(1)?.toInt()
-            ?: fahrenheitTempRegex.find(text)?.let { match ->
-                when (match.groupValues[1].toIntOrNull()) {
-                    in 80..90 -> 30
-                    in 100..110 -> 40
-                    120 -> 50
-                    140 -> 60
-                    160 -> 70
-                    200 -> 95
-                    else -> null
-                }
-            }
-            ?: when {
-                coldRegex.containsMatchIn(text) -> 30
-                warmRegex.containsMatchIn(text) -> 40
+    fun detectWashTemp(text: String): Int? = tempRegex.find(text)?.groupValues?.get(1)?.toInt()
+        ?: fahrenheitTempRegex.find(text)?.let { match ->
+            when (match.groupValues[1].toIntOrNull()) {
+                in 80..90 -> 30
+                in 100..110 -> 40
+                120 -> 50
+                140 -> 60
+                160 -> 70
+                200 -> 95
                 else -> null
             }
+        }
+        ?: when {
+            coldRegex.containsMatchIn(text) -> 30
+            warmRegex.containsMatchIn(text) -> 40
+            else -> null
+        }
 }

@@ -65,11 +65,7 @@ import io.appfactory.loomtag.ui.theme.TabularBodyStyle
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun SubscriptionSummaryCard(
-    tier: AppTier,
-    garmentCount: Int,
-    onOpenSubscription: () -> Unit,
-) {
+internal fun SubscriptionSummaryCard(tier: AppTier, garmentCount: Int, onOpenSubscription: () -> Unit) {
     val isPro = tier == AppTier.PRO
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -270,10 +266,7 @@ internal fun DataAndPrivacyCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun AboutAndGrowthCard(
-    context: Context,
-    onOpenLicenses: () -> Unit,
-) {
+internal fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
@@ -327,10 +320,7 @@ internal fun AboutAndGrowthCard(
 }
 
 @Composable
-internal fun DeveloperPreviewSection(
-    tier: AppTier,
-    onTogglePro: (Boolean) -> Unit,
-) {
+internal fun DeveloperPreviewSection(tier: AppTier, onTogglePro: (Boolean) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
