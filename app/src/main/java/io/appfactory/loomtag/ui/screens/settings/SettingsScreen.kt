@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -86,7 +87,6 @@ fun SettingsScreen(
 
     SettingsListBody(
         state = state,
-        context = context,
         onOpenAuth = onOpenAuth,
         onOpenSubscription = onOpenSubscription,
         onRequestLogout = { showLogoutDialog = true },
@@ -119,7 +119,6 @@ fun SettingsScreen(
 @Composable
 private fun SettingsListBody(
     state: SettingsUiState,
-    context: Context,
     onOpenAuth: () -> Unit,
     onOpenSubscription: () -> Unit,
     onRequestLogout: () -> Unit,
@@ -177,36 +176,54 @@ private fun SettingsListBody(
                     onToggleFahrenheit = { viewModel.dispatch(SettingsAction.SetFahrenheit(it)) },
                 )
             }
-            if (state.supportsByokRemote) {
-                item {
-                    ByokKeyCard(
-                        savedKey = state.preferences.byokGeminiKey,
-                        onSaveKey = { viewModel.dispatch(SettingsAction.SetByokKey(it)) },
-                    )
-                }
-            }
-            item {
-                DataAndPrivacyCard(
-                    onExportBackup = { viewModel.exportWardrobeBackup(context) },
-                    onOpenImport = onOpenImport,
-                    onClearCache = onRequestClearCache,
-                    onOpenPrivacy = { onOpenLegal(LegalDocType.PRIVACY) },
-                    onOpenTerms = { onOpenLegal(LegalDocType.TERMS) },
-                )
-            }
-            item {
-                AboutAndGrowthCard(
-                    context = context,
-                    onOpenLicenses = { onOpenLegal(LegalDocType.LICENSES) },
-                )
-            }
-            item {
-                DeveloperPreviewSection(
-                    tier = state.tier,
-                    onTogglePro = viewModel::toggleProPreview,
-                )
-            }
+            settingsTailItems(
+                state = state,
+                onOpenImport = onOpenImport,
+                onRequestClearCache = onRequestClearCache,
+                onOpenLegal = onOpenLegal,
+                viewModel = viewModel,
+            )
         }
+    }
+}
+
+private fun LazyListScope.settingsTailItems(
+    state: SettingsUiState,
+    onOpenImport: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onOpenLegal: (LegalDocType) -> Unit,
+    viewModel: SettingsViewModel,
+) {
+    if (state.supportsByokRemote) {
+        item {
+            ByokKeyCard(
+                savedKey = state.preferences.byokGeminiKey,
+                onSaveKey = { viewModel.dispatch(SettingsAction.SetByokKey(it)) },
+            )
+        }
+    }
+    item {
+        val ctx = LocalContext.current
+        DataAndPrivacyCard(
+            onExportBackup = { viewModel.exportWardrobeBackup(ctx) },
+            onOpenImport = onOpenImport,
+            onClearCache = onRequestClearCache,
+            onOpenPrivacy = { onOpenLegal(LegalDocType.PRIVACY) },
+            onOpenTerms = { onOpenLegal(LegalDocType.TERMS) },
+        )
+    }
+    item {
+        val ctx = LocalContext.current
+        AboutAndGrowthCard(
+            context = ctx,
+            onOpenLicenses = { onOpenLegal(LegalDocType.LICENSES) },
+        )
+    }
+    item {
+        DeveloperPreviewSection(
+            tier = state.tier,
+            onTogglePro = viewModel::toggleProPreview,
+        )
     }
 }
 

@@ -129,26 +129,7 @@ class ScanViewModel(
         when (action) {
             is ScanAction.SelectPreset -> selectDemoPreset(action.preset)
             ScanAction.ReevaluateTier -> reevaluateScanTier(viewModelScope, container, localState, savedStateHandle)
-            is ScanAction.SetDemoBench -> {
-                savedStateHandle[KEY_USE_DEMO] = action.useBench
-                savedStateHandle[KEY_STATIC_PREVIEW] = false
-                localState.update {
-                    it.copy(
-                        useDemoBench = action.useBench,
-                        isStaticPreview = false,
-                        isFrozen = false,
-                        previewBitmap = if (action.useBench) it.previewBitmap else null,
-                        contrastBefore = if (action.useBench) it.contrastBefore else 0,
-                        contrastAfter = if (action.useBench) it.contrastAfter else 0,
-                    )
-                }
-                if (action.useBench) {
-                    val preset =
-                        DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
-                            ?: DemoCareBenchCatalog.presets.first()
-                    selectDemoPreset(preset)
-                }
-            }
+            is ScanAction.SetDemoBench -> setDemoBench(action.useBench)
             ScanAction.CameraUnavailable -> {
                 savedStateHandle[KEY_USE_DEMO] = true
                 savedStateHandle[KEY_STATIC_PREVIEW] = false
@@ -163,6 +144,31 @@ class ScanViewModel(
             is ScanAction.EditSlot -> localState.update { it.copy(editingCategory = action.category) }
             is ScanAction.UpdateSlotSymbol -> updateSlotSymbol(action.category, action.symbolId)
             ScanAction.ClearStatusBanner -> localState.update { it.copy(statusBanner = null) }
+        }
+    }
+
+    private fun setDemoBench(useBench: Boolean) {
+        savedStateHandle[KEY_USE_DEMO] = useBench
+        savedStateHandle[KEY_STATIC_PREVIEW] = false
+        localState.update {
+            if (useBench) {
+                it.copy(useDemoBench = true, isStaticPreview = false, isFrozen = false)
+            } else {
+                it.copy(
+                    useDemoBench = false,
+                    isStaticPreview = false,
+                    isFrozen = false,
+                    previewBitmap = null,
+                    contrastBefore = 0,
+                    contrastAfter = 0,
+                )
+            }
+        }
+        if (useBench) {
+            val preset =
+                DemoCareBenchCatalog.presets.firstOrNull { it.id == localState.value.activePresetId }
+                    ?: DemoCareBenchCatalog.presets.first()
+            selectDemoPreset(preset)
         }
     }
 
