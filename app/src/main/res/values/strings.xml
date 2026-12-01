@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoomTag</string>
+    <string name="widget_description">Wash Load &amp; Stain SOS quick launcher</string>
+    <string name="shortcut_scan_short">Scan tag</string>
+    <string name="shortcut_scan_long">Scan care label</string>
+    <string name="shortcut_stain_short">Stain SOS</string>
+    <string name="shortcut_stain_long">Open Stain SOS triage</string>
+    <string name="shortcut_load_short">Load check</string>
+    <string name="shortcut_load_long">Check wash load</string>
+</resources>

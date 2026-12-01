@@ -1,0 +1,6 @@
+Initial release of LoomTag: Care Label Scanner.
+- Offline laundry care symbols scanner & ISO 3758 / ASTM D5489 stitched-badge decoder
+- Multilingual fibre-blend parser (cotton, linen, viscose, wool, silk, synthetics)
+- Chemistry-aware Stain SOS triage across 11 stains & 6 fabric types with timer notification actions
+- Wardrobe load compatibility checker, Glance home widget, Share Target & App Shortcuts
+- 100% offline FOSS build with zero INTERNET permission and zero trackers

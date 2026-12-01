@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top woven seam hanger loop -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,27 L45,23 C45,21.3 46.3,20 48,20 L60,20 C61.7,20 63,21.3 63,23 L63,27"
+        android:strokeColor="#B9AF9C"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Tactile unbleached linen woven care tag -->
+    <path
+        android:fillColor="#F4F1EA"
+        android:pathData="M34,26 L74,26 C77.3,26 80,28.7 80,32 L80,76 C80,79.3 77.3,82 74,82 L34,82 C30.7,82 28,79.3 28,76 L28,32 C28,28.7 30.7,26 34,26 Z" />
+
+    <!-- Dashed stitch outline (#B9AF9C) inset inside the linen label -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35,30.5 H41 M45,30.5 H51 M55,30.5 H61 M65,30.5 H71"
+        android:strokeColor="#B9AF9C"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35,77.5 H41 M45,77.5 H51 M55,77.5 H61 M65,77.5 H71"
+        android:strokeColor="#B9AF9C"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32.5,35 V41 M32.5,45 V51 M32.5,55 V61 M32.5,65 V71"
+        android:strokeColor="#B9AF9C"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M75.5,35 V41 M75.5,45 V51 M75.5,55 V61 M75.5,65 V71"
+        android:strokeColor="#B9AF9C"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+
+    <!-- Cobalt ISO wash tub (#1D4ED8) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M38,44 L41.5,63 L66.5,63 L70,44"
+        android:strokeColor="#1D4ED8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+    <!-- Wavy waterline inside wash tub -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.5,49 C42.5,46.5 45.5,46.5 48.5,49 C51.5,51.5 54.5,51.5 57.5,49 C60.5,46.5 63.5,46.5 68.5,49"
+        android:strokeColor="#1D4ED8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+    <!-- Gentle cycle bar beneath tub -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,69 H65"
+        android:strokeColor="#1D4ED8"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+
+    <!-- Fresh Mint (#0D9488) verified badge & checkmark -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M70,71m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0"
+        android:strokeColor="#F4F1EA"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M65.5,71.2 L68.6,74.3 L74.8,67.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+</vector>

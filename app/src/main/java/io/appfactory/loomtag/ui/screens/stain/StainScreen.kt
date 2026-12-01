@@ -1,0 +1,544 @@
+package io.appfactory.loomtag.ui.screens.stain
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.domain.care.CareCategory
+import io.appfactory.loomtag.domain.care.CareSymbol
+import io.appfactory.loomtag.domain.care.FabricGuideEntry
+import io.appfactory.loomtag.domain.care.Fiber
+import io.appfactory.loomtag.domain.stain.FabricType
+import io.appfactory.loomtag.domain.stain.StainStep
+import io.appfactory.loomtag.domain.stain.StainType
+import io.appfactory.loomtag.domain.stain.TrimFlag
+import io.appfactory.loomtag.platform.AppTier
+import io.appfactory.loomtag.ui.components.CareSymbolGlyph
+import io.appfactory.loomtag.ui.components.ProPreviewBanner
+import io.appfactory.loomtag.ui.components.RinseDrumSpinner
+import io.appfactory.loomtag.ui.components.WovenTwillHeader
+import io.appfactory.loomtag.ui.theme.LoomTagTheme
+import io.appfactory.loomtag.ui.theme.TabularBodyStyle
+
+@Composable
+fun StainScreen(viewModel: StainViewModel, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var pendingStepStart by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    val notifPermLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val step = pendingStepStart
+            pendingStepStart = null
+            if (granted && step != null) {
+                viewModel.startOrAdvanceNotificationTimer(context, step)
+            }
+        }
+
+    fun triggerTimerStep(stepIndex: Int) {
+        val needsPerm =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+        if (needsPerm) {
+            pendingStepStart = stepIndex
+            notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            viewModel.startOrAdvanceNotificationTimer(context, stepIndex)
+        }
+    }
+
+    StainScreenBody(
+        state = state,
+        viewModel = viewModel,
+        onTriggerTimerStep = ::triggerTimerStep,
+        onStopTimer = { viewModel.stopNotificationTimer(context) },
+        onOpenSettings = onOpenSettings,
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun StainScreenBody(
+    state: StainUiState,
+    viewModel: StainViewModel,
+    onTriggerTimerStep: (Int) -> Unit,
+    onStopTimer: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().statusBarsPadding().imePadding(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                WovenTwillHeader(
+                    title = "Stain & Symbol Lab",
+                    subtitle = "Stain × Fabric chemistry triage & ISO 3758 reference",
+                )
+            }
+            item {
+                StainTabSelector(
+                    activeTab = state.activeTab,
+                    onSelectTab = { viewModel.dispatch(StainAction.SetTab(it)) },
+                )
+            }
+            if (state.activeTab == StainTab.TRIAGE) {
+                item {
+                    StainFabricSelector(
+                        selectedStain = state.selectedStain,
+                        selectedFabric = state.selectedFabric,
+                        onSelectStain = viewModel::selectStain,
+                        onSelectFabric = viewModel::selectFabric,
+                    )
+                }
+                item { ProtocolSummaryCard(state) }
+                itemsIndexed(state.protocol.steps) { idx, step ->
+                    StainStepCard(
+                        index = idx,
+                        step = step,
+                        isActive = state.activeTimerStepIndex == idx,
+                        onPinAlert = { onTriggerTimerStep(idx) },
+                        onStopTimer = onStopTimer,
+                    )
+                }
+                item {
+                    ComplexStainAdvisorSection(
+                        state = state,
+                        onSelectSecondaryStain = { viewModel.dispatch(StainAction.SetSecondaryStain(it)) },
+                        onSelectSecondaryFiber = { viewModel.dispatch(StainAction.SetSecondaryFiber(it)) },
+                        onToggleTrim = { viewModel.dispatch(StainAction.ToggleTrimFlag(it)) },
+                        onRunAdvisor = { viewModel.dispatch(StainAction.RunComplexAdvisor) },
+                        onAskByok = viewModel::askByokGemini,
+                        onOpenSettings = onOpenSettings,
+                    )
+                }
+            } else {
+                glossaryItems(state, viewModel)
+            }
+            item { Spacer(Modifier.height(12.dp)) }
+        }
+    }
+}
+
+private fun LazyListScope.glossaryItems(state: StainUiState, viewModel: StainViewModel) {
+    item {
+        GlossarySearchHeader(
+            query = state.glossaryQuery,
+            selectedCategory = state.glossaryCategory,
+            onQueryChange = viewModel::updateGlossarySearch,
+            onSelectCategory = viewModel::selectGlossaryCategory,
+        )
+    }
+    if (state.filteredSymbols.isEmpty() && state.filteredFabrics.isEmpty()) {
+        item {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = "No care symbols or fabrics match \"${state.glossaryQuery}\".",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
+        }
+    } else {
+        items(state.filteredSymbols, key = { it.id }) { symbol ->
+            GlossarySymbolCard(symbol = symbol)
+        }
+        items(state.filteredFabrics, key = { it.fiber.name }) { guide ->
+            GlossaryFabricCard(guide = guide)
+        }
+    }
+}
+
+@Composable
+private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Unit) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SegmentedButton(
+            selected = activeTab == StainTab.TRIAGE,
+            onClick = { onSelectTab(StainTab.TRIAGE) },
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+        ) { Text("Stain SOS") }
+        SegmentedButton(
+            selected = activeTab == StainTab.GLOSSARY,
+            onClick = { onSelectTab(StainTab.GLOSSARY) },
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+        ) { Text("Symbol Glossary") }
+    }
+}
+
+@Composable
+private fun StainStepCard(
+    index: Int,
+    step: StainStep,
+    isActive: Boolean,
+    onPinAlert: () -> Unit,
+    onStopTimer: () -> Unit,
+) {
+    val borderColor =
+        if (isActive) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.outlineVariant
+        }
+    Surface(
+        color =
+        if (isActive) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, borderColor),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(text = "${index + 1}. ${step.title}", style = MaterialTheme.typography.titleSmall)
+                step.waitMinutes?.let { mins ->
+                    Text(
+                        text = "${mins}m soak",
+                        style = TabularBodyStyle,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            Text(step.detail, style = MaterialTheme.typography.bodySmall)
+            step.caution?.let { caution ->
+                Text(text = caution, style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onPinAlert, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (isActive) "Active in Notification" else "Pin Step Alert")
+                }
+                if (isActive) {
+                    OutlinedButton(onClick = onStopTimer, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Done")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GlossarySymbolCard(symbol: CareSymbol) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CareSymbolGlyph(symbol = symbol, size = 40.dp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(symbol.title, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "${symbol.category.label} · ${symbol.description}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GlossaryFabricCard(guide: FabricGuideEntry) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(text = "${guide.fiber.label} · Max ${guide.maxTempC} °C", style = MaterialTheme.typography.titleSmall)
+            Text(guide.cycleAdvice, style = MaterialTheme.typography.bodySmall)
+            Text(
+                text = "${guide.detergentRule} · ${guide.dryIronAdvice}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StainFabricSelector(
+    selectedStain: StainType,
+    selectedFabric: FabricType,
+    onSelectStain: (StainType) -> Unit,
+    onSelectFabric: (FabricType) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("1. Stain Type", style = MaterialTheme.typography.titleSmall)
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(StainType.entries) { stain ->
+                FilterChip(
+                    selected = stain == selectedStain,
+                    onClick = { onSelectStain(stain) },
+                    label = { Text("${stain.emoji} ${stain.label}") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+        Text("2. Fabric Type", style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FabricType.entries.forEach { fabric ->
+                FilterChip(
+                    selected = fabric == selectedFabric,
+                    onClick = { onSelectFabric(fabric) },
+                    label = { Text(fabric.label) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProtocolSummaryCard(state: StainUiState) {
+    val semantic = LoomTagTheme.semantic
+    Surface(
+        color = semantic.ironRedContainer.copy(alpha = 0.72f),
+        contentColor = semantic.onIronRedContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                RinseDrumSpinner(
+                    isSpinning = state.activeTimerStepIndex != null,
+                    size = 24.dp,
+                    tint = semantic.onIronRedContainer,
+                )
+                Text(state.protocol.title, style = MaterialTheme.typography.titleMedium)
+            }
+            Text(state.protocol.chemistryNote, style = MaterialTheme.typography.bodySmall)
+            state.protocol.neverDo.forEach { rule ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
+                    Icon(
+                        Icons.Outlined.WarningAmber,
+                        contentDescription = null,
+                        tint = semantic.onIronRedContainer,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(rule, style = MaterialTheme.typography.bodySmall, color = semantic.onIronRedContainer)
+                }
+            }
+            if (state.protocol.seeProfessional) {
+                Text(
+                    text = "Delicate silk + oil/dye warning: consider dry-cleaning before home treatment.",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = semantic.onIronRedContainer,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ComplexStainAdvisorSection(
+    state: StainUiState,
+    onSelectSecondaryStain: (StainType?) -> Unit,
+    onSelectSecondaryFiber: (Fiber?) -> Unit,
+    onToggleTrim: (TrimFlag) -> Unit,
+    onRunAdvisor: () -> Unit,
+    onAskByok: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    if (state.tier == AppTier.FREE) {
+        ProPreviewBanner(
+            featureTitle = "Complex Stain & Vintage Advisor",
+            featureSummary = "Multi-stain collisions, mixed fibers, acetate/metallic trims & optional BYOK Gemini.",
+            onOpenSettings = onOpenSettings,
+        )
+        return
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Outlined.Science, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text("Complex & Vintage Garment Advisor (Pro)", style = MaterialTheme.typography.titleSmall)
+            }
+            ComplexAdvisorControls(
+                state = state,
+                onSelectSecondaryStain = onSelectSecondaryStain,
+                onSelectSecondaryFiber = onSelectSecondaryFiber,
+                onToggleTrim = onToggleTrim,
+                onRunAdvisor = onRunAdvisor,
+                onAskByok = onAskByok,
+            )
+            ComplexAdvisorResults(state = state)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ComplexAdvisorControls(
+    state: StainUiState,
+    onSelectSecondaryStain: (StainType?) -> Unit,
+    onSelectSecondaryFiber: (Fiber?) -> Unit,
+    onToggleTrim: (TrimFlag) -> Unit,
+    onRunAdvisor: () -> Unit,
+    onAskByok: () -> Unit,
+) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        items(TrimFlag.entries) { flag ->
+            FilterChip(
+                selected = flag in state.selectedTrims,
+                onClick = { onToggleTrim(flag) },
+                label = { Text(flag.label) },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+    }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        listOf(null, StainType.GREASE, StainType.BLOOD, StainType.INK).forEach { sec ->
+            FilterChip(
+                selected = state.secondaryStain == sec,
+                onClick = { onSelectSecondaryStain(sec) },
+                label = { Text(sec?.let { "+ ${it.label}" } ?: "Single Stain") },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+        listOf(null, Fiber.SILK, Fiber.WOOL, Fiber.ACETATE).forEach { fib ->
+            FilterChip(
+                selected = state.secondaryFiber == fib,
+                onClick = { onSelectSecondaryFiber(fib) },
+                label = { Text(fib?.let { "Blend: ${it.label}" } ?: "No 2nd Fiber") },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = onRunAdvisor, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text("Run Offline Chemistry Plan")
+        }
+        if (state.supportsByokRemote && state.byokKeyPresent) {
+            OutlinedButton(
+                onClick = onAskByok,
+                enabled = !state.isAskingRemote,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(if (state.isAskingRemote) "Asking..." else "Ask BYOK Gemini")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ComplexAdvisorResults(state: StainUiState) {
+    state.complexAdvice?.let { advice ->
+        Text(advice.headline, style = MaterialTheme.typography.titleSmall)
+        advice.orderedSteps.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+        advice.riskWarnings.forEach {
+            Text("! $it", style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.onIronRedContainer)
+        }
+    }
+    state.byokRemoteResult?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+}
+
+@Composable
+private fun GlossarySearchHeader(
+    query: String,
+    selectedCategory: CareCategory?,
+    onQueryChange: (String) -> Unit,
+    onSelectCategory: (CareCategory?) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            label = { Text("Search symbols, °C, or fabrics") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(CareCategory.entries) { cat ->
+                FilterChip(
+                    selected = selectedCategory == cat,
+                    onClick = { onSelectCategory(cat) },
+                    label = { Text(cat.label) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+    }
+}

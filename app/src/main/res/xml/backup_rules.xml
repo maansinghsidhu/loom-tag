@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="datastore/loomtag_prefs.preferences_pb" />
+    <exclude
+        domain="file"
+        path="datastore/entitlements.preferences_pb" />
+</full-backup-content>
