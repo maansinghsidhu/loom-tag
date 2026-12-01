@@ -6,21 +6,21 @@ WHY LOOMTAG?
 - Instant value: Opens straight into the Scan bench with an interactive Demo Care-Tag Bench so you can test workflows immediately.
 
 FREE FEATURES
-- Live macro CameraX + CLAHE + Torch: Rescue faded or shadowed woven care labels with real-time macro framing, flashlight toggle, and Contrast Limited Adaptive Histogram Equalization (CLAHE), plus photo import and an interactive Demo Care-Tag Bench.
-- Offline ISO 3758 / ASTM symbol decoder with 1-tap tumbler slot correction: Tap any decoded symbol badge to refine uncertain glyphs in one swipe.
-- Searchable symbol & fabric glossary: Browse every ISO 3758 / ASTM D5489 symbol and fabric care profile with plain-English explanations.
-- Interactive Stain x Fabric triage + persistent notification step actions: 11 stain protocols adapted across 6 fabric families with forbidden-agent substitutions, temperature caps, "Never do" warnings, and hands-free sink timer notifications.
-- Up to 15 Digital Wardrobe Care Cards: Save garment care tags, notes, and pinned delicate alerts locally on your device.
-- Glance Wash Load & Stain SOS Widget: Check your pinned load summary and launch 1-tap Stain SOS protocols directly from your home screen.
-- Android Share Target (image/* & text/plain) + App Shortcuts: Share store care-tag photos or care-text snippets straight into LoomTag.
+- Macro CameraX + high-contrast boost + torch: Rescue faded or shadowed woven care labels with real-time macro framing, flashlight toggle, Contrast Limited Adaptive Histogram Equalization (CLAHE), photo import, and an interactive Demo Care-Tag Bench.
+- ISO 3758 / ASTM decoder & tumbler correction dial: Tap any decoded symbol badge to refine uncertain glyphs in one swipe across wash, bleach, tumble dry, natural dry, iron, and professional care.
+- Searchable symbol & fabric glossary: Browse every ISO 3758 / ASTM D5489 symbol and fabric care profile with plain-English laundering guidelines.
+- Stain x Fabric triage + sink timer alerts: 11 stain protocols across 6 fabric families with forbidden-agent substitutions, temperature caps, "Never do" warnings, and hands-free sink timer notifications.
+- Digital Wardrobe: Save garment care tags, notes, and pinned delicate alerts locally on your device.
+- Glance widget: Check your pinned load summary and launch 1-tap Stain SOS protocols directly from your home screen.
+- Fiber-blend parser: Parse multilingual fiber percentages and extract special care warnings from tag text.
+- Smart Load Compatibility Checker: Detect wash temperature, agitation, bleach, and heat conflicts across garments, split incompatible piles into safe sub-loads, and pin active summaries to your Glance widget.
+- Complex Stain Advisor: 100% offline mixed-fiber and fragile-trim triage (lace, sequins, leather, beading, vintage).
 
-PRO FEATURES (100% ON-DEVICE, FREE <-> PRO PREVIEW IN SETTINGS)
-- Multi-Tag & Fiber-Blend parser + special care warnings: Parse multilingual fiber percentages (Cotton, Linen, Viscose/Modal/Lyocell, Wool, Cashmere, Silk, Polyester, Polyamide/Nylon, Elastane, Acrylic, Acetate) and extract special care warnings from tag text.
-- Smart Laundry Load Compatibility Checker + auto sub-load grouping + pin summary to widget: Detect wash temperature, agitation, bleach, and heat conflicts across garments, split incompatible piles into safe sub-loads, and pin the active load summary to your Glance widget.
-- Unlimited Digital Wardrobe Care Cards + seasonal storage checklists + Markdown (.md) & JSON (.json) export/backup: Store unlimited garments, track moth/humidity/folded seasonal storage prep, and export or restore your wardrobe via Markdown and JSON.
-- Complex Stain & Vintage Garment Advisor: 100% offline mixed-fiber and fragile-trim triage (lace, sequins, leather, beading, vintage), plus optional BYOK Gemini assistance in the Play flavor.
+LOOMTAG PRO
+- Unlimited Digital Wardrobe Care Cards + seasonal storage checklists + Markdown (.md) & JSON (.json) backup/export.
+- Advanced Cloud Wardrobe Backup (Play Edition): Optional Google & Email cloud wardrobe sync with in-app account deletion.
 
-PRIVACY GUARANTEE
-- Zero ads, zero analytics, zero trackers, and zero mandatory login.
-- The open-source FOSS edition removes the INTERNET permission completely and uses Apache-2.0 Tesseract4Android OCR on-device.
-- Optional Google Sign-In and BYOK Gemini in the Play edition are strictly opt-in in Settings.
+PRIVACY & OPTIONAL CLOUD BACKUP
+- Zero ads, zero trackers, and zero mandatory sign-up.
+- The open-source FOSS edition removes the INTERNET permission completely for 100% offline purity.
+- The Play edition offers optional Google and Email cloud wardrobe backup with tenant-isolated Firestore and in-app account deletion.

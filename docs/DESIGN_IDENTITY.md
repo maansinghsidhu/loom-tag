@@ -19,7 +19,8 @@
 | surfaceContainer | `#ECE7DC` | `#1A2131` | Cards / tiles |
 | primary | `#1D4ED8` Detergent Cobalt | `#9DB6FF` | Actions, wash slots |
 | secondary | `#0D9488` Fresh Mint | `#5EDCCB` | Safe / compatible / "OK" |
-| error / tertiary | `#E11D48` Coral-Warning Iron Red | `#FF8FA6` | Do-not, conflicts, heat |
+| tertiary (caution) | `#B45309` Brass Caution | `#FBBF24` | Warm caution / mixed-load advisory |
+| error / warning | `#BE123C` / `#E11D48` Iron Red | `#FF8FA6` | Do-not, conflicts, heat (`#BE123C` for AA+ text) |
 | outline (stitch) | `#B9AF9C` thread | `#3A4560` thread | Dashed stitch borders |
 | onSurface | `#1E2230` | `#E7E4DC` | Text (≥ 7:1 on linen) |
 

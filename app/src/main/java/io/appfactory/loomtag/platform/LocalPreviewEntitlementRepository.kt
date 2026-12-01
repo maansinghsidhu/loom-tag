@@ -36,13 +36,16 @@ class LocalPreviewEntitlementRepository(
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
 ) : EntitlementRepository {
     private val tierKey = stringPreferencesKey("preview_tier")
+    private val planKey = stringPreferencesKey("preview_plan")
     private val _tier = MutableStateFlow(AppTier.FREE)
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
+    private val _selectedPlan = MutableStateFlow(BillingPlan.YEARLY)
     private val mutex = Mutex()
     private val writeVersion = AtomicLong(0L)
 
     override val tier: StateFlow<AppTier> = _tier.asStateFlow()
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
+    override val selectedPlan: StateFlow<BillingPlan> = _selectedPlan.asStateFlow()
     override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
 
     init {
@@ -64,23 +67,60 @@ class LocalPreviewEntitlementRepository(
         }
     }
 
+    override suspend fun activatePlanPreview(plan: BillingPlan): String {
+        val targetVersion = writeVersion.incrementAndGet()
+        mutex.withLock {
+            if (writeVersion.get() != targetVersion) return "Plan update superseded."
+            _selectedPlan.value = plan
+            applyTier(AppTier.PRO)
+            try {
+                context.entitlementDataStore.edit { prefs ->
+                    prefs[tierKey] = AppTier.PRO.name
+                    prefs[planKey] = plan.name
+                }
+            } catch (e: IOException) {
+                Log.w(TAG, "Failed to persist selected plan preview", e)
+            }
+        }
+        return if (isBillingLive) {
+            "LoomTag Pro (${plan.title}) activated."
+        } else {
+            "LoomTag Pro (${plan.title}) preview unlocked — all Pro tools are active on this device."
+        }
+    }
+
+    override suspend fun restorePurchases(): String {
+        refreshEntitlements()
+        return if (_tier.value == AppTier.PRO) {
+            "Restored active LoomTag Pro (${_selectedPlan.value.title}) access on this device."
+        } else {
+            "No active Pro purchases found yet. Choose a plan above to preview all Pro tools."
+        }
+    }
+
     override suspend fun refreshEntitlements() {
         val expectedVersion = writeVersion.get()
         mutex.withLock {
             if (writeVersion.get() != expectedVersion) return
-            val saved =
+            val prefs =
                 try {
                     context.entitlementDataStore.data
                         .catch { error ->
                             if (error is IOException) emit(emptyPreferences()) else throw error
-                        }.first()[tierKey]
+                        }.first()
                 } catch (e: IOException) {
                     Log.w(TAG, "Failed to read entitlement tier", e)
                     null
                 }
             if (writeVersion.get() != expectedVersion) return
-            val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
-            applyTier(parsed)
+            val savedTier = prefs?.get(tierKey)
+            val savedPlan = prefs?.get(planKey)
+            val parsedTier = runCatching { AppTier.valueOf(savedTier ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
+            val parsedPlan =
+                runCatching { BillingPlan.valueOf(savedPlan ?: BillingPlan.YEARLY.name) }
+                    .getOrDefault(BillingPlan.YEARLY)
+            _selectedPlan.value = parsedPlan
+            applyTier(parsedTier)
         }
     }
 

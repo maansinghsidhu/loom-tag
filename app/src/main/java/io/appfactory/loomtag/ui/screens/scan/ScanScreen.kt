@@ -12,16 +12,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,6 +54,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -60,7 +66,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -69,18 +74,26 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareTag
 import io.appfactory.loomtag.domain.wardrobe.DemoCareBenchCatalog
+import io.appfactory.loomtag.domain.wardrobe.DemoCareBenchPreset
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.ui.components.LoomCameraPreview
+import io.appfactory.loomtag.ui.components.LoomTagTextPreviewCard
 import io.appfactory.loomtag.ui.components.ProPreviewBanner
 import io.appfactory.loomtag.ui.components.StitchedCareBadge
 import io.appfactory.loomtag.ui.components.TumblerCorrectionSheet
@@ -90,7 +103,7 @@ import io.appfactory.loomtag.ui.theme.TabularBodyStyle
 import kotlinx.coroutines.delay
 
 @Composable
-fun ScanScreen(viewModel: ScanViewModel, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun ScanScreen(viewModel: ScanViewModel, onOpenPlans: () -> Unit, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var hasCameraPerm by rememberSaveable {
@@ -131,7 +144,7 @@ fun ScanScreen(viewModel: ScanViewModel, onOpenSettings: () -> Unit, modifier: M
         },
         onOpenPaste = { showPasteDialog = true },
         onOpenSave = { showSaveDialog = true },
-        onOpenSettings = onOpenSettings,
+        onOpenPlans = onOpenPlans,
         viewModel = viewModel,
         modifier = modifier,
     )
@@ -154,14 +167,15 @@ private fun ScanScreenContent(
     onPickPhoto: () -> Unit,
     onOpenPaste: () -> Unit,
     onOpenSave: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
     viewModel: ScanViewModel,
     modifier: Modifier = Modifier,
 ) {
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
-            modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().statusBarsPadding().testTag("scan_list"),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().imePadding().testTag("scan_list"),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 12.dp, bottom = 72.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
@@ -202,16 +216,20 @@ private fun ScanScreenContent(
                     onTapSlot = { viewModel.dispatch(ScanAction.EditSlot(it)) },
                 )
             }
-            item { FiberAndWarningsSection(state = state, onOpenSettings = onOpenSettings) }
+            item { FiberAndWarningsSection(state = state, onOpenPlans = onOpenPlans) }
             item { SaveToWardrobeButton(savedCount = state.savedCount, onClick = onOpenSave) }
-            item { Spacer(Modifier.height(12.dp)) }
         }
         state.statusBanner?.let { banner ->
             Surface(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 contentColor = MaterialTheme.colorScheme.inverseOnSurface,
                 shape = MaterialTheme.shapes.small,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
+                modifier =
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .imePadding()
+                    .padding(16.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Text(banner, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
             }
@@ -227,7 +245,7 @@ private fun SaveToWardrobeButton(savedCount: Int, onClick: () -> Unit) {
     ) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Save Care Card to Wardrobe ($savedCount)")
+        Text("Save Care Card to Wardrobe ($savedCount)", style = TabularBodyStyle)
     }
 }
 
@@ -331,21 +349,26 @@ private fun ScannerPreviewBox(
             .clip(RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        if (showLive) {
-            LoomCameraPreview(
-                torchEnabled = state.torchEnabled,
-                isFrozen = state.isFrozen,
-                onFrameBitmap = onFrameBitmap,
-                onCameraUnavailable = onCameraUnavailable,
-                modifier = Modifier.fillMaxSize(),
-            )
-        } else if (state.previewBitmap != null) {
-            Image(
-                bitmap = state.previewBitmap.asImageBitmap(),
-                contentDescription = "CLAHE contrast-enhanced care label preview",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize(),
-            )
+        when {
+            showLive ->
+                LoomCameraPreview(
+                    torchEnabled = state.torchEnabled,
+                    isFrozen = state.isFrozen,
+                    onFrameBitmap = onFrameBitmap,
+                    onCameraUnavailable = onCameraUnavailable,
+                    modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .semantics { contentDescription = "Live care-tag camera viewfinder" },
+                )
+            state.previewBitmap != null ->
+                Image(
+                    bitmap = state.previewBitmap.asImageBitmap(),
+                    contentDescription = "High-contrast care label preview",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            else -> LoomTagTextPreviewCard(ocrText = state.ocrText)
         }
         if (state.isAnalyzing) {
             LinearProgressIndicator(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth())
@@ -366,16 +389,24 @@ private fun ScannerTelemetryRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val clarityText =
+            if (state.contrastAfter > 0 || state.contrastBefore > 0) {
+                "Tag clarity: ${state.contrastBefore} → ${state.contrastAfter}"
+            } else {
+                "Text label decoder active"
+            }
         Text(
-            text = "Contrast: ${state.contrastBefore} -> ${state.contrastAfter}",
+            text = clarityText,
             style = TabularBodyStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            IconButton(onClick = onToggleClahe) {
+            IconToggleButton(checked = state.claheEnabled, onCheckedChange = { onToggleClahe() }) {
                 Icon(
                     Icons.Outlined.Contrast,
-                    contentDescription = "Toggle CLAHE high-contrast mode",
+                    contentDescription =
+                    if (state.claheEnabled) "High-contrast boost on" else "High-contrast boost off",
                     tint =
                     if (state.claheEnabled) {
                         MaterialTheme.colorScheme.primary
@@ -385,10 +416,10 @@ private fun ScannerTelemetryRow(
                 )
             }
             if (showLive) {
-                IconButton(onClick = onToggleTorch) {
+                IconToggleButton(checked = state.torchEnabled, onCheckedChange = { onToggleTorch() }) {
                     Icon(
                         if (state.torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
-                        contentDescription = "Toggle camera torch",
+                        contentDescription = if (state.torchEnabled) "Camera torch on" else "Camera torch off",
                     )
                 }
                 IconButton(onClick = onToggleFrozen) {
@@ -446,10 +477,7 @@ private fun ScannerActionRow(
 }
 
 @Composable
-private fun DemoPresetRow(
-    activePresetId: String,
-    onSelectPreset: (io.appfactory.loomtag.domain.wardrobe.DemoCareBenchPreset) -> Unit,
-) {
+private fun DemoPresetRow(activePresetId: String, onSelectPreset: (DemoCareBenchPreset) -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(DemoCareBenchCatalog.presets, key = { it.id }) { preset ->
             FilterChip(
@@ -487,8 +515,8 @@ private fun SafetyVerdictBanner(tag: CareTag) {
     val message =
         when {
             isWarning -> "Caution: " + prohibitions.joinToString(" · ") { it.title }
-            hasDecoded -> "Standard care: ${tag.decodedCount} ISO slot(s) decoded. Tap any badge to fine-tune."
-            else -> "Ready to decode: point at a care tag, pick a photo, or paste tag text."
+            hasDecoded -> "${tag.decodedCount} care symbol(s) decoded · Tap any tile to adjust"
+            else -> "Ready to decode: point at a care tag, pick a photo, or paste label text."
         }
     Surface(
         color = containerColor,
@@ -501,7 +529,7 @@ private fun SafetyVerdictBanner(tag: CareTag) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(imageVector = icon, contentDescription = null, tint = contentColor)
-            Text(text = message, style = MaterialTheme.typography.labelLarge, color = contentColor)
+            Text(text = message, style = TabularBodyStyle, color = contentColor)
         }
     }
 }
@@ -509,23 +537,34 @@ private fun SafetyVerdictBanner(tag: CareTag) {
 @Composable
 private fun DecodedSlotGrid(state: ScanUiState, onTapSlot: (CareCategory) -> Unit) {
     val categories = CareCategory.entries.sortedBy { it.isoOrder }
+    val singleColumn = LocalDensity.current.fontScale >= 1.3f
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        categories.chunked(2).forEachIndexed { rowIdx, pair ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                pair.forEachIndexed { colIdx, cat ->
-                    val symbol = state.currentTag.symbol(cat)
-                    val source = state.sources[cat]
-                    StitchedCareBadge(
-                        category = cat,
-                        symbol = symbol,
-                        source = source,
-                        revealOrder = rowIdx * 2 + colIdx,
-                        onClick = { onTapSlot(cat) },
-                        modifier = Modifier.weight(1f),
-                    )
+        if (singleColumn) {
+            categories.forEachIndexed { idx, cat ->
+                StitchedCareBadge(
+                    category = cat,
+                    symbol = state.currentTag.symbol(cat),
+                    source = state.sources[cat],
+                    revealOrder = idx,
+                    onClick = { onTapSlot(cat) },
+                )
+            }
+        } else {
+            categories.chunked(2).forEachIndexed { rowIdx, pair ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    pair.forEachIndexed { colIdx, cat ->
+                        StitchedCareBadge(
+                            category = cat,
+                            symbol = state.currentTag.symbol(cat),
+                            source = state.sources[cat],
+                            revealOrder = rowIdx * 2 + colIdx,
+                            onClick = { onTapSlot(cat) },
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                        )
+                    }
                 }
             }
         }
@@ -534,22 +573,27 @@ private fun DecodedSlotGrid(state: ScanUiState, onTapSlot: (CareCategory) -> Uni
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FiberAndWarningsSection(state: ScanUiState, onOpenSettings: () -> Unit) {
+private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
             featureTitle = "Multi-Tag & Fiber-Blend Parser",
             featureSummary = "Extract fiber percentages (e.g. 62% Viscose / 38% Linen) & hidden warnings.",
-            onOpenSettings = onOpenSettings,
+            onOpenSettings = onOpenPlans,
         )
         return
     }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Fiber Blend & Tag Warnings (Pro)", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = "Fiber Blend & Tag Warnings (Pro)",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { heading() },
+            )
             if (state.currentTag.fibers.isEmpty() && state.currentTag.warnings.isEmpty()) {
                 Text(
                     text = "Scan or paste care text with percentages (e.g. 80% Wool, 20% Nylon) to parse blend.",
@@ -589,7 +633,7 @@ private fun FiberAndWarningsSection(state: ScanUiState, onOpenSettings: () -> Un
 
 @Composable
 private fun PasteCareTextDialog(initialText: String, onDismiss: () -> Unit, onDecode: (String) -> Unit) {
-    var text by remember(initialText) { mutableStateOf(initialText.take(8_000)) }
+    var text by rememberSaveable(initialText) { mutableStateOf(initialText.take(8_000)) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Decode Care Tag Text") },

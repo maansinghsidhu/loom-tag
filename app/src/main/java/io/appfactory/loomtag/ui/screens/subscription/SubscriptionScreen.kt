@@ -1,0 +1,363 @@
+package io.appfactory.loomtag.ui.screens.subscription
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.platform.AppTier
+import io.appfactory.loomtag.platform.BillingPlan
+import io.appfactory.loomtag.platform.DistributionInfo
+import io.appfactory.loomtag.ui.components.LoomWovenTagHero
+import io.appfactory.loomtag.ui.screens.settings.LegalDocType
+import io.appfactory.loomtag.ui.screens.settings.LegalInfoSheet
+import io.appfactory.loomtag.ui.screens.settings.SettingsViewModel
+import io.appfactory.loomtag.ui.theme.LoomTagTheme
+import io.appfactory.loomtag.ui.theme.TabularBodyStyle
+
+@Composable
+fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var selectedPlan by rememberSaveable(state.selectedPlan) { mutableStateOf(state.selectedPlan) }
+    var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocType?>(null) }
+
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 680.dp).fillMaxSize().navigationBarsPadding(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item { SubscriptionTopBar(onBack = onBack) }
+            item {
+                val isPro = state.tier == AppTier.PRO
+                LoomWovenTagHero(
+                    title = if (isPro) "LoomTag Pro Active" else "LoomTag Free Plan",
+                    subtitle =
+                    if (isPro) {
+                        "Unlimited wardrobe cards, load compatibility checker, and vintage stain advisor unlocked."
+                    } else {
+                        "Every core scanner, stain protocol, and 15 wardrobe cards are free forever. Upgrade anytime."
+                    },
+                )
+            }
+            state.statusMessage?.let { msg ->
+                item {
+                    Surface(
+                        color = LoomTagTheme.semantic.safeMintContainer,
+                        contentColor = LoomTagTheme.semantic.onSafeMintContainer,
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                            TextButton(onClick = viewModel::clearStatus, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text("OK")
+                            }
+                        }
+                    }
+                }
+            }
+            item { FeatureComparisonCard() }
+            item {
+                PlanSelectorSection(
+                    selectedPlan = selectedPlan,
+                    isProActive = state.tier == AppTier.PRO,
+                    onSelectPlan = { selectedPlan = it },
+                    onActivatePlan = { viewModel.activatePlan(selectedPlan) },
+                )
+            }
+            item {
+                PlanUtilityActions(
+                    onRestorePurchases = viewModel::restorePurchases,
+                    onManagePlaySubscription = { openPlaySubscriptions(context) },
+                    onOpenPrivacy = { activeLegalDoc = LegalDocType.PRIVACY },
+                    onOpenTerms = { activeLegalDoc = LegalDocType.TERMS },
+                )
+            }
+        }
+    }
+
+    activeLegalDoc?.let { doc ->
+        LegalInfoSheet(docType = doc, onDismiss = { activeLegalDoc = null })
+    }
+}
+
+@Composable
+private fun SubscriptionTopBar(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+        }
+        Text(
+            text = "Plans & Pro Features",
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+@Composable
+private fun FeatureComparisonCard() {
+    val rows =
+        listOf(
+            "Macro Camera + High-Contrast Boost + Torch" to "Free & Pro",
+            "ISO 3758 Symbol Decoder & Tumbler Dial" to "Free & Pro",
+            "Stain × Fabric Triage + Sink Timer Alerts" to "Free & Pro",
+            "Home Screen Widget & Share Target" to "Free & Pro",
+            "Digital Wardrobe Care Cards" to "15 Free · Unlimited Pro",
+            "Multilingual Fiber-Blend & Warning Parser" to "Pro",
+            "Smart Load Compatibility Checker & Split" to "Pro",
+            "Seasonal Storage Checklists & Care Sheet" to "Pro",
+            "Complex Stain & Vintage Trim Advisor" to "Pro",
+        )
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = "Free vs Pro Comparison",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            HorizontalDivider()
+            rows.forEachIndexed { idx, (feature, availability) ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Outlined.Check,
+                            contentDescription = null,
+                            tint = LoomTagTheme.semantic.safeMint,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(feature, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text(
+                        text = availability,
+                        style = TabularBodyStyle,
+                        color =
+                        if (availability == "Pro") {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
+                if (idx < rows.lastIndex) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanSelectorSection(
+    selectedPlan: BillingPlan,
+    isProActive: Boolean,
+    onSelectPlan: (BillingPlan) -> Unit,
+    onActivatePlan: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = "Choose Your Plan",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+        BillingPlan.entries.forEach { plan ->
+            BillingPlanRow(
+                plan = plan,
+                selected = plan == selectedPlan,
+                onSelect = { onSelectPlan(plan) },
+            )
+        }
+        Button(
+            onClick = onActivatePlan,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                if (isProActive) {
+                    "Switch Active Preview (${selectedPlan.title})"
+                } else {
+                    "Unlock LoomTag Pro (${selectedPlan.priceLabel})"
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun BillingPlanRow(plan: BillingPlan, selected: Boolean, onSelect: () -> Unit) {
+    Surface(
+        color =
+        if (selected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        shape = MaterialTheme.shapes.medium,
+        border =
+        BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+        ),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(plan.title, style = MaterialTheme.typography.titleMedium)
+                    plan.badge?.let { badge ->
+                        Surface(
+                            color = LoomTagTheme.semantic.safeMintContainer,
+                            shape = MaterialTheme.shapes.extraSmall,
+                        ) {
+                            Text(
+                                text = badge,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = LoomTagTheme.semantic.onSafeMintContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = plan.periodLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(plan.priceLabel, style = TabularBodyStyle, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlanUtilityActions(
+    onRestorePurchases: () -> Unit,
+    onManagePlaySubscription: () -> Unit,
+    onOpenPrivacy: () -> Unit,
+    onOpenTerms: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = onRestorePurchases, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.Restore, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Restore Purchases")
+            }
+            if (!DistributionInfo.IS_FOSS) {
+                OutlinedButton(onClick = onManagePlaySubscription, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(Icons.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Manage Subscription")
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Privacy Policy")
+            }
+            TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Terms of Service")
+            }
+        }
+    }
+}
+
+private fun openPlaySubscriptions(context: Context) {
+    val uri = Uri.parse("https://play.google.com/store/account/subscriptions?package=io.appfactory.loomtag")
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+        .onFailure { err ->
+            if (err !is ActivityNotFoundException) return
+        }
+}

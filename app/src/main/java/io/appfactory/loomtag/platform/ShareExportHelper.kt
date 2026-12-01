@@ -19,12 +19,21 @@ object ShareExportHelper {
         withContext(Dispatchers.IO) {
             try {
                 val dir = File(context.cacheDir, EXPORT_DIR).apply { mkdirs() }
-                val safeName = fileName.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "loomtag_export.txt" }
+                val safeName =
+                    fileName
+                        .replace("..", "_")
+                        .replace(Regex("[^A-Za-z0-9._-]"), "_")
+                        .trimStart('.')
+                        .ifBlank { "loomtag_export.txt" }
                 val file = File(dir, safeName)
+                require(file.canonicalFile.parentFile == dir.canonicalFile) { "Invalid export path" }
                 file.writeText(content, Charsets.UTF_8)
                 Result.success(file)
             } catch (e: IOException) {
                 Log.w(TAG, "Unable to write export file $fileName", e)
+                Result.failure(e)
+            } catch (e: IllegalArgumentException) {
+                Log.w(TAG, "Rejected unsafe export filename $fileName", e)
                 Result.failure(e)
             }
         }

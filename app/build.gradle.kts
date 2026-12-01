@@ -11,8 +11,10 @@ plugins {
     alias(libs.plugins.spotless)
 }
 
-// Conditional Firebase wiring: only when a real Play config is provisioned.
-if (file("src/play/google-services.json").exists()) {
+// Conditional Firebase wiring: only when a real Play config is provisioned and a Play task is requested.
+val isPlayTaskRequested =
+    gradle.startParameter.taskNames.any { it.contains("play", ignoreCase = true) }
+if (file("src/play/google-services.json").exists() && isPlayTaskRequested) {
     apply(plugin = "com.google.gms.google-services")
 }
 
@@ -29,8 +31,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
-        val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
     }
 
     // Reproducible F-Droid builds: omit encrypted Google dependency block
@@ -50,15 +50,19 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
+            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
+            val tenantId = (project.findProperty("FIREBASE_TENANT_ID") as String?) ?: "loom-tag-hk233"
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"$tenantId\"",
             )
+            val databaseId = (project.findProperty("FIRESTORE_DATABASE_ID") as String?) ?: "loom-tag"
             buildConfigField(
                 "String",
                 "FIRESTORE_DATABASE_ID",
-                "\"${project.findProperty("FIRESTORE_DATABASE_ID") ?: "loom-tag"}\"",
+                "\"$databaseId\"",
             )
         }
     }
@@ -182,7 +186,7 @@ dependencies {
 
     // Strict dual-flavor isolation:
     // foss = 100% open-source Apache-2.0 Tesseract4Android OCR (zero Google/Firebase blobs)
-    // play = bundled ML Kit Text Recognition v2 + Credential Manager + Firebase Auth
+    // play = bundled ML Kit Text Recognition v2 + Credential Manager + Firebase Auth & Firestore
     "fossImplementation"(libs.tesseract4android)
     "playImplementation"(libs.mlkit.text.recognition)
     "playImplementation"(libs.androidx.credentials)
@@ -190,6 +194,7 @@ dependencies {
     "playImplementation"(libs.googleid)
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.auth)
+    "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
 
     debugImplementation(libs.androidx.compose.ui.tooling)

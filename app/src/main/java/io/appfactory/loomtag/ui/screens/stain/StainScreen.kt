@@ -14,14 +14,15 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -53,6 +54,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -71,9 +75,10 @@ import io.appfactory.loomtag.ui.components.RinseDrumSpinner
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
+import kotlin.math.roundToInt
 
 @Composable
-fun StainScreen(viewModel: StainViewModel, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun StainScreen(viewModel: StainViewModel, onOpenPlans: () -> Unit, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var pendingStepStart by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -105,7 +110,7 @@ fun StainScreen(viewModel: StainViewModel, onOpenSettings: () -> Unit, modifier:
         viewModel = viewModel,
         onTriggerTimerStep = ::triggerTimerStep,
         onStopTimer = { viewModel.stopNotificationTimer(context) },
-        onOpenSettings = onOpenSettings,
+        onOpenPlans = onOpenPlans,
         modifier = modifier,
     )
 }
@@ -116,13 +121,14 @@ private fun StainScreenBody(
     viewModel: StainViewModel,
     onTriggerTimerStep: (Int) -> Unit,
     onStopTimer: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
-            modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().statusBarsPadding().imePadding(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().imePadding(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 12.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
@@ -164,13 +170,12 @@ private fun StainScreenBody(
                         onToggleTrim = { viewModel.dispatch(StainAction.ToggleTrimFlag(it)) },
                         onRunAdvisor = { viewModel.dispatch(StainAction.RunComplexAdvisor) },
                         onAskByok = viewModel::askByokGemini,
-                        onOpenSettings = onOpenSettings,
+                        onOpenPlans = onOpenPlans,
                     )
                 }
             } else {
                 glossaryItems(state, viewModel)
             }
-            item { Spacer(Modifier.height(12.dp)) }
         }
     }
 }
@@ -203,7 +208,7 @@ private fun LazyListScope.glossaryItems(state: StainUiState, viewModel: StainVie
             GlossarySymbolCard(symbol = symbol)
         }
         items(state.filteredFabrics, key = { it.fiber.name }) { guide ->
-            GlossaryFabricCard(guide = guide)
+            GlossaryFabricCard(guide = guide, useFahrenheit = state.useFahrenheit)
         }
     }
 }
@@ -215,15 +220,22 @@ private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Uni
             selected = activeTab == StainTab.TRIAGE,
             onClick = { onSelectTab(StainTab.TRIAGE) },
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-        ) { Text("Stain SOS") }
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text("Stain SOS", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         SegmentedButton(
             selected = activeTab == StainTab.GLOSSARY,
             onClick = { onSelectTab(StainTab.GLOSSARY) },
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-        ) { Text("Symbol Glossary") }
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text("Symbol Glossary", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StainStepCard(
     index: Int,
@@ -252,10 +264,14 @@ private fun StainStepCard(
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = "${index + 1}. ${step.title}", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "${index + 1}. ${step.title}",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
+                )
                 step.waitMinutes?.let { mins ->
                     Text(
                         text = "${mins}m soak",
@@ -268,7 +284,10 @@ private fun StainStepCard(
             step.caution?.let { caution ->
                 Text(text = caution, style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedButton(onClick = onPinAlert, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
@@ -289,6 +308,7 @@ private fun GlossarySymbolCard(symbol: CareSymbol) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -310,7 +330,14 @@ private fun GlossarySymbolCard(symbol: CareSymbol) {
 }
 
 @Composable
-private fun GlossaryFabricCard(guide: FabricGuideEntry) {
+private fun GlossaryFabricCard(guide: FabricGuideEntry, useFahrenheit: Boolean) {
+    val tempLabel =
+        if (useFahrenheit) {
+            val f = ((guide.maxTempC * 9f / 5f) + 32f).roundToInt()
+            "$f °F (${guide.maxTempC} °C)"
+        } else {
+            "${guide.maxTempC} °C"
+        }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.small,
@@ -318,7 +345,7 @@ private fun GlossaryFabricCard(guide: FabricGuideEntry) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(text = "${guide.fiber.label} · Max ${guide.maxTempC} °C", style = MaterialTheme.typography.titleSmall)
+            Text(text = "${guide.fiber.label} · Max $tempLabel", style = TabularBodyStyle)
             Text(guide.cycleAdvice, style = MaterialTheme.typography.bodySmall)
             Text(
                 text = "${guide.detergentRule} · ${guide.dryIronAdvice}",
@@ -338,7 +365,11 @@ private fun StainFabricSelector(
     onSelectFabric: (FabricType) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("1. Stain Type", style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = "1. Stain Type",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(StainType.entries) { stain ->
                 FilterChip(
@@ -349,7 +380,11 @@ private fun StainFabricSelector(
                 )
             }
         }
-        Text("2. Fabric Type", style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = "2. Fabric Type",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FabricType.entries.forEach { fabric ->
                 FilterChip(
@@ -367,7 +402,7 @@ private fun StainFabricSelector(
 private fun ProtocolSummaryCard(state: StainUiState) {
     val semantic = LoomTagTheme.semantic
     Surface(
-        color = semantic.ironRedContainer.copy(alpha = 0.72f),
+        color = semantic.ironRedContainer.copy(alpha = 0.78f),
         contentColor = semantic.onIronRedContainer,
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth(),
@@ -412,25 +447,30 @@ private fun ComplexStainAdvisorSection(
     onToggleTrim: (TrimFlag) -> Unit,
     onRunAdvisor: () -> Unit,
     onAskByok: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
 ) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
             featureTitle = "Complex Stain & Vintage Advisor",
-            featureSummary = "Multi-stain collisions, mixed fibers, acetate/metallic trims & optional BYOK Gemini.",
-            onOpenSettings = onOpenSettings,
+            featureSummary = "Multi-stain collisions, mixed fibers, fragile trims & optional personal Gemini AI.",
+            onOpenSettings = onOpenPlans,
         )
         return
     }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Science, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text("Complex & Vintage Garment Advisor (Pro)", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "Complex & Vintage Garment Advisor (Pro)",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.semantics { heading() },
+                )
             }
             ComplexAdvisorControls(
                 state = state,
@@ -486,7 +526,10 @@ private fun ComplexAdvisorControls(
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         Button(onClick = onRunAdvisor, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("Run Offline Chemistry Plan")
         }
@@ -496,7 +539,7 @@ private fun ComplexAdvisorControls(
                 enabled = !state.isAskingRemote,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(if (state.isAskingRemote) "Asking..." else "Ask BYOK Gemini")
+                Text(if (state.isAskingRemote) "Asking Gemini..." else "Ask Personal Gemini")
             }
         }
     }
@@ -508,7 +551,7 @@ private fun ComplexAdvisorResults(state: StainUiState) {
         Text(advice.headline, style = MaterialTheme.typography.titleSmall)
         advice.orderedSteps.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
         advice.riskWarnings.forEach {
-            Text("! $it", style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.onIronRedContainer)
+            Text("! $it", style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
         }
     }
     state.byokRemoteResult?.let { Text(it, style = MaterialTheme.typography.bodySmall) }

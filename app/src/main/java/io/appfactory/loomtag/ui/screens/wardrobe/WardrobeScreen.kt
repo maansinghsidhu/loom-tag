@@ -9,14 +9,15 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -54,23 +55,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
-import io.appfactory.loomtag.domain.care.LoadConflictSeverity
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
 import io.appfactory.loomtag.domain.wardrobe.SeasonalChecklistCatalog
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
@@ -86,16 +89,17 @@ import kotlinx.coroutines.delay
 @Composable
 fun WardrobeScreen(
     viewModel: WardrobeViewModel,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
     onNavigateToScan: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showImportDialog by rememberSaveable { mutableStateOf(false) }
+    var pendingDeleteCard by rememberSaveable { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(state.statusBanner) {
         if (state.statusBanner != null) {
-            delay(3_000)
+            delay(4_000)
             viewModel.dispatch(WardrobeAction.ClearBanner)
         }
     }
@@ -103,9 +107,10 @@ fun WardrobeScreen(
     WardrobeScreenContent(
         state = state,
         viewModel = viewModel,
-        onOpenSettings = onOpenSettings,
+        onOpenPlans = onOpenPlans,
         onNavigateToScan = onNavigateToScan,
         onOpenImport = { showImportDialog = true },
+        onRequestDelete = { pendingDeleteCard = it.id },
         modifier = modifier,
     )
 
@@ -118,28 +123,59 @@ fun WardrobeScreen(
             },
         )
     }
+
+    val cardToDelete = pendingDeleteCard?.let { id -> state.garments.firstOrNull { it.id == id } }
+    if (cardToDelete != null) {
+        AlertDialog(
+            onDismissRequest = { pendingDeleteCard = null },
+            title = { Text("Remove Garment?") },
+            text = { Text("Remove \"${cardToDelete.name}\" from your Digital Wardrobe?") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingDeleteCard = null
+                        viewModel.deleteGarment(cardToDelete)
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Remove")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { pendingDeleteCard = null },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Cancel")
+                }
+            },
+        )
+    }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun WardrobeScreenContent(
     state: WardrobeUiState,
     viewModel: WardrobeViewModel,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
     onNavigateToScan: () -> Unit,
     onOpenImport: () -> Unit,
+    onRequestDelete: (GarmentCard) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier =
             Modifier
                 .widthIn(max = 720.dp)
                 .fillMaxSize()
-                .statusBarsPadding()
                 .imePadding()
                 .testTag("wardrobe_list"),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 12.dp, bottom = 72.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { WardrobeHeaderCard(state) }
@@ -157,7 +193,7 @@ private fun WardrobeScreenContent(
                     )
                 }
             } else if (state.activeTab == WardrobeTab.CLOSET) {
-                closetItems(state, viewModel, context, onOpenImport, onOpenSettings)
+                closetItems(state, viewModel, context, onOpenImport, onOpenPlans, onRequestDelete)
             } else {
                 item {
                     LoadCompatibilitySection(
@@ -166,24 +202,31 @@ private fun WardrobeScreenContent(
                         onSelectPile = {
                             viewModel.dispatch(WardrobeAction.SelectAllForLoad(state.garments.map { it.id }))
                         },
+                        onClearPile = { viewModel.dispatch(WardrobeAction.ClearLoadSelection) },
                         onPinLoad = { summary -> viewModel.pinPlannedLoad(context, summary) },
-                        onOpenSettings = onOpenSettings,
+                        onOpenPlans = onOpenPlans,
                     )
                 }
             }
-            item { Spacer(Modifier.height(12.dp)) }
         }
 
-        WardrobeBannerOverlay(state.statusBanner, Modifier.align(Alignment.BottomCenter))
+        WardrobeBannerOverlay(
+            banner = state.statusBanner,
+            canUndo = state.lastDeletedGarment != null,
+            onUndo = viewModel::undoLastDelete,
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
     }
 }
 
+@Suppress("LongParameterList")
 private fun LazyListScope.closetItems(
     state: WardrobeUiState,
     viewModel: WardrobeViewModel,
     context: android.content.Context,
     onOpenImport: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
+    onRequestDelete: (GarmentCard) -> Unit,
 ) {
     item {
         ClosetFilterControls(
@@ -218,7 +261,7 @@ private fun LazyListScope.closetItems(
                 onTogglePin = { viewModel.togglePinnedDelicate(card) },
                 onToggleSeasonalExpand = { viewModel.dispatch(WardrobeAction.ToggleSeasonalExpanded(card.id)) },
                 onToggleChecklistItem = { itemId -> viewModel.toggleSeasonalChecklistItem(card, itemId) },
-                onDelete = { viewModel.deleteGarment(card.id) },
+                onDelete = { onRequestDelete(card) },
             )
         }
     }
@@ -226,23 +269,43 @@ private fun LazyListScope.closetItems(
         item {
             ProPreviewBanner(
                 featureTitle = "Unlimited Closet + Export",
-                featureSummary = "Unlock unlimited care cards, seasonal checklists, and JSON/Markdown backup.",
-                onOpenSettings = onOpenSettings,
+                featureSummary = "Unlock unlimited care cards, seasonal checklists, and Markdown care sheets.",
+                onOpenSettings = onOpenPlans,
             )
         }
     }
 }
 
 @Composable
-private fun WardrobeBannerOverlay(banner: String?, modifier: Modifier = Modifier) {
+private fun WardrobeBannerOverlay(
+    banner: String?,
+    canUndo: Boolean,
+    onUndo: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     banner?.let { msg ->
         Surface(
             color = MaterialTheme.colorScheme.inverseSurface,
             contentColor = MaterialTheme.colorScheme.inverseOnSurface,
             shape = MaterialTheme.shapes.small,
-            modifier = modifier.padding(16.dp),
+            modifier =
+            modifier
+                .imePadding()
+                .padding(16.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
         ) {
-            Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f, fill = false))
+                if (canUndo) {
+                    TextButton(onClick = onUndo, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Undo", color = MaterialTheme.colorScheme.inversePrimary)
+                    }
+                }
+            }
         }
     }
 }
@@ -265,20 +328,28 @@ private fun WardrobeTabRow(activeTab: WardrobeTab, onSelectTab: (WardrobeTab) ->
             selected = activeTab == WardrobeTab.CLOSET,
             onClick = { onSelectTab(WardrobeTab.CLOSET) },
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-        ) { Text("Closet Cards") }
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text("Closet Cards", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         SegmentedButton(
             selected = activeTab == WardrobeTab.LOAD_CHECK,
             onClick = { onSelectTab(WardrobeTab.LOAD_CHECK) },
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-        ) { Text("Load Checker") }
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text("Load Checker", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EmptyWardrobeCard(onSeedSample: () -> Unit, onScanTag: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
@@ -293,7 +364,10 @@ private fun EmptyWardrobeCard(onSeedSample: () -> Unit, onScanTag: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Button(onClick = onScanTag, modifier = Modifier.heightIn(min = 48.dp)) { Text("Scan Tag") }
                 OutlinedButton(onClick = onSeedSample, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text("Load 4 Samples")
@@ -332,22 +406,25 @@ private fun ClosetFilterControls(
                 )
             }
         }
-        if (state.tier == AppTier.PRO) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = onExportJson, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Export Backup")
+            }
+            OutlinedButton(onClick = onOpenImport, modifier = Modifier.heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Import Backup")
+            }
+            if (state.tier == AppTier.PRO) {
                 OutlinedButton(onClick = onExportMarkdown, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Export Care Sheet")
-                }
-                OutlinedButton(onClick = onExportJson, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("JSON Backup")
-                }
-                OutlinedButton(onClick = onOpenImport, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Import")
+                    Text("Care Sheet")
                 }
             }
         }
@@ -387,12 +464,13 @@ private fun GarmentCareCardRow(
                 IconButton(onClick = onTogglePin) {
                     Icon(
                         imageVector =
+                        if (card.isPinnedDelicate) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription =
                         if (card.isPinnedDelicate) {
-                            Icons.Outlined.Bookmark
+                            "Unpin ${card.name} from widget"
                         } else {
-                            Icons.Outlined.BookmarkBorder
+                            "Pin ${card.name} to widget"
                         },
-                        contentDescription = if (card.isPinnedDelicate) "Unpin delicate" else "Pin delicate to widget",
                         tint =
                         if (card.isPinnedDelicate) {
                             MaterialTheme.colorScheme.primary
@@ -402,7 +480,7 @@ private fun GarmentCareCardRow(
                     )
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete garment")
+                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "Remove ${card.name}")
                 }
             }
             val symbolSummary =
@@ -450,7 +528,7 @@ private fun SeasonalChecklistSection(
     TextButton(onClick = onToggleExpand, modifier = Modifier.heightIn(min = 48.dp)) {
         val done = checkedIds.size
         val total = SeasonalChecklistCatalog.defaults.size
-        Text("Seasonal Storage Checklist ($done/$total)")
+        Text("Seasonal Storage Checklist ($done/$total)", style = TabularBodyStyle)
     }
     if (isExpanded) {
         SeasonalChecklistCatalog.defaults.forEach { item ->
@@ -478,19 +556,21 @@ private fun SeasonalChecklistSection(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LoadCompatibilitySection(
     state: WardrobeUiState,
     onToggleGarment: (Long) -> Unit,
     onSelectPile: () -> Unit,
+    onClearPile: () -> Unit,
     onPinLoad: (String) -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenPlans: () -> Unit,
 ) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
             featureTitle = "Smart Laundry Load Checker",
             featureSummary = "Select 2-6 garments to catch wool/heat shrink or bleed conflicts before washing.",
-            onOpenSettings = onOpenSettings,
+            onOpenSettings = onOpenPlans,
         )
         return
     }
@@ -502,37 +582,26 @@ private fun LoadCompatibilitySection(
         ) {
             Text(
                 text = "Select garments in pile (${state.selectedForLoadIds.size})",
-                style = MaterialTheme.typography.titleSmall,
+                style = TabularBodyStyle,
+                modifier = Modifier.weight(1f).semantics { heading() },
             )
-            TextButton(onClick = onSelectPile, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Select Pile")
-            }
-        }
-        state.garments.forEach { card ->
-            val checked = card.id in state.selectedForLoadIds
-            Surface(
-                onClick = { onToggleGarment(card.id) },
-                color =
-                if (checked) {
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainer
-                },
-                shape = MaterialTheme.shapes.small,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = checked, onCheckedChange = null)
-                    Spacer(Modifier.width(8.dp))
-                    Column {
-                        Text(card.name, style = MaterialTheme.typography.titleSmall)
-                        Text(card.cycleTag.label, style = MaterialTheme.typography.bodySmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onSelectPile, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Select All")
+                }
+                if (state.selectedForLoadIds.isNotEmpty()) {
+                    TextButton(onClick = onClearPile, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Clear")
                     }
                 }
             }
+        }
+        state.garments.forEach { card ->
+            LoadGarmentSelectionRow(
+                card = card,
+                checked = card.id in state.selectedForLoadIds,
+                onToggle = { onToggleGarment(card.id) },
+            )
         }
         if (state.selectedForLoadIds.size < 2) {
             Text(
@@ -543,6 +612,45 @@ private fun LoadCompatibilitySection(
         }
         state.loadReport?.let { report ->
             LoadReportCard(report = report, onPinLoad = { onPinLoad(report.summaryLine) })
+        }
+    }
+}
+
+@Composable
+private fun LoadGarmentSelectionRow(card: GarmentCard, checked: Boolean, onToggle: () -> Unit) {
+    Surface(
+        color =
+        if (checked) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                onValueChange = { onToggle() },
+            ),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Checkbox(
+                checked = checked,
+                onCheckedChange = null,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+            Spacer(Modifier.width(8.dp))
+            Column {
+                Text(card.name, style = MaterialTheme.typography.titleSmall)
+                Text(card.cycleTag.label, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
@@ -564,13 +672,11 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
                 Text(report.summaryLine, style = MaterialTheme.typography.titleSmall)
             }
             report.alerts.forEach { alert ->
-                val color =
-                    when (alert.severity) {
-                        LoadConflictSeverity.CONFLICT -> semantic.onIronRedContainer
-                        LoadConflictSeverity.CAUTION -> MaterialTheme.colorScheme.onTertiaryContainer
-                        LoadConflictSeverity.SAFE -> semantic.onSafeMintContainer
-                    }
-                Text("• ${alert.title}: ${alert.detail}", style = MaterialTheme.typography.bodySmall, color = color)
+                Text(
+                    text = "• ${alert.title}: ${alert.detail}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = containerText,
+                )
             }
             if (report.recommendedSubLoads.isNotEmpty()) {
                 Text("Suggested Split:", style = MaterialTheme.typography.labelLarge)
@@ -594,16 +700,16 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
 
 @Composable
 private fun ImportBackupDialog(onDismiss: () -> Unit, onImport: (String) -> Unit) {
-    var raw by remember { mutableStateOf("") }
+    var raw by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import Wardrobe JSON") },
+        title = { Text("Import Backup") },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = raw,
                     onValueChange = { raw = it.take(MAX_IMPORT_DIALOG_CHARS) },
-                    label = { Text("Paste exported JSON") },
+                    label = { Text("Paste backup text") },
                     minLines = 4,
                     maxLines = 12,
                     modifier = Modifier.fillMaxWidth(),

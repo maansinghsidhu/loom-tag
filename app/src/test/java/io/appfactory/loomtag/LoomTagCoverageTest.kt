@@ -35,6 +35,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -121,6 +122,30 @@ class CareTextAndFiberCoverageTest {
         assertTrue(capped.sumOf { it.percent } <= 100)
         assertEquals(listOf(FiberShare(Fiber.COTTON, 80)), capped)
     }
+
+    @Test
+    fun decode_fahrenheitAndDoNotHandWashAndPreShrunk_handledSafely() {
+        val fortyF = CareTextDecoder.decode("40°F")
+        assertNull(fortyF.detectedTempC)
+
+        val eightyFiveF = CareTextDecoder.decode("85°F")
+        assertEquals(30, eightyFiveF.detectedTempC)
+
+        val doNotHandWash = CareTextDecoder.decode("Do not hand wash")
+        assertEquals("wash_no", doNotHandWash.symbols[CareCategory.WASH])
+
+        val preShrunk = CareTextDecoder.decode("Pre-shrunk cotton")
+        assertTrue(preShrunk.warnings.none { it.contains("shrink", ignoreCase = true) })
+    }
+
+    @Test
+    fun fiberBlendParser_mixedPrefixAndSuffixPercentages_parsesBoth() {
+        val parsed = FiberBlendParser.parse("80% Cotton, Elastane 20%")
+        assertEquals(
+            listOf(FiberShare(Fiber.COTTON, 80), FiberShare(Fiber.ELASTANE, 20)),
+            parsed,
+        )
+    }
 }
 
 class VisionEdgeCasesCoverageTest {
@@ -159,6 +184,20 @@ class VisionEdgeCasesCoverageTest {
             )
         val (fusion, _) = VisionFusion.analyze(lightOnDark, ocrText = "", includeFibersAndWarnings = false)
         assertEquals(SyntheticTagRasterizer.expected(expectedIds), fusion.tag.symbols)
+    }
+
+    @Test
+    fun clahe_outOfRangePixels_clampsWithoutOutOfBounds() {
+        val outOfRange =
+            LumaImage(
+                width = 16,
+                height = 16,
+                data = IntArray(16 * 16) { idx -> if (idx % 2 == 0) -10 else 300 },
+            )
+        val enhanced = Clahe.apply(outOfRange)
+        assertEquals(16, enhanced.width)
+        assertEquals(16, enhanced.height)
+        assertTrue(enhanced.data.all { it in 0..255 })
     }
 }
 
@@ -236,7 +275,7 @@ class ScanPreviewModeCoverageTest {
             viewModel.analyzeSharedOrPickedImage(context, Uri.fromFile(tempFile))
             val photoState =
                 awaitState(viewModel) {
-                    !it.isAnalyzing && it.isStaticPreview && it.ocrEngineName != "CLAHE + Glyph Bench"
+                    !it.isAnalyzing && it.isStaticPreview && it.ocrEngineName != "Care Label Bench"
                 }
             assertFalse(photoState.useDemoBench)
             assertFalse(photoState.isLiveCameraActive(hasCameraPermission = true))
@@ -261,6 +300,31 @@ class ScanPreviewModeCoverageTest {
         } finally {
             collectorScope.cancel()
             tempFile.delete()
+        }
+    }
+
+    @Test
+    fun scanViewModel_decodeManualOrSharedText_clearsPreviewBitmapAndContrast() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val container = AppContainer(context)
+        val viewModel = ScanViewModel(container)
+        val collectorScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        collectorScope.launch { viewModel.uiState.collect {} }
+
+        try {
+            val demoState = awaitState(viewModel) { !it.currentTag.isEmpty && it.previewBitmap != null }
+            assertNotNull(demoState.previewBitmap)
+
+            viewModel.decodeManualOrSharedText("Machine wash 30°C")
+            val textState =
+                awaitState(viewModel) {
+                    it.isStaticPreview && it.ocrEngineName == "Care Text Decoder"
+                }
+            assertNull(textState.previewBitmap)
+            assertEquals(0, textState.contrastBefore)
+            assertEquals(0, textState.contrastAfter)
+        } finally {
+            collectorScope.cancel()
         }
     }
 

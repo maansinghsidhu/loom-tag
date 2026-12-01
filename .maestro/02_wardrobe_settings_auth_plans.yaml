@@ -1,0 +1,91 @@
+appId: io.appfactory.loomtag
+---
+# Stage 2 E2E Wardrobe -> Settings -> Plans -> Local FOSS Auth -> Pro Preview Flow (FOSS Debug Build)
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 15000
+
+# Open Wardrobe and seed sample garments if empty
+- tapOn: "Wardrobe"
+- extendedWaitUntil:
+    visible: "Digital Wardrobe"
+    timeout: 10000
+
+- runFlow:
+    when:
+      visible: "Load 4 Samples"
+    commands:
+      - tapOn: "Load 4 Samples"
+
+- extendedWaitUntil:
+    visible: "Merino Crewneck"
+    timeout: 10000
+- assertVisible: "Merino Crewneck"
+
+# Navigate to Settings and open Plans & Pro Features
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- assertVisible: "Settings"
+
+- scrollUntilVisible:
+    element: "Manage Plan & Compare Features"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Manage Plan & Compare Features"
+
+- extendedWaitUntil:
+    visible: "Plans & Pro Features"
+    timeout: 10000
+- assertVisible: "Plans & Pro Features"
+- assertVisible: "Free vs Pro Comparison"
+
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+
+# Open Local FOSS Profile / Auth screen and continue offline
+- scrollUntilVisible:
+    element: "Set Local Closet Label"
+    direction: UP
+    centerElement: true
+- tapOn: "Set Local Closet Label"
+
+- extendedWaitUntil:
+    visible: "100% Local FOSS Edition"
+    timeout: 10000
+- assertVisible: "100% Local FOSS Edition"
+
+- scrollUntilVisible:
+    element: "Continue Offline"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Continue Offline"
+
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- assertVisible: "Settings"
+
+# Expand Developer & Preview and toggle Free -> Pro Preview
+- scrollUntilVisible:
+    element: "Developer & Preview"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Developer & Preview"
+
+- scrollUntilVisible:
+    element: ".*Free Tier Active.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: ".*Free Tier Active.*"
+
+- extendedWaitUntil:
+    visible: ".*Pro Preview Active.*"
+    timeout: 10000
+- assertVisible: ".*Pro Preview Active.*"

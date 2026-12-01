@@ -76,6 +76,9 @@ class LoomTagWidget : GlanceAppWidget() {
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Unable to read widget state", e)
             WidgetSnapshot("No load planned yet", 0, null)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Unable to read widget database", e)
+            WidgetSnapshot("No load planned yet", 0, null)
         }
     }
 

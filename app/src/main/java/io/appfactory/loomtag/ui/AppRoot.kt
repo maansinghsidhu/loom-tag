@@ -45,12 +45,15 @@ import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.data.preferences.UserPreferences
 import io.appfactory.loomtag.domain.stain.StainType
 import io.appfactory.loomtag.platform.LaunchExtras
+import io.appfactory.loomtag.ui.screens.auth.AuthScreen
+import io.appfactory.loomtag.ui.screens.auth.AuthViewModel
 import io.appfactory.loomtag.ui.screens.scan.ScanScreen
 import io.appfactory.loomtag.ui.screens.scan.ScanViewModel
 import io.appfactory.loomtag.ui.screens.settings.SettingsScreen
 import io.appfactory.loomtag.ui.screens.settings.SettingsViewModel
 import io.appfactory.loomtag.ui.screens.stain.StainScreen
 import io.appfactory.loomtag.ui.screens.stain.StainViewModel
+import io.appfactory.loomtag.ui.screens.subscription.SubscriptionScreen
 import io.appfactory.loomtag.ui.screens.wardrobe.WardrobeAction
 import io.appfactory.loomtag.ui.screens.wardrobe.WardrobeScreen
 import io.appfactory.loomtag.ui.screens.wardrobe.WardrobeTab
@@ -81,6 +84,7 @@ fun AppRoot(
     val stainViewModel: StainViewModel = viewModel(factory = StainViewModel.factory(container))
     val wardrobeViewModel: WardrobeViewModel = viewModel(factory = WardrobeViewModel.factory(container))
     val settingsViewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(container))
+    val authViewModel: AuthViewModel = viewModel(factory = AuthViewModel.factory(container))
 
     LaunchIntentHandler(
         launchModeSignal = launchModeSignal,
@@ -134,6 +138,7 @@ fun AppRoot(
             stainViewModel = stainViewModel,
             wardrobeViewModel = wardrobeViewModel,
             settingsViewModel = settingsViewModel,
+            authViewModel = authViewModel,
         )
     }
 }
@@ -148,13 +153,15 @@ private fun AppScaffoldLayout(
     stainViewModel: StainViewModel,
     wardrobeViewModel: WardrobeViewModel,
     settingsViewModel: SettingsViewModel,
+    authViewModel: AuthViewModel,
     modifier: Modifier = Modifier,
 ) {
+    val showTopLevelNav = LoomTagDestination.entries.any { it.route == currentRoute }
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (!useRail) {
+            if (!useRail && showTopLevelNav) {
                 NavigationBar {
                     LoomTagDestination.entries.forEach { dest ->
                         NavigationBarItem(
@@ -176,7 +183,7 @@ private fun AppScaffoldLayout(
                 .consumeWindowInsets(innerPadding)
                 .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
         ) {
-            if (useRail) {
+            if (useRail && showTopLevelNav) {
                 NavigationRail {
                     LoomTagDestination.entries.forEach { dest ->
                         NavigationRailItem(
@@ -189,7 +196,7 @@ private fun AppScaffoldLayout(
                 }
             }
             val contentMod =
-                if (useRail) {
+                if (useRail && showTopLevelNav) {
                     Modifier.weight(1f).fillMaxSize().navigationBarsPadding()
                 } else {
                     Modifier.weight(1f).fillMaxSize()
@@ -201,12 +208,14 @@ private fun AppScaffoldLayout(
                     stainViewModel = stainViewModel,
                     wardrobeViewModel = wardrobeViewModel,
                     settingsViewModel = settingsViewModel,
+                    authViewModel = authViewModel,
                 )
             }
         }
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun LoomTagNavHost(
     navController: NavHostController,
@@ -214,29 +223,48 @@ private fun LoomTagNavHost(
     stainViewModel: StainViewModel,
     wardrobeViewModel: WardrobeViewModel,
     settingsViewModel: SettingsViewModel,
+    authViewModel: AuthViewModel,
 ) {
     NavHost(navController = navController, startDestination = LoomTagDestination.SCAN.route) {
         composable(LoomTagDestination.SCAN.route) {
             ScanScreen(
                 viewModel = scanViewModel,
-                onOpenSettings = { navController.navigateSingleTop(LoomTagDestination.SETTINGS.route) },
+                onOpenPlans = { navController.navigate(LoomTagSubRoutes.SUBSCRIPTION) { launchSingleTop = true } },
             )
         }
         composable(LoomTagDestination.STAIN.route) {
             StainScreen(
                 viewModel = stainViewModel,
-                onOpenSettings = { navController.navigateSingleTop(LoomTagDestination.SETTINGS.route) },
+                onOpenPlans = { navController.navigate(LoomTagSubRoutes.SUBSCRIPTION) { launchSingleTop = true } },
             )
         }
         composable(LoomTagDestination.WARDROBE.route) {
             WardrobeScreen(
                 viewModel = wardrobeViewModel,
-                onOpenSettings = { navController.navigateSingleTop(LoomTagDestination.SETTINGS.route) },
+                onOpenPlans = { navController.navigate(LoomTagSubRoutes.SUBSCRIPTION) { launchSingleTop = true } },
                 onNavigateToScan = { navController.navigateSingleTop(LoomTagDestination.SCAN.route) },
             )
         }
         composable(LoomTagDestination.SETTINGS.route) {
-            SettingsScreen(viewModel = settingsViewModel)
+            SettingsScreen(
+                viewModel = settingsViewModel,
+                onOpenAuth = { navController.navigate(LoomTagSubRoutes.AUTH) { launchSingleTop = true } },
+                onOpenSubscription = {
+                    navController.navigate(LoomTagSubRoutes.SUBSCRIPTION) { launchSingleTop = true }
+                },
+            )
+        }
+        composable(LoomTagSubRoutes.AUTH) {
+            AuthScreen(
+                viewModel = authViewModel,
+                onDone = { navController.popBackStack() },
+            )
+        }
+        composable(LoomTagSubRoutes.SUBSCRIPTION) {
+            SubscriptionScreen(
+                viewModel = settingsViewModel,
+                onBack = { navController.popBackStack() },
+            )
         }
     }
 }

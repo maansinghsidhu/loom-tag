@@ -29,6 +29,7 @@ data class UserPreferences(
     val useDynamicColor: Boolean = false,
     val hapticsEnabled: Boolean = true,
     val claheEnabled: Boolean = true,
+    val useFahrenheit: Boolean = false,
     val plannedLoadSummary: String = "No load planned yet",
     val activeStainName: String = "",
     val activeFabricName: String = "",
@@ -41,6 +42,7 @@ private object PrefKeys {
     val useDynamicColor = booleanPreferencesKey("use_dynamic_color")
     val hapticsEnabled = booleanPreferencesKey("haptics_enabled")
     val claheEnabled = booleanPreferencesKey("clahe_enabled")
+    val useFahrenheit = booleanPreferencesKey("use_fahrenheit")
     val plannedLoadSummary = stringPreferencesKey("planned_load_summary")
     val activeStainName = stringPreferencesKey("active_stain_name")
     val activeFabricName = stringPreferencesKey("active_fabric_name")
@@ -68,6 +70,9 @@ class LoomTagPreferencesRepository(private val context: Context) {
 
     suspend fun setClaheEnabled(enabled: Boolean) =
         context.loomTagPrefsDataStore.safeEdit { it[PrefKeys.claheEnabled] = enabled }
+
+    suspend fun setUseFahrenheit(enabled: Boolean) =
+        context.loomTagPrefsDataStore.safeEdit { it[PrefKeys.useFahrenheit] = enabled }
 
     suspend fun setPlannedLoadSummary(summary: String) =
         context.loomTagPrefsDataStore.safeEdit { it[PrefKeys.plannedLoadSummary] = summary.take(MAX_SUMMARY_LEN) }
@@ -110,6 +115,7 @@ private fun mapPreferences(prefs: Preferences): UserPreferences {
         useDynamicColor = prefs[PrefKeys.useDynamicColor] ?: false,
         hapticsEnabled = prefs[PrefKeys.hapticsEnabled] ?: true,
         claheEnabled = prefs[PrefKeys.claheEnabled] ?: true,
+        useFahrenheit = prefs[PrefKeys.useFahrenheit] ?: false,
         plannedLoadSummary = prefs[PrefKeys.plannedLoadSummary] ?: "No load planned yet",
         activeStainName = prefs[PrefKeys.activeStainName] ?: "",
         activeFabricName = prefs[PrefKeys.activeFabricName] ?: "",

@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -146,7 +146,9 @@ private fun TumblerDialTile(symbol: CareSymbol, selected: Boolean, onSelect: () 
             width = if (selected) 2.dp else 1.dp,
             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         ),
-        modifier = Modifier.width(116.dp).heightIn(min = 104.dp).semantics { this.selected = selected },
+        modifier = Modifier.widthIn(min = 116.dp, max = 160.dp).heightIn(min = 104.dp).semantics {
+            this.selected = selected
+        },
     ) {
         Column(
             modifier = Modifier.padding(10.dp),
@@ -157,7 +159,7 @@ private fun TumblerDialTile(symbol: CareSymbol, selected: Boolean, onSelect: () 
             Text(
                 text = symbol.title,
                 style = MaterialTheme.typography.labelMedium,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
         }

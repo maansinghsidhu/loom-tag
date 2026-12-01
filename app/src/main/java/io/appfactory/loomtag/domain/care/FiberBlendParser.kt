@@ -71,14 +71,15 @@ data class FiberShare(val fiber: Fiber, val percent: Int) {
  */
 object FiberBlendParser {
     private val percentFirst = Regex("""(\d{1,3})\s*(?:%|°/o|o/o|pct)\s*([\p{L}]+)""", RegexOption.IGNORE_CASE)
-    private val percentAfter = Regex("""([\p{L}]+)\s*[:\-]?\s*(\d{1,3})\s*(?:%|°/o|o/o|pct)""", RegexOption.IGNORE_CASE)
+    private val percentAfter =
+        Regex("""([\p{L}]+)\s*[:\-]?\s*(\d{1,3})\s*(?:%|°/o|o/o|pct)""", RegexOption.IGNORE_CASE)
 
     fun parse(text: String): List<FiberShare> {
         if (text.isBlank()) return emptyList()
         val normalized = text.replace('\n', ' ')
         val found = collectMatches(normalized, percentFirst, firstGroupIsPercent = true)
-        if (found.isEmpty()) {
-            found.putAll(collectMatches(normalized, percentAfter, firstGroupIsPercent = false))
+        collectMatches(normalized, percentAfter, firstGroupIsPercent = false).forEach { (fiber, pct) ->
+            found.putIfAbsent(fiber, pct)
         }
         val sorted = found.map { FiberShare(it.key, it.value) }.sortedByDescending { it.percent }
         return capTo100Percent(sorted)

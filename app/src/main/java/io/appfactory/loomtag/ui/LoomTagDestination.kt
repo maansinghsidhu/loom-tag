@@ -13,3 +13,8 @@ enum class LoomTagDestination(val route: String, val label: String, val icon: Im
     WARDROBE("wardrobe", "Wardrobe", Icons.Outlined.Checkroom),
     SETTINGS("settings", "Settings", Icons.Outlined.Settings),
 }
+
+object LoomTagSubRoutes {
+    const val AUTH = "auth"
+    const val SUBSCRIPTION = "subscription"
+}

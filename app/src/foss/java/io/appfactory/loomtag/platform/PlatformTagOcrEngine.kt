@@ -10,18 +10,25 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicBoolean
 
 class PlatformTagOcrEngine(private val context: Context) : TagOcrEngine {
     private val mutex = Mutex()
+    private val isClosed = AtomicBoolean(false)
     private var tessApi: TessBaseAPI? = null
     private var initialized = false
 
     override suspend fun recognizeText(bitmap: Bitmap): TagOcrResult = withContext(Dispatchers.Default) {
-        if (bitmap.isRecycled || bitmap.width < MIN_OCR_DIM || bitmap.height < MIN_OCR_DIM) {
+        if (isClosed.get() || bitmap.isRecycled || bitmap.width < MIN_OCR_DIM || bitmap.height < MIN_OCR_DIM) {
             return@withContext TagOcrResult(text = "", engineName = ENGINE_NAME)
         }
         mutex.withLock {
+            if (isClosed.get()) {
+                releaseNativeResources()
+                return@withLock TagOcrResult(text = "", engineName = ENGINE_NAME)
+            }
             val recognized = runOcrSafe(bitmap)
+            if (isClosed.get()) releaseNativeResources()
             TagOcrResult(text = recognized, engineName = ENGINE_NAME)
         }
     }
@@ -54,6 +61,17 @@ class PlatformTagOcrEngine(private val context: Context) : TagOcrEngine {
     }
 
     override fun close() {
+        isClosed.set(true)
+        if (mutex.tryLock()) {
+            try {
+                releaseNativeResources()
+            } finally {
+                mutex.unlock()
+            }
+        }
+    }
+
+    private fun releaseNativeResources() {
         try {
             tessApi?.recycle()
         } catch (e: UnsatisfiedLinkError) {

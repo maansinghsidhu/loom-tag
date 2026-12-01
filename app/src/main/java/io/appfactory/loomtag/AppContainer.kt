@@ -5,6 +5,7 @@ import io.appfactory.loomtag.data.local.LoomTagDatabase
 import io.appfactory.loomtag.data.preferences.LoomTagPreferencesRepository
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.platform.AccountAuthRepository
+import io.appfactory.loomtag.platform.CloudSyncRepository
 import io.appfactory.loomtag.platform.ComplexAdvisorRemoteClient
 import io.appfactory.loomtag.platform.EntitlementRepository
 import io.appfactory.loomtag.platform.FlavorPlatformFactory
@@ -29,6 +30,13 @@ class AppContainer(context: Context) {
         }
     val entitlementRepository: EntitlementRepository = LocalPreviewEntitlementRepository(appContext)
     val accountAuthRepository: AccountAuthRepository = FlavorPlatformFactory.createAccountAuthRepository(appContext)
+    val cloudSyncRepository: CloudSyncRepository =
+        FlavorPlatformFactory.createCloudSyncRepository(
+            context = appContext,
+            wardrobeRepository = wardrobeRepository,
+            preferencesRepository = preferencesRepository,
+            entitlementRepository = entitlementRepository,
+        )
     val ocrEngine: TagOcrEngine = FlavorPlatformFactory.createTagOcrEngine(appContext)
     val complexAdvisorClient: ComplexAdvisorRemoteClient = FlavorPlatformFactory.createComplexAdvisorClient()
 

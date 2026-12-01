@@ -13,6 +13,36 @@ enum class EntitlementSource {
     PLAY_BILLING,
 }
 
+enum class BillingPlan(
+    val productId: String,
+    val title: String,
+    val priceLabel: String,
+    val periodLabel: String,
+    val badge: String?,
+) {
+    MONTHLY(
+        productId = "loomtag_pro_monthly",
+        title = "Monthly",
+        priceLabel = "$2.99",
+        periodLabel = "per month",
+        badge = null,
+    ),
+    YEARLY(
+        productId = "loomtag_pro_yearly",
+        title = "Yearly",
+        priceLabel = "$19.99",
+        periodLabel = "per year",
+        badge = "Save 44%",
+    ),
+    LIFETIME(
+        productId = "loomtag_pro_lifetime",
+        title = "Lifetime",
+        priceLabel = "$39.99",
+        periodLabel = "one-time unlock",
+        badge = "Best Value",
+    ),
+}
+
 /**
  * Single source of truth for Free vs Pro entitlements across the app.
  * UI & ViewModels read [tier] only, allowing full Free/Pro testing before
@@ -21,9 +51,14 @@ enum class EntitlementSource {
 interface EntitlementRepository {
     val tier: StateFlow<AppTier>
     val source: StateFlow<EntitlementSource>
+    val selectedPlan: StateFlow<BillingPlan>
     val isBillingLive: Boolean
 
     suspend fun setPreviewTier(tier: AppTier)
+
+    suspend fun activatePlanPreview(plan: BillingPlan): String
+
+    suspend fun restorePurchases(): String
 
     suspend fun refreshEntitlements()
 }
