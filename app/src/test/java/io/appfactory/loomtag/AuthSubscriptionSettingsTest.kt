@@ -279,10 +279,8 @@ class SettingsViewModelAccountTest {
     }
 }
 
-private class FakeAccountAuthRepository(
-    initialAccount: AccountState,
-    private val events: MutableList<String>,
-) : AccountAuthRepository {
+private class FakeAccountAuthRepository(initialAccount: AccountState, private val events: MutableList<String>) :
+    AccountAuthRepository {
     private val _accountState = MutableStateFlow(initialAccount)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
     override val isFirebaseConfigured: Boolean = true

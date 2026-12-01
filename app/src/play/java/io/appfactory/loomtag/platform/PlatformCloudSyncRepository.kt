@@ -15,7 +15,6 @@ import com.google.firebase.firestore.FirebaseFirestore
 import io.appfactory.loomtag.BuildConfig
 import io.appfactory.loomtag.data.preferences.LoomTagPreferencesRepository
 import io.appfactory.loomtag.data.repository.WardrobeRepository
-import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -27,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import org.json.JSONArray
+import java.io.IOException
 
 private val Context.cloudSyncMetaStore by preferencesDataStore(
     name = "cloud_sync_meta",

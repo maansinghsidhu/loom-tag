@@ -21,11 +21,11 @@ import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import io.appfactory.loomtag.BuildConfig
-import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.tasks.await
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Play-flavor tenant-isolated Firebase Auth + Credential Manager Google Sign-In repository.
@@ -139,16 +139,16 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
 
     private suspend fun performFirebaseEmailSignIn(email: String, password: String): Result<AccountState.SignedIn> =
         try {
-        val authResult = tenantAuth().signInWithEmailAndPassword(email, password).await()
-        val user = checkNotNull(authResult.user)
-        lastAuthEpochMs.set(System.currentTimeMillis())
-        val signedIn = user.toSignedInState(fallbackEmail = email)
-        _accountState.value = signedIn
-        Result.success(signedIn)
-    } catch (e: FirebaseException) {
-        Log.w(TAG, "Email sign-in failed", e)
-        Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Could not sign in.")))
-    }
+            val authResult = tenantAuth().signInWithEmailAndPassword(email, password).await()
+            val user = checkNotNull(authResult.user)
+            lastAuthEpochMs.set(System.currentTimeMillis())
+            val signedIn = user.toSignedInState(fallbackEmail = email)
+            _accountState.value = signedIn
+            Result.success(signedIn)
+        } catch (e: FirebaseException) {
+            Log.w(TAG, "Email sign-in failed", e)
+            Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Could not sign in.")))
+        }
 
     override suspend fun createAccountWithEmail(
         displayName: String,
