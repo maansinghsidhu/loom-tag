@@ -9,6 +9,7 @@ import io.appfactory.loomtag.platform.CloudSyncRepository
 import io.appfactory.loomtag.platform.ComplexAdvisorRemoteClient
 import io.appfactory.loomtag.platform.EntitlementRepository
 import io.appfactory.loomtag.platform.FlavorPlatformFactory
+import io.appfactory.loomtag.platform.InAppReviewHelper
 import io.appfactory.loomtag.platform.LocalPreviewEntitlementRepository
 import io.appfactory.loomtag.platform.LoomTagWidgetUpdater
 import io.appfactory.loomtag.platform.TagOcrEngine
@@ -39,6 +40,7 @@ class AppContainer(context: Context) {
         )
     val ocrEngine: TagOcrEngine = FlavorPlatformFactory.createTagOcrEngine(appContext)
     val complexAdvisorClient: ComplexAdvisorRemoteClient = FlavorPlatformFactory.createComplexAdvisorClient()
+    val inAppReviewHelper: InAppReviewHelper = FlavorPlatformFactory.createInAppReviewHelper()
 
     companion object {
         @Volatile

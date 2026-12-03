@@ -22,4 +22,6 @@ object FlavorPlatformFactory {
     fun createTagOcrEngine(@Suppress("UNUSED_PARAMETER") context: Context): TagOcrEngine = PlatformTagOcrEngine()
 
     fun createComplexAdvisorClient(): ComplexAdvisorRemoteClient = PlatformComplexAdvisorClient()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

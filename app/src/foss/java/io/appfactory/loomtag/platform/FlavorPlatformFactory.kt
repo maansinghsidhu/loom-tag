@@ -18,4 +18,6 @@ object FlavorPlatformFactory {
     fun createTagOcrEngine(context: Context): TagOcrEngine = PlatformTagOcrEngine(context)
 
     fun createComplexAdvisorClient(): ComplexAdvisorRemoteClient = PlatformComplexAdvisorClient()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }
