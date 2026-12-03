@@ -1,12 +1,14 @@
 package io.appfactory.loomtag.platform
 
 import android.app.Activity
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
 import kotlinx.coroutines.flow.StateFlow
 
-enum class AuthMethod(val label: String) {
-    GOOGLE("Google"),
-    EMAIL_PASSWORD("Email & Password"),
-    LOCAL("Local Profile"),
+enum class AuthMethod(val label: String, @StringRes val labelRes: Int) {
+    GOOGLE("Google", R.string.auth_method_google),
+    EMAIL_PASSWORD("Email & Password", R.string.auth_method_email),
+    LOCAL("Local Profile", R.string.auth_method_local),
 }
 
 sealed interface AccountState {

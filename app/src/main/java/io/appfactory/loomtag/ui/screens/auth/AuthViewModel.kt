@@ -8,7 +8,9 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.loomtag.AppContainer
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AccountState
+import io.appfactory.loomtag.ui.components.LocalizedText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +32,9 @@ data class AuthUiState(
     val isFirebaseConfigured: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val errorMessage: String? = null,
+    val errorText: LocalizedText? = null,
     val infoMessage: String? = null,
+    val infoText: LocalizedText? = null,
     val authCompleted: Boolean = false,
 )
 
@@ -58,23 +62,25 @@ class AuthViewModel(
 
     fun setMode(mode: AuthMode) {
         savedStateHandle[KEY_MODE] = mode.name
-        localState.update { it.copy(mode = mode, errorMessage = null, infoMessage = null) }
+        localState.update {
+            it.copy(mode = mode, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
+        }
     }
 
     fun updateDisplayName(name: String) {
         val clean = name.take(80)
         savedStateHandle[KEY_NAME] = clean
-        localState.update { it.copy(displayName = clean, errorMessage = null) }
+        localState.update { it.copy(displayName = clean, errorMessage = null, errorText = null) }
     }
 
     fun updateEmail(email: String) {
         val clean = email.take(120)
         savedStateHandle[KEY_EMAIL] = clean
-        localState.update { it.copy(email = clean, errorMessage = null) }
+        localState.update { it.copy(email = clean, errorMessage = null, errorText = null) }
     }
 
     fun updatePassword(password: String) {
-        localState.update { it.copy(password = password.take(128), errorMessage = null) }
+        localState.update { it.copy(password = password.take(128), errorMessage = null, errorText = null) }
     }
 
     fun togglePasswordVisibility() {
@@ -82,7 +88,9 @@ class AuthViewModel(
     }
 
     fun continueWithGoogle(activity: Activity?) {
-        localState.update { it.copy(isSubmitting = true, errorMessage = null, infoMessage = null) }
+        localState.update {
+            it.copy(isSubmitting = true, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
+        }
         viewModelScope.launch {
             val result = container.accountAuthRepository.signInWithGoogle(activity)
             result.fold(
@@ -95,6 +103,7 @@ class AuthViewModel(
                         it.copy(
                             isSubmitting = false,
                             errorMessage = err.message ?: "Google Sign-In could not complete.",
+                            errorText = err.message?.let { null } ?: LocalizedText(R.string.auth_err_google_failed),
                         )
                     }
                 },
@@ -107,10 +116,14 @@ class AuthViewModel(
         val cleanEmail = current.email.trim()
         val validationError = validateCredentials(current.mode, cleanEmail, current.password)
         if (validationError != null) {
-            localState.update { it.copy(errorMessage = validationError) }
+            localState.update {
+                it.copy(errorMessage = validationError.first, errorText = validationError.second)
+            }
             return
         }
-        localState.update { it.copy(isSubmitting = true, errorMessage = null, infoMessage = null) }
+        localState.update {
+            it.copy(isSubmitting = true, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
+        }
         viewModelScope.launch {
             val result =
                 if (current.mode == AuthMode.SIGN_IN) {
@@ -132,6 +145,7 @@ class AuthViewModel(
                         it.copy(
                             isSubmitting = false,
                             errorMessage = err.message ?: "Authentication could not complete.",
+                            errorText = err.message?.let { null } ?: LocalizedText(R.string.auth_err_auth_failed),
                         )
                     }
                 },
@@ -142,10 +156,17 @@ class AuthViewModel(
     fun sendPasswordReset(targetEmail: String) {
         val cleanEmail = targetEmail.trim()
         if (cleanEmail.isEmpty() || !cleanEmail.contains('@')) {
-            localState.update { it.copy(errorMessage = "Enter your email address to reset your password.") }
+            localState.update {
+                it.copy(
+                    errorMessage = "Enter your email address to reset your password.",
+                    errorText = LocalizedText(R.string.auth_err_reset_email),
+                )
+            }
             return
         }
-        localState.update { it.copy(isSubmitting = true, errorMessage = null, infoMessage = null) }
+        localState.update {
+            it.copy(isSubmitting = true, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
+        }
         viewModelScope.launch {
             val result = container.accountAuthRepository.sendPasswordReset(cleanEmail)
             localState.update { state ->
@@ -154,12 +175,14 @@ class AuthViewModel(
                         state.copy(
                             isSubmitting = false,
                             infoMessage = "Password reset link sent to $cleanEmail (check inbox or spam).",
+                            infoText = LocalizedText(R.string.auth_info_reset_sent, listOf(cleanEmail)),
                         )
                     },
                     onFailure = { err ->
                         state.copy(
                             isSubmitting = false,
                             errorMessage = err.message ?: "Could not send password reset email.",
+                            errorText = err.message?.let { null } ?: LocalizedText(R.string.auth_err_reset_failed),
                         )
                     },
                 )
@@ -171,14 +194,16 @@ class AuthViewModel(
         localState.update { it.copy(authCompleted = false) }
     }
 
-    private fun validateCredentials(mode: AuthMode, email: String, password: String): String? = when {
-        email.isEmpty() || !email.contains('@') || !email.substringAfter('@').contains('.') ->
-            "Enter a valid email address."
-        password.isBlank() -> "Enter your password."
-        mode == AuthMode.CREATE_ACCOUNT && password.length < 6 ->
-            "Choose a password with at least 6 characters."
-        else -> null
-    }
+    private fun validateCredentials(mode: AuthMode, email: String, password: String): Pair<String, LocalizedText>? =
+        when {
+            email.isEmpty() || !email.contains('@') || !email.substringAfter('@').contains('.') ->
+                "Enter a valid email address." to LocalizedText(R.string.auth_err_invalid_email)
+            password.isBlank() ->
+                "Enter your password." to LocalizedText(R.string.auth_err_empty_password)
+            mode == AuthMode.CREATE_ACCOUNT && password.length < 6 ->
+                "Choose a password with at least 6 characters." to LocalizedText(R.string.auth_err_short_password)
+            else -> null
+        }
 
     companion object {
         internal const val KEY_MODE = "auth_mode"

@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ルームタグ</string>
+    <string name="widget_description">洗濯まとめ＆シミ抜きSOSクイックランチャー</string>
+    <string name="shortcut_scan_short">タグスキャン</string>
+    <string name="shortcut_scan_long">洗濯表示タグをスキャン</string>
+    <string name="shortcut_stain_short">シミ抜きSOS</string>
+    <string name="shortcut_stain_long">シミ抜きSOSトリアージを開く</string>
+    <string name="shortcut_load_short">洗濯チェック</string>
+    <string name="shortcut_load_long">お洗濯まとめ相性をチェック</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">スキャン</string>
+    <string name="nav_stain">シミ抜き</string>
+    <string name="nav_wardrobe">ワードローブ</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_back">戻る</string>
+    <string name="action_done">完了</string>
+    <string name="action_remove">削除</string>
+    <string name="action_continue">続ける</string>
+    <string name="action_clear">クリア</string>
+    <string name="action_import">インポート</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">プラン</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">システムに従う</string>
+    <string name="theme_light">生成りリネン</string>
+    <string name="theme_dark">インディゴデニム</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システム標準</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">洗濯まとめ &amp; シミ抜きSOS</string>
+    <string name="widget_no_load_planned">洗濯予定はありません</string>
+    <string name="widget_delicates_pinned_format">おしゃれ着 %1$d点ピン留め · %2$s</string>
+    <string name="widget_no_pinned_delicates">ピン留めしたデリケート衣類なし</string>
+    <string name="widget_action_scan">スキャン</string>
+    <string name="widget_action_wine">ワイン</string>
+    <string name="widget_action_grease">油汚れ</string>
+    <string name="widget_action_blood">血液</string>
+    <string name="notif_channel_name">シミ抜きタイマー</string>
+    <string name="notif_channel_desc">ハンズフリーで進められるシミ抜きステップ通知</string>
+    <string name="notif_action_finish">終了</string>
+    <string name="notif_action_next_step">次のステップ</string>
+    <string name="notif_step_header_format">%1$s（%2$s） · 手順 %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s：%2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">洗濯</string>
+    <string name="care_category_bleach">漂白</string>
+    <string name="care_category_tumble_dry">タンブル乾燥</string>
+    <string name="care_category_natural_dry">自然乾燥</string>
+    <string name="care_category_iron">アイロン</string>
+    <string name="care_category_dry_clean">商業クリーニング</string>
+    <string name="agitation_normal">標準コース</string>
+    <string name="agitation_permanent_press">弱水流・おしゃれ着コース</string>
+    <string name="agitation_delicate">非常に弱い・ウールコース</string>
+    <string name="agitation_hand">手洗いのみ</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">洗濯機 %1$d °C</string>
+    <string name="symbol_wash_title_gentle">洗濯機 %1$d °C · 弱</string>
+    <string name="symbol_wash_title_very_gentle">洗濯機 %1$d °C · 非常に弱い</string>
+    <string name="symbol_wash_desc">液温%1$d °Cを限度とし洗濯機で洗える。%2$s。</string>
+    <string name="symbol_wash_desc_reduced_spin">液温%1$d °Cを限度とし洗濯機で洗える。%2$s。低速脱水・弱水流。</string>
+    <string name="symbol_wash_hand_title">手洗いのみ</string>
+    <string name="symbol_wash_hand_desc">40 °C以下のぬるま湯で手洗い。絞らずに優しく押し洗い。</string>
+    <string name="symbol_wash_no_title">家庭洗濯禁止</string>
+    <string name="symbol_wash_no_desc">水洗い不可。クリーニング店または部分洗いのみ。</string>
+    <string name="symbol_bleach_any_title">塩素系・酸素系漂白剤可</string>
+    <string name="symbol_bleach_any_desc">必要に応じて塩素系および酸素系漂白剤が使用できます。</string>
+    <string name="symbol_bleach_oxygen_title">酸素系漂白剤のみ可（塩素系禁止）</string>
+    <string name="symbol_bleach_oxygen_desc">酸素系漂白剤のみ使用可。塩素系漂白剤は使用禁止。</string>
+    <string name="symbol_bleach_no_title">漂白禁止</string>
+    <string name="symbol_bleach_no_desc">塩素系・酸素系漂白剤および漂白剤入り洗剤は使用禁止。</string>
+    <string name="symbol_tumble_high_title">タンブル乾燥可（通常温度）</string>
+    <string name="symbol_tumble_high_desc">通常の排気温度（上限80 °C）でタンブル乾燥ができます。</string>
+    <string name="symbol_tumble_low_title">タンブル乾燥可（低温）</string>
+    <string name="symbol_tumble_low_desc">低温・弱モード（上限60 °C）のみでタンブル乾燥ができます。</string>
+    <string name="symbol_tumble_no_title">タンブル乾燥禁止</string>
+    <string name="symbol_tumble_no_desc">乾燥機で縮みや傷みが生じます。自然乾燥してください。</string>
+    <string name="symbol_dry_line_title">つり干し</string>
+    <string name="symbol_dry_line_desc">ハンガーや物干し竿につり下げて干します。</string>
+    <string name="symbol_dry_drip_title">ぬれつり干し</string>
+    <string name="symbol_dry_drip_desc">絞ったり脱水したりせず、濡れたままつり干します。</string>
+    <string name="symbol_dry_flat_title">平干し</string>
+    <string name="symbol_dry_flat_desc">型崩れを防ぐためタオル等の上に平らに広げて干します（ニット・ウール向け）。</string>
+    <string name="symbol_dry_shade_title">日陰干し</string>
+    <string name="symbol_dry_shade_desc">色あせや黄ばみを防ぐため直射日光を避けて干します。</string>
+    <string name="symbol_iron_high_title">アイロン高温（200 °C）</string>
+    <string name="symbol_iron_high_desc">上限200 °Cでアイロン掛け — 綿・麻向け設定。</string>
+    <string name="symbol_iron_medium_title">アイロン中温（150 °C）</string>
+    <string name="symbol_iron_medium_desc">上限150 °Cでアイロン掛け — ウール・ポリエステル・シルク向け。</string>
+    <string name="symbol_iron_low_title">アイロン低温（110 °C）</string>
+    <string name="symbol_iron_low_desc">スチームなし上限110 °Cでアイロン掛け — アクリル・ナイロン・アセテート向け。</string>
+    <string name="symbol_iron_no_title">アイロン禁止</string>
+    <string name="symbol_iron_no_desc">熱で繊維が溶けたりテカったりします。アイロン・スチーム不可。</string>
+    <string name="symbol_dryclean_p_title">ドライクリーニング（P）</string>
+    <string name="symbol_dryclean_p_desc">パークロロエチレンおよび石油系溶剤による商業ドライクリーニング。</string>
+    <string name="symbol_dryclean_f_title">ドライクリーニング（F）</string>
+    <string name="symbol_dryclean_f_desc">石油系溶剤のみによる弱い商業ドライクリーニング。</string>
+    <string name="symbol_wetclean_w_title">ウエットクリーニング（W）</string>
+    <string name="symbol_wetclean_w_desc">クリーニング店による管理された水洗い処理。</string>
+    <string name="symbol_dryclean_no_title">ドライクリーニング禁止</string>
+    <string name="symbol_dryclean_no_desc">溶剤が衣類を傷めます — ドライクリーニング不可。</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">綿（コットン）</string>
+    <string name="fiber_linen">麻（リネン）</string>
+    <string name="fiber_viscose">レーヨン・ビスコース</string>
+    <string name="fiber_wool">毛（ウール）</string>
+    <string name="fiber_cashmere">カシミヤ</string>
+    <string name="fiber_silk">絹（シルク）</string>
+    <string name="fiber_polyester">ポリエステル</string>
+    <string name="fiber_polyamide">ナイロン（ポリアミド）</string>
+    <string name="fiber_elastane">ポリウレタン</string>
+    <string name="fiber_acrylic">アクリル</string>
+    <string name="fiber_acetate">アセテート</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">通常洗濯 40–60 °C（白無地は95 °C可、濃色やデニムは30 °C推奨）。</string>
+    <string name="fabric_guide_cotton_detergent">標準的な酵素入り洗剤；白物や色落ちしない衣類には酸素系漂白剤も可。</string>
+    <string name="fabric_guide_cotton_dry_iron">つり干しまたは低温〜通常タンブル乾燥；湿り気のある状態で高温アイロン（200 °Cまで）。</string>
+    <string name="fabric_guide_linen_cycle">弱水流40 °C（無染色は60 °Cまで）；シワ防止のため詰め込みすぎないこと。</string>
+    <string name="fabric_guide_linen_detergent">中性〜弱アルカリ性の液体洗剤；麻繊維を傷める塩素系漂白剤は避ける。</string>
+    <string name="fabric_guide_linen_dry_iron">日陰でつり干しまたは平干し；湿った状態でスチーム高温（200 °C）。</string>
+    <string name="fabric_guide_viscose_cycle">弱水流30 °C・短時間脱水；水に濡れると強度が落ち縮みやすい。</string>
+    <string name="fabric_guide_viscose_detergent">中性液体洗剤；塩素系漂白剤や強い揉み洗いは禁止。</string>
+    <string name="fabric_guide_viscose_dry_iron">乾燥機禁止；湿ったうちに形を整え平干しか太めのハンガーへ；裏から中低温。</string>
+    <string name="fabric_guide_wool_cycle">30 °C以下のウール/おしゃれ着コースまたは手洗い；急な温度変化でフェルト化します。</string>
+    <string name="fabric_guide_wool_detergent">中性のおしゃれ着用洗剤のみ — 酵素入り洗剤や漂白剤は厳禁。</string>
+    <string name="fabric_guide_wool_dry_iron">タオルで挟んで水気を取り平干し；当て布や軽いスチームで整える。</string>
+    <string name="fabric_guide_cashmere_cycle">冷水手洗い（上限30 °C）または認定ウールコースで、決して絞らないこと。</string>
+    <string name="fabric_guide_cashmere_detergent">カシミヤ・ウール用中性洗剤のみ；酵素・蛍光剤・柔軟剤は避ける。</string>
+    <string name="fabric_guide_cashmere_dry_iron">タオルで優しく押し拭きし、暖房から離して平干し；濡れたまま吊るさない。</string>
+    <string name="fabric_guide_silk_cycle">30 °C以下で優しく手洗いまたはネット使用；つけ置きは5分以内。</string>
+    <string name="fabric_guide_silk_detergent">シルク用中性洗剤のみ；酵素・酢・漂白剤は使用禁止。</string>
+    <string name="fabric_guide_silk_dry_iron">直射日光を避け陰干しで平干し；裏側から低温〜中温で軽く掛ける。</string>
+    <string name="fabric_guide_polyester_cycle">標準・おしゃれ着30–40 °C；シワ定着を防ぐため終了後すぐに取り出す。</string>
+    <string name="fabric_guide_polyester_detergent">通常の液体洗剤；スポーツ・機能性ニットへの柔軟剤は避ける。</string>
+    <string name="fabric_guide_polyester_dry_iron">低温乾燥またはつり干し；必要時は中〜低温アイロン（上限150 °C）。</string>
+    <string name="fabric_guide_polyamide_cycle">弱水流30–40 °C；引っ掛かり防止に洗濯ネット推奨。</string>
+    <string name="fabric_guide_polyamide_detergent">中性液体洗剤；黄ばみの原因になる塩素系漂白剤は避ける。</string>
+    <string name="fabric_guide_polyamide_dry_iron">自然乾燥または低温乾燥のみ；スチームなしの低温アイロン（上限110 °C）。</string>
+    <string name="fabric_guide_elastane_cycle">冷水30 °Cの弱水流；高温は伸縮性を永久に損ないます。</string>
+    <string name="fabric_guide_elastane_detergent">中性洗剤；塩素系漂白剤と柔軟剤は避ける。</string>
+    <string name="fabric_guide_elastane_dry_iron">陰干し；高温タンブル乾燥とストレッチ部分へのアイロンは禁止。</string>
+    <string name="fabric_guide_acrylic_cycle">毛玉防止のため裏返して30–40 °C弱水流；短時間・低速脱水。</string>
+    <string name="fabric_guide_acrylic_detergent">中性洗剤；表示が許可する場合のみ酸素系漂白剤可。</string>
+    <string name="fabric_guide_acrylic_dry_iron">平干しまたは低温乾燥；高温厳禁（軟化・テカリの原因）。</string>
+    <string name="fabric_guide_acetate_cycle">ドライクリーニング（F/P）推奨、または表示許可時のみ捻らず冷水手洗い。</string>
+    <string name="fabric_guide_acetate_detergent">中性洗剤のみ；アセトン・アルコール・強アルカリ厳禁。</string>
+    <string name="fabric_guide_acetate_dry_iron">乾燥機厳禁；日陰で平干しし、当て布を使って低温（110 °C）で押さえる。</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">赤ワイン</string>
+    <string name="stain_coffee_tea">コーヒー・紅茶</string>
+    <string name="stain_blood">血液</string>
+    <string name="stain_grease">油・グリース</string>
+    <string name="stain_ink">インク</string>
+    <string name="stain_grass">草汁</string>
+    <string name="stain_chocolate">チョコレート</string>
+    <string name="stain_makeup">化粧品・口紅</string>
+    <string name="stain_sweat">汗・制汗剤</string>
+    <string name="stain_mud">泥</string>
+    <string name="stain_tomato">トマトソース</string>
+
+    <string name="fabric_cotton">綿・デニム</string>
+    <string name="fabric_linen">麻（リネン）</string>
+    <string name="fabric_synthetic">ポリエステル・ナイロン</string>
+    <string name="fabric_viscose">レーヨン・ビスコース</string>
+    <string name="fabric_wool">ウール・カシミヤ</string>
+    <string name="fabric_silk">シルク（絹）</string>
+
+    <string name="trim_vintage">ヴィンテージ・繊細</string>
+    <string name="trim_metallic">金属パーツ・装飾</string>
+    <string name="trim_acetate">アセテート裏地</string>
+    <string name="trim_beaded">ビーズ・スパンコール</string>
+    <string name="trim_raw_indigo">生デニム・インディゴ</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">普段着 40°C</string>
+    <string name="cycle_whites_60">白物 60°C</string>
+    <string name="cycle_darks_cold">濃色・冷水</string>
+    <string name="cycle_delicates">おしゃれ着</string>
+    <string name="cycle_wool_hand">ウール・手洗い</string>
+    <string name="cycle_dry_clean_only">ドライのみ</string>
+
+    <string name="seasonal_clean_before_store">保管前に洗濯またはクリーニングを済ませる</string>
+    <string name="seasonal_treat_stains">見えない汗ジミ・食べこぼしを点検・処理する</string>
+    <string name="seasonal_dry_completely">完全に乾燥させる（湿気ゼロ）</string>
+    <string name="seasonal_breathable_storage">通気性のある綿袋・シダー防虫剤で保管</string>
+    <string name="seasonal_no_wire_hangers">ニットに針金ハンガーを使わない</string>
+
+    <string name="demo_merino_title">メリノウールセーター</string>
+    <string name="demo_merino_subtitle" formatted="false">毛100% · 冷水手洗い · 平干し</string>
+    <string name="demo_denim_title">生セルビッジデニム</string>
+    <string name="demo_denim_subtitle" formatted="false">綿98%, ポリウレタン2% · 弱水流冷水 · つり干し</string>
+    <string name="demo_linen_title">リネンオックスフォードシャツ</string>
+    <string name="demo_linen_subtitle" formatted="false">麻62%, レーヨン38% · 40 °C弱 · 陰干し</string>
+    <string name="demo_silk_title">シルクテーラードジャケット</string>
+    <string name="demo_silk_subtitle" formatted="false">絹70%, アセテート30% · ドライ (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s：%2$s。%3$s</string>
+    <string name="badge_a11y_unassigned">%1$s：未設定</string>
+    <string name="badge_adjust_cd">%1$s記号を調整</string>
+    <string name="badge_tap_to_assign">タップして設定</string>
+    <string name="slot_source_glyph">アイコン</string>
+    <string name="slot_source_text">文字</string>
+    <string name="slot_source_fused">統合</string>
+    <string name="slot_source_manual">編集済</string>
+    <string name="tumbler_title_format">%1$s記号を調整</string>
+    <string name="tumbler_subtitle">かすれたタグや折れたタグに合わせて、正確なISO記号をタップで選択できます。</string>
+    <string name="tumbler_clear_slot">クリア</string>
+    <string name="tumbler_lock_symbol">記号を確定</string>
+    <string name="tumbler_empty_title">記号が割り当てられていません</string>
+    <string name="tumbler_empty_desc">タグにこの項目の記載がない場合はクリアしてください。</string>
+    <string name="text_preview_header">テキスト表示タグ</string>
+    <string name="text_preview_fallback">洗濯表示テキストを解析しました</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Lab</string>
+    <string name="scan_header_subtitle_format">%1$s · オフライン解析</string>
+    <string name="scan_engine_vision_bench">タクタイル解析ベンチ</string>
+    <string name="scan_engine_care_bench">洗濯タグベンチ</string>
+    <string name="scan_engine_text_decoder">テキスト解析エンジン</string>
+    <string name="scan_cd_save_card">ケアカードを保存</string>
+    <string name="scan_btn_save_wardrobe">ワードローブに保存 (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">洗濯タグ用ライブカメラファインダー</string>
+    <string name="scan_cd_label_preview">高コントラストタグプレビュー</string>
+    <string name="scan_clarity_format">鮮明度：%1$d → %2$d</string>
+    <string name="scan_text_decoder_active">テキスト解析モード稼働中</string>
+    <string name="scan_cd_clahe_on">高コントラスト補正オン</string>
+    <string name="scan_cd_clahe_off">高コントラスト補正オフ</string>
+    <string name="scan_cd_torch_on">ライトオン</string>
+    <string name="scan_cd_torch_off">ライトオフ</string>
+    <string name="scan_cd_resume_scan">ライブスキャン再開</string>
+    <string name="scan_cd_freeze_frame">フレーム固定</string>
+    <string name="scan_btn_demo_bench">デモベンチ</string>
+    <string name="scan_btn_macro_camera">マクロカメラ</string>
+    <string name="scan_btn_photo">写真</string>
+    <string name="scan_btn_tag_text">テキスト</string>
+    <string name="scan_verdict_caution_format">注意：%1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d個の記号を解析 · タップして調整</string>
+    <string name="scan_verdict_ready">準備完了：タグに向けるか、写真・テキストを読み込んでください。</string>
+    <string name="scan_pro_fiber_title">混率・注意表示パーサー</string>
+    <string name="scan_pro_fiber_summary" formatted="false">繊維の配合率（例：レーヨン62% / 麻38%）や注意書きを抽出します。</string>
+    <string name="scan_fiber_section_title">繊維混率 &amp; 注意事項 (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">混率入りテキスト（例：毛80%, ナイロン20%）をスキャンまたは貼り付けてください。</string>
+    <string name="scan_paste_dialog_title">洗濯表示テキストを解析</string>
+    <string name="scan_paste_field_label">タグや通販ページの表示文を貼り付け</string>
+    <string name="scan_paste_btn_decode">解析する</string>
+    <string name="scan_save_dialog_title">ケアカードを保存</string>
+    <string name="scan_save_default_category">セーター</string>
+    <string name="scan_save_field_name">衣類の名前</string>
+    <string name="scan_save_field_category">カテゴリ（トップス、ニット、コート等）</string>
+    <string name="scan_save_pin_delicate">デリケート注意をウィジェットにピン留め</string>
+    <string name="scan_save_btn_save">カードを保存</string>
+    <string name="scan_err_decode_image">選択したタグ画像をデコードできませんでした。</string>
+    <string name="scan_err_read_pixels">選択した画像のピクセルを読み取れませんでした。</string>
+    <string name="scan_err_image_too_large">画像が大きすぎて解析できません。</string>
+    <string name="scan_err_analyze_image">選択した画像を解析できませんでした。</string>
+    <string name="scan_banner_decoded_cues">テキストから%1$d件のケア情報を抽出しました。</string>
+    <string name="scan_banner_saved_card">「%1$s」をワードローブに保存しました。</string>
+    <string name="scan_banner_free_limit">無料枠（15枚）に達しました。無制限にするには設定からProへアップグレードしてください。</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">シミ抜き＆記号ラボ</string>
+    <string name="stain_subtitle">シミ × 素材の化学トリアージ &amp; ISO 3758 事典</string>
+    <string name="stain_tab_triage">シミ抜きSOS</string>
+    <string name="stain_tab_glossary">記号事典</string>
+    <string name="stain_glossary_empty_format">「%1$s」に一致する記号や素材が見つかりません。</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$d分つけ置き</string>
+    <string name="stain_btn_active_notif">通知で進行中</string>
+    <string name="stain_btn_pin_alert">手順アラートを通知</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · 上限 %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. シミの種類</string>
+    <string name="stain_selector_fabric_heading">2. 素材の種類</string>
+    <string name="stain_silk_warning">繊細なシルク＋油性/色素の警告：家庭処理の前にクリーニング店への相談をご検討ください。</string>
+    <string name="stain_pro_complex_title">複合シミ＆ヴィンテージ顧問</string>
+    <string name="stain_pro_complex_summary">複合シミ・混紡素材・繊細な装飾の対処と任意の個人Gemini連携。</string>
+    <string name="stain_complex_title">複合シミ・ヴィンテージ顧問 (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">単独のシミ</string>
+    <string name="stain_complex_blend_format">混紡：%1$s</string>
+    <string name="stain_complex_no_second_fiber">第2繊維なし</string>
+    <string name="stain_complex_btn_run">オフライン処置プランを作成</string>
+    <string name="stain_complex_asking_gemini">Geminiに照会中...</string>
+    <string name="stain_complex_btn_ask_gemini">個人Geminiに相談</string>
+    <string name="stain_glossary_search_label">記号、°C、素材を検索</string>
+    <string name="stain_err_gemini_format">Geminiに接続できません：%1$s</string>
+    <string name="stain_err_request_failed">リクエストに失敗しました</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">デジタルワードローブ</string>
+    <string name="wardrobe_subtitle_pro">%1$d枚 · Pro無制限</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d 無料枠</string>
+    <string name="wardrobe_tab_closet">衣類カード</string>
+    <string name="wardrobe_tab_load_check">まとめ洗い</string>
+    <string name="wardrobe_delete_title">衣類を削除しますか？</string>
+    <string name="wardrobe_delete_body">「%1$s」をデジタルワードローブから削除しますか？</string>
+    <string name="wardrobe_filter_empty">検索やコース条件に一致する衣類がありません。</string>
+    <string name="wardrobe_pro_export_title">無制限クローゼット + エクスポート</string>
+    <string name="wardrobe_pro_export_summary">無制限カード、衣替えチェックリスト、Markdownケアシートを解放。</string>
+    <string name="wardrobe_empty_title">保存された衣類はまだありません</string>
+    <string name="wardrobe_empty_subtitle">解析したタグを保存するか、4点のサンプルを読み込んで相性チェックをお試しください。</string>
+    <string name="wardrobe_btn_scan_tag">タグをスキャン</string>
+    <string name="wardrobe_btn_load_samples">4サンプル読込</string>
+    <string name="wardrobe_search_label">衣類や繊維を検索</string>
+    <string name="wardrobe_btn_export_backup">バックアップ出力</string>
+    <string name="wardrobe_btn_import_backup">バックアップ読込</string>
+    <string name="wardrobe_btn_care_sheet">ケアシート</string>
+    <string name="wardrobe_cd_unpin_format">%1$sのピン留め解除</string>
+    <string name="wardrobe_cd_pin_format">%1$sをウィジェットにピン留め</string>
+    <string name="wardrobe_cd_remove_format">%1$sを削除</string>
+    <string name="wardrobe_no_symbols">洗濯表示記号なし</string>
+    <string name="wardrobe_seasonal_checklist_format">衣替え保管チェック (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">スマートまとめ洗いチェッカー</string>
+    <string name="wardrobe_pro_load_summary">2〜6点の衣類を選び、縮みや色移りの危険を洗濯前に検知します。</string>
+    <string name="wardrobe_load_select_heading">一緒に洗う衣類を選択 (%1$d)</string>
+    <string name="wardrobe_btn_select_all">すべて選択</string>
+    <string name="wardrobe_load_min_hint">相性を確認するには2点以上選択してください。</string>
+    <string name="wardrobe_load_suggested_split">推奨グループ分け：</string>
+    <string name="wardrobe_btn_pin_load">まとめ結果をウィジェットに固定</string>
+    <string name="wardrobe_import_title">バックアップ読込</string>
+    <string name="wardrobe_import_field_label">バックアップテキストを貼り付け</string>
+    <string name="wardrobe_banner_pinned_widget">洗濯プランをウィジェットに固定しました。</string>
+    <string name="wardrobe_banner_removed_format">「%1$s」を削除しました。</string>
+    <string name="wardrobe_banner_restored_format">「%1$s」を復元しました。</string>
+    <string name="wardrobe_banner_seeded">4点のサンプルカードを追加しました。</string>
+    <string name="wardrobe_chooser_care_sheet">ケアシートをエクスポート</string>
+    <string name="wardrobe_chooser_backup">バックアップをエクスポート</string>
+    <string name="wardrobe_err_write_export">出力ファイルを書き込めません (%1$s)。</string>
+    <string name="wardrobe_err_no_share_target">%1$sの共有先アプリが見つかりません。</string>
+    <string name="wardrobe_import_partial">%2$d枚中%1$d枚をインポート（無料上限 %3$d）。</string>
+    <string name="wardrobe_import_success">%1$d枚のケアカードをインポートしました。</string>
+    <string name="wardrobe_import_limit">無料上限（%1$d枚）に達しました。Proで無制限になります。</string>
+    <string name="wardrobe_import_empty">有効なケアカードが見つかりませんでした。</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">月額プラン</string>
+    <string name="plan_monthly_period">毎月</string>
+    <string name="plan_yearly_title">年額プラン</string>
+    <string name="plan_yearly_period">毎年</string>
+    <string name="plan_yearly_badge" formatted="false">44%お得</string>
+    <string name="plan_lifetime_title">買い切り</string>
+    <string name="plan_lifetime_period">1回限りの購入</string>
+    <string name="plan_lifetime_badge">一番人気</string>
+    <string name="plans_top_title">プラン &amp; Pro機能</string>
+    <string name="plans_hero_pro_title">LoomTag Pro 有効</string>
+    <string name="plans_hero_free_title">LoomTag 無料プラン</string>
+    <string name="plans_hero_pro_subtitle">無制限カード、まとめ洗い相性チェック、ヴィンテージシミ顧問が利用可能です。</string>
+    <string name="plans_hero_free_subtitle">基本スキャナー、シミ抜き手順、15枚のカードは永久無料。いつでもアップグレード可能。</string>
+    <string name="plans_comparison_title">無料 vs Pro 比較</string>
+    <string name="plans_avail_free_pro">無料 &amp; Pro</string>
+    <string name="plans_avail_cards">無料15枚 · Pro無制限</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">マクロカメラ + 高コントラスト補正 + ライト</string>
+    <string name="plans_feature_2">ISO 3758 記号デコーダー &amp; ダイヤル補正</string>
+    <string name="plans_feature_3">シミ × 素材トリアージ + 浸け置きタイマー</string>
+    <string name="plans_feature_4">ホーム画面ウィジェット &amp; 共有ターゲット</string>
+    <string name="plans_feature_5">デジタルワードローブカード</string>
+    <string name="plans_feature_6">多言語繊維混率・注意表示パーサー</string>
+    <string name="plans_feature_7">スマートまとめ洗いチェック &amp; 分別提案</string>
+    <string name="plans_feature_8">衣替えチェックリスト &amp; Markdown出力</string>
+    <string name="plans_feature_9">複合シミ &amp; ヴィンテージ装飾顧問</string>
+    <string name="plans_choose_title">プランを選択</string>
+    <string name="plans_switch_preview">プレビューを切り替え (%1$s)</string>
+    <string name="plans_unlock_pro">LoomTag Proを解放 (%1$s)</string>
+    <string name="plans_btn_restore">購入を復元</string>
+    <string name="plans_btn_manage">定期購入を管理</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">メール &amp; パスワード</string>
+    <string name="auth_method_local">ローカルプロフィール</string>
+    <string name="auth_hero_cloud_title">任意のクラウドバックアップ</string>
+    <string name="auth_hero_offline_title">オフラインプライバシー</string>
+    <string name="auth_hero_cloud_subtitle">端末間でケアカードと設定を同期。基本のスキャンにログインは不要です。</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">オープンソース版：ネット通信なし、トラッカーゼロ、100%ローカルRoom保存。</string>
+    <string name="auth_btn_continue_offline_later">オフラインで続ける（今はしない）</string>
+    <string name="auth_top_title">アカウント</string>
+    <string name="auth_btn_skip">スキップ</string>
+    <string name="auth_google_card_title">ワンタップ・クラウド同期</string>
+    <string name="auth_google_desc_live">Googleでログインして暗号化クラウドに保存します。</string>
+    <string name="auth_google_desc_preview">このビルドではローカルプレビューモードです。いつでもテスト可能。</string>
+    <string name="auth_btn_continue_google">Googleで続行</string>
+    <string name="auth_tab_sign_in">ログイン</string>
+    <string name="auth_tab_create_account">アカウント作成</string>
+    <string name="auth_field_display_name">表示名（任意）</string>
+    <string name="auth_field_email">メールアドレス</string>
+    <string name="auth_field_password_create">パスワード（6文字以上）</string>
+    <string name="auth_field_password">パスワード</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_foss_card_title" formatted="false">100% ローカル FOSS 版</string>
+    <string name="auth_foss_card_desc">このオープンソース版では通信権限とクラウドSDKを完全に除去しています。端末間の移行にはJSONバックアップをご利用ください。</string>
+    <string name="auth_foss_field_label">ローカルクローゼット名（任意）</string>
+    <string name="auth_foss_btn_save">ラベルを保存</string>
+    <string name="auth_foss_btn_continue">オフラインで続ける</string>
+    <string name="auth_reset_title">パスワードのリセット</string>
+    <string name="auth_reset_desc">登録メールアドレスを入力するとリセット用リンクを送信します。</string>
+    <string name="auth_reset_btn_send">送信する</string>
+    <string name="auth_err_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_err_empty_password">パスワードを入力してください。</string>
+    <string name="auth_err_short_password">パスワードは6文字以上で設定してください。</string>
+    <string name="auth_err_reset_email">リセット用のメールアドレスを入力してください。</string>
+    <string name="auth_info_reset_sent">%1$s 宛にリセットリンクを送信しました（迷惑メールもご確認ください）。</string>
+    <string name="auth_err_google_failed">Googleログインを完了できませんでした。</string>
+    <string name="auth_err_auth_failed">認証を完了できませんでした。</string>
+    <string name="auth_err_reset_failed">リセットメールを送信できませんでした。</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">設定</string>
+    <string name="settings_subtitle_format">配布版：%1$s</string>
+    <string name="settings_account_cloud_title">アカウント &amp; クラウド同期</string>
+    <string name="settings_account_local_title">ローカル・オフライン</string>
+    <string name="settings_account_cloud_desc">任意でGoogleまたはメールでログインし、ワードローブと設定をバックアップできます。</string>
+    <string name="settings_account_foss_desc">オープンソース版：完全オフラインで通信や追跡は一切ありません。任意のローカル名を設定できます。</string>
+    <string name="settings_btn_sign_in_create">ログイン / アカウント作成</string>
+    <string name="settings_btn_set_local_label">ローカル名を設定</string>
+    <string name="settings_signed_in_via">%1$s でログイン中</string>
+    <string name="settings_syncing">同期中...</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウント削除</string>
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">壁紙に合わせた配色（Android 12+）。オフでリネン＆インディゴ基調を維持。</string>
+    <string name="settings_haptics_title">ダイヤル操作の触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">記号ダイヤルを合わせる際のクリック振動。</string>
+    <string name="settings_clahe_title">高コントラスト補正ブースト</string>
+    <string name="settings_clahe_subtitle">色あせたタグや暗いタグをスキャン時に自動でくっきり補正します。</string>
+    <string name="settings_fahrenheit_title">温度を華氏（°F）で表示</string>
+    <string name="settings_fahrenheit_subtitle">ISO摂氏表示とあわせて米国華氏（°F）換算を表示します。</string>
+    <string name="settings_sub_title">サブスクリプション &amp; プラン</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag 無料</string>
+    <string name="settings_sub_pro_desc">カード無制限（保存 %1$d枚）、まとめ洗いチェック、混率解析、ヴィンテージ顧問。</string>
+    <string name="settings_sub_free_desc">無料ツール利用中（%1$d / 15枚）。プラン比較またはProへのアップグレードが可能です。</string>
+    <string name="settings_btn_manage_plan">プラン管理 &amp; 機能比較</string>
+    <string name="settings_byok_title">個人用 Gemini API キー（任意）</string>
+    <string name="settings_byok_subtitle">この端末内のみに保存され、クラウドには一切送信されません。</string>
+    <string name="settings_byok_field_label">Gemini API キー</string>
+    <string name="settings_cd_hide_api_key">APIキーを隠す</string>
+    <string name="settings_cd_show_api_key">APIキーを表示</string>
+    <string name="settings_byok_btn_save">端末に保存</string>
+    <string name="settings_data_privacy_title">データ &amp; プライバシー</string>
+    <string name="settings_data_privacy_desc" formatted="false">記号認識、シミ抜き化学、ワードローブ保存は100%端末内で完結し広告はありません。</string>
+    <string name="settings_btn_clear_cache">キャッシュ削除</string>
+    <string name="settings_btn_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_btn_terms">利用規約</string>
+    <string name="settings_about_title">アプリ情報 &amp; コミュニティ</string>
+    <string name="settings_btn_rate_app">アプリを評価</string>
+    <string name="settings_btn_share_app">ルームタグを共有</string>
+    <string name="settings_btn_send_feedback">フィードバック送信</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">ライセンス</string>
+    <string name="settings_dev_title">開発者 &amp; プレビュー</string>
+    <string name="settings_dev_cd_collapse">開発者メニューを閉じる</string>
+    <string name="settings_dev_cd_expand">開発者メニューを開く</string>
+    <string name="settings_dev_pro_active">Pro プレビュー有効</string>
+    <string name="settings_dev_free_active">無料プラン有効</string>
+    <string name="settings_dev_subtitle">テスト用に無料プランとPro機能を切り替えます</string>
+    <string name="share_app_text">LoomTag（ルームタグ）— オフライン洗濯表示スキャナー＆シミ抜きラボ：%1$s</string>
+    <string name="share_app_chooser">LoomTag を共有</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. 100%オフラインFOSS保証：オープンソース版LoomTagはAndroidのINTERNET権限を完全に削除しています。カメラ映像、タグ、カード、解析データが端末外へ送信されることはありません。</string>
+    <string name="legal_privacy_foss_p2">2. ローカル保存のみ：ケアカード、シミタイマー状態、設定は端末内のAndroid RoomとDataStoreに保存されます。</string>
+    <string name="legal_privacy_foss_p3">3. 広告・トラッカーゼロ：解析SDK、広告ネットワーク、第三者トラッキングは一切含まれていません。</string>
+    <string name="legal_privacy_foss_p4">4. データ管理：設定画面からいつでもJSONでエクスポート/インポート、またはキャッシュ消去が可能です。</string>
+    <string name="legal_privacy_play_p1">1. オフライン優先設計：記号スキャン、OCR、シミ抜き、ワードローブはアカウント不要で端末内のみで動作します。</string>
+    <string name="legal_privacy_play_p2">2. 任意のクラウド同期：Googleやメールでログインした場合のみ、カードと表示設定がLoomTag専用データベース（loom-tag）に個別保存されます。</string>
+    <string name="legal_privacy_play_p3">3. 個人Geminiキー：入力したAPIキーは端末内のバックアップ対象から除外され、LoomTagのクラウドには送信されません。</string>
+    <string name="legal_privacy_play_p4">4. アカウント削除：設定 -&gt; アカウント削除 からクラウドデータと認証アカウントをいつでも完全に消去できます。</string>
+    <string name="legal_terms_p1">1. 衣類ケア情報の目安：LoomTagはISO 3758 / ASTM D5489記号の解読と化学的シミ抜き手順の参考情報を提供します。デリケート素材や染色品・ヴィンテージ品は必ず目立たない縫い目で試してください。</string>
+    <string name="legal_terms_p2">2. 無保証：LoomTagはApache License 2.0に基づき現状有姿で提供され、衣類の傷み・色移り・縮みに対する責任を負いません。</string>
+    <string name="legal_terms_p3">3. サブスクリプションとOSS：基本スキャン、シミ抜き、15枚までのカードは無料です。Google PlayのPro版で無制限カードと詳細機能が利用できます。</string>
+    <string name="legal_licenses_p1">• LoomTag アプリケーション — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDK — Google Play 規約</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque &amp; Figtree フォント — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">ログアウトしますか？</string>
+    <string name="settings_logout_body">端末内のカードと設定は安全に保持されます。再ログインするまでクラウド同期は一時停止されます。</string>
+    <string name="settings_delete_title_step1">クラウドアカウントを削除しますか？</string>
+    <string name="settings_delete_title_step2">完全削除の確認</string>
+    <string name="settings_delete_body_step1">クラウドアカウント（%1$s）と同期済みバックアップ・設定を完全に削除します。端末内のローカルカードはアンインストールまで残ります。</string>
+    <string name="settings_delete_body_step2">最終確認：削除したクラウドアカウントおよびバックアップは復元できません。</string>
+    <string name="settings_deleting">削除中...</string>
+    <string name="settings_delete_forever">完全に削除する</string>
+    <string name="settings_reauth_title">ログインの確認</string>
+    <string name="settings_reauth_body">安全のため、クラウドデータとアカウントを削除する前に %1$s の再認証を行ってください。</string>
+    <string name="settings_reauth_current_password">現在のパスワード</string>
+    <string name="settings_cd_hide_password">パスワードを隠す</string>
+    <string name="settings_cd_show_password">パスワードを表示</string>
+    <string name="settings_reauth_verify_google">Googleで確認</string>
+    <string name="settings_reauth_verify_delete">確認して削除</string>
+    <string name="settings_clear_cache_title">エクスポートキャッシュを削除しますか？</string>
+    <string name="settings_clear_cache_body">一時的なエクスポートファイルを削除します。保存済みのワードローブや設定には影響しません。</string>
+    <string name="settings_import_title">ワードローブバックアップを復元</string>
+    <string name="settings_import_field_label">エクスポートしたJSONを貼り付け</string>
+    <string name="settings_banner_synced_restored">%1$d枚を同期し、クラウドから%2$d枚を復元しました。</string>
+    <string name="settings_banner_backup_updated">クラウドバックアップを更新しました（%1$d枚）。</string>
+    <string name="settings_banner_signed_out">ログアウトしました。ローカルのワードローブは保持されています。</string>
+    <string name="settings_banner_reauth_failed">ログインの確認に失敗しました。</string>
+    <string name="settings_chooser_export_backup">LoomTag バックアップを出力</string>
+    <string name="settings_banner_backup_write_failed">バックアップファイルを書き込めませんでした。</string>
+    <string name="settings_banner_no_share_app">キャッシュに保存しましたが、共有アプリが見つかりません。</string>
+    <string name="settings_banner_backup_shared">JSONバックアップの共有シートを開きました。</string>
+    <string name="settings_banner_cache_cleared">一時キャッシュを削除しました（約%1$d KB）。ワードローブはそのままです。</string>
+    <string name="settings_banner_cache_already_clean">キャッシュは空です。ワードローブはそのままです。</string>
+    <string name="settings_banner_account_deleted">アカウントとクラウドデータを削除しました。オフラインモードに戻ります。</string>
+    <string name="settings_banner_byok_removed">個人用Geminiキーをこの端末から削除しました。</string>
+    <string name="settings_banner_byok_saved">個人用Geminiキーをこの端末に保存しました。</string>
+</resources>

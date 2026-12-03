@@ -1,6 +1,7 @@
 package io.appfactory.loomtag.ui.theme
 
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -14,11 +15,12 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import io.appfactory.loomtag.R
 
-enum class ThemePreference(val label: String) {
-    SYSTEM("Follow System"),
-    LIGHT("Unbleached Linen"),
-    DARK("Indigo Denim"),
+enum class ThemePreference(val label: String, @StringRes val labelRes: Int) {
+    SYSTEM("Follow System", R.string.theme_system),
+    LIGHT("Unbleached Linen", R.string.theme_light),
+    DARK("Indigo Denim", R.string.theme_dark),
 }
 
 @Immutable

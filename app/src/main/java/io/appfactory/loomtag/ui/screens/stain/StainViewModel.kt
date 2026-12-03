@@ -49,6 +49,7 @@ data class StainUiState(
     val selectedTrims: Set<TrimFlag> = emptySet(),
     val complexAdvice: ComplexStainAdvice? = null,
     val byokRemoteResult: String? = null,
+    val byokRemoteError: String? = null,
     val isAskingRemote: Boolean = false,
     val supportsByokRemote: Boolean = false,
     val byokKeyPresent: Boolean = false,
@@ -213,7 +214,7 @@ class StainViewModel(
                 trims = s.selectedTrims,
             )
         val advice = ComplexStainAdvisor.advise(query)
-        localState.update { it.copy(complexAdvice = advice, byokRemoteResult = null) }
+        localState.update { it.copy(complexAdvice = advice, byokRemoteResult = null, byokRemoteError = null) }
     }
 
     fun askByokGemini() {
@@ -246,9 +247,12 @@ class StainViewModel(
                 if (matchesSelection) {
                     current.copy(
                         isAskingRemote = false,
-                        byokRemoteResult =
-                        result.getOrElse { err ->
-                            "Could not reach Gemini: ${err.message ?: "Request failed"}"
+                        byokRemoteResult = result.getOrNull(),
+                        byokRemoteError =
+                        if (result.isFailure) {
+                            result.exceptionOrNull()?.message.orEmpty()
+                        } else {
+                            null
                         },
                     )
                 } else {

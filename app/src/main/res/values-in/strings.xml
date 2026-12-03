@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoomTag</string>
+    <string name="widget_description">Peluncur cepat Muatan Cuci &amp; Noda SOS</string>
+    <string name="shortcut_scan_short">Pindai tag</string>
+    <string name="shortcut_scan_long">Pindai label perawatan</string>
+    <string name="shortcut_stain_short">Noda SOS</string>
+    <string name="shortcut_stain_long">Buka triase Noda SOS</string>
+    <string name="shortcut_load_short">Cek cucian</string>
+    <string name="shortcut_load_long">Periksa muatan cuci</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Pindai</string>
+    <string name="nav_stain">Noda SOS</string>
+    <string name="nav_wardrobe">Lemari</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_remove">Hapus</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_clear">Kosongkan</string>
+    <string name="action_import">Impor</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">Paket</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="theme_light">Linen Alami</string>
+    <string name="theme_dark">Denim Indigo</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">Muatan Cuci &amp; Noda SOS</string>
+    <string name="widget_no_load_planned">Belum ada rencana cucian</string>
+    <string name="widget_delicates_pinned_format">%1$d bahan halus disematkan · %2$s</string>
+    <string name="widget_no_pinned_delicates">Belum ada bahan halus yang disematkan</string>
+    <string name="widget_action_scan">Pindai</string>
+    <string name="widget_action_wine">Anggur</string>
+    <string name="widget_action_grease">Minyak</string>
+    <string name="widget_action_blood">Darah</string>
+    <string name="notif_channel_name">Timer Triase Noda</string>
+    <string name="notif_channel_desc">Pengingat penanganan noda langkah demi langkah bebas genggam</string>
+    <string name="notif_action_finish">Selesai</string>
+    <string name="notif_action_next_step">Langkah berikutnya</string>
+    <string name="notif_step_header_format">%1$s pada %2$s · Langkah %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">Cuci</string>
+    <string name="care_category_bleach">Pemutih</string>
+    <string name="care_category_tumble_dry">Pengering mesin</string>
+    <string name="care_category_natural_dry">Pengeringan alami</string>
+    <string name="care_category_iron">Setrika</string>
+    <string name="care_category_dry_clean">Perawatan profesional</string>
+    <string name="agitation_normal">Siklus normal</string>
+    <string name="agitation_permanent_press">Siklus lembut / sintetis</string>
+    <string name="agitation_delicate">Siklus sangat lembut / wol</string>
+    <string name="agitation_hand">Cuci tangan saja</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">Cuci mesin %1$d °C</string>
+    <string name="symbol_wash_title_gentle">Cuci mesin %1$d °C · lembut</string>
+    <string name="symbol_wash_title_very_gentle">Cuci mesin %1$d °C · sangat lembut</string>
+    <string name="symbol_wash_desc">Cuci mesin pada suhu %1$d °C atau lebih rendah. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">Cuci mesin pada suhu %1$d °C atau lebih rendah. %2$s. Putaran dikurangi, agitasi lebih ringan.</string>
+    <string name="symbol_wash_hand_title">Cuci tangan saja</string>
+    <string name="symbol_wash_hand_desc">Cuci tangan dalam air hangat kuku hingga 40 °C. Jangan diperas; tekan perlahan.</string>
+    <string name="symbol_wash_no_title">Jangan dicuci</string>
+    <string name="symbol_wash_no_desc">Tidak bisa dicuci air. Hanya pembersihan profesional atau bersihkan noda setempat.</string>
+    <string name="symbol_bleach_any_title">Semua pemutih diizinkan</string>
+    <string name="symbol_bleach_any_desc">Pemutih klorin atau oksigen dapat digunakan bila diperlukan.</string>
+    <string name="symbol_bleach_oxygen_title">Hanya pemutih oksigen / non-klorin</string>
+    <string name="symbol_bleach_oxygen_desc">Gunakan hanya pemutih oksigen (peroksida / perkarbonat). Tanpa klorin.</string>
+    <string name="symbol_bleach_no_title">Jangan diberi pemutih</string>
+    <string name="symbol_bleach_no_desc">Tanpa pemutih klorin maupun oksigen, termasuk deterjen berpencerah.</string>
+    <string name="symbol_tumble_high_title">Keringkan mesin, panas normal</string>
+    <string name="symbol_tumble_high_desc">Keringkan di mesin pada suhu normal (maksimal buangan 80 °C).</string>
+    <string name="symbol_tumble_low_title">Keringkan mesin, panas rendah</string>
+    <string name="symbol_tumble_low_desc">Keringkan di mesin hanya dengan panas rendah / halus (maksimal buangan 60 °C).</string>
+    <string name="symbol_tumble_no_title">Jangan dikeringkan mesin</string>
+    <string name="symbol_tumble_no_desc">Pengeringan mesin akan menyusutkan atau merusak pakaian ini. Jemur secara alami.</string>
+    <string name="symbol_dry_line_title">Jemur gantung</string>
+    <string name="symbol_dry_line_desc">Gantung di tali atau rak jemuran hingga kering.</string>
+    <string name="symbol_dry_drip_title">Jemur tetes</string>
+    <string name="symbol_dry_drip_desc">Gantung dalam kondisi basah kuyup tanpa diperas atau diputar.</string>
+    <string name="symbol_dry_flat_title">Keringkan mendatar</string>
+    <string name="symbol_dry_flat_desc">Bentangkan datar di atas handuk agar bentuk terjaga — khas untuk rajutan dan wol.</string>
+    <string name="symbol_dry_shade_title">Keringkan di tempat teduh</string>
+    <string name="symbol_dry_shade_desc">Keringkan jauh dari sinar matahari langsung untuk mencegah pudar dan menguning.</string>
+    <string name="symbol_iron_high_title">Setrika, panas tinggi (200 °C)</string>
+    <string name="symbol_iron_high_desc">Setrika hingga 200 °C — setelan katun dan linen.</string>
+    <string name="symbol_iron_medium_title">Setrika, panas sedang (150 °C)</string>
+    <string name="symbol_iron_medium_desc">Setrika hingga 150 °C — setelan wol, poliester, dan sutra.</string>
+    <string name="symbol_iron_low_title">Setrika, panas rendah (110 °C)</string>
+    <string name="symbol_iron_low_desc">Setrika hingga 110 °C tanpa uap — setelan akrilik, nilon, asetat.</string>
+    <string name="symbol_iron_no_title">Jangan disetrika</string>
+    <string name="symbol_iron_no_desc">Panas akan melelehkan atau mengilapkan serat. Jangan disetrika atau diuapi.</string>
+    <string name="symbol_dryclean_p_title">Cuci kering / dry clean (P)</string>
+    <string name="symbol_dryclean_p_desc">Cuci kering profesional dengan pelarut perkloroetilen atau hidrokarbon.</string>
+    <string name="symbol_dryclean_f_title">Cuci kering / dry clean (F)</string>
+    <string name="symbol_dryclean_f_desc">Cuci kering profesional hanya dengan pelarut hidrokarbon — proses lembut.</string>
+    <string name="symbol_wetclean_w_title">Wet clean profesional (W)</string>
+    <string name="symbol_wetclean_w_desc">Pembersihan basah profesional dengan proses air terkontrol.</string>
+    <string name="symbol_dryclean_no_title">Jangan dicuci kering</string>
+    <string name="symbol_dryclean_no_desc">Pelarut akan merusak pakaian ini — tanpa cuci kering profesional.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">Katun</string>
+    <string name="fiber_linen">Linen</string>
+    <string name="fiber_viscose">Viskosa</string>
+    <string name="fiber_wool">Wol</string>
+    <string name="fiber_cashmere">Kasmir</string>
+    <string name="fiber_silk">Sutra</string>
+    <string name="fiber_polyester">Poliester</string>
+    <string name="fiber_polyamide">Poliamida</string>
+    <string name="fiber_elastane">Elastana</string>
+    <string name="fiber_acrylic">Akrilik</string>
+    <string name="fiber_acetate">Asetat</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">Cuci normal 40–60 °C (95 °C untuk putih polos; 30 °C untuk warna gelap atau denim).</string>
+    <string name="fabric_guide_cotton_detergent">Deterjen bio/enzim standar; pemutih oksigen aman untuk putih dan warna tahan luntur.</string>
+    <string name="fabric_guide_cotton_dry_iron">Jemur gantung atau keringkan mesin rendah–normal; setrika lembap suhu tinggi (hingga 200 °C).</string>
+    <string name="fabric_guide_linen_cycle">Cuci lembut 40 °C (hingga 60 °C untuk kain belum dicelup); jangan penuh sesak agar tidak kusut.</string>
+    <string name="fabric_guide_linen_detergent">Deterjen cair lembut; hindari pemutih klorin yang melemahkan serat rami.</string>
+    <string name="fabric_guide_linen_dry_iron">Jemur gantung atau datar di tempat teduh; setrika lembap panas tinggi (200 °C) dengan uap.</string>
+    <string name="fabric_guide_viscose_cycle">Siklus lembut 30 °C putaran rendah; serat selulosa melemah saat basah kuyup.</string>
+    <string name="fabric_guide_viscose_detergent">Deterjen cair lembut; tanpa pemutih klorin dan hindari kucekan keras.</string>
+    <string name="fabric_guide_viscose_dry_iron">Jangan dikeringkan mesin; bentuk kembali saat lembap lalu jemur datar atau di gantungan lebar; setrika hangat dari dalam.</string>
+    <string name="fabric_guide_wool_cycle">Siklus wol/sangat lembut dingin 30 °C atau cuci tangan; perubahan suhu cepat memicu penyusutan felt.</string>
+    <string name="fabric_guide_wool_detergent">Hanya deterjen wol pH netral — jangan pernah pakai deterjen enzim (bio) atau pemutih.</string>
+    <string name="fabric_guide_wool_dry_iron">Gulung dalam handuk untuk menekan air keluar, keringkan datar; uapi tipis atau tekan dengan kain lembap.</string>
+    <string name="fabric_guide_cashmere_cycle">Cuci tangan dingin (maks 30 °C) atau program wol bersertifikat tanpa memeras.</string>
+    <string name="fabric_guide_cashmere_detergent">Hanya pencuci kasmir/wol pH netral; tanpa enzim, pencerah optik, atau pelembut kain.</string>
+    <string name="fabric_guide_cashmere_dry_iron">Tekan lembut dengan handuk dan keringkan datar jauh dari pemanas; jangan digantung basah.</string>
+    <string name="fabric_guide_silk_cycle">Cuci tangan dingin (maks 30 °C) atau siklus halus dalam kantong jala; rendam maksimal 5 menit.</string>
+    <string name="fabric_guide_silk_detergent">Sampo sutra pH netral; jangan pernah memakai deterjen enzim, rendaman cuka, atau pemutih.</string>
+    <string name="fabric_guide_silk_dry_iron">Keringkan datar di tempat teduh jauh dari matahari; setrika kering atau sedikit lembap suhu rendah/sedang dari dalam.</string>
+    <string name="fabric_guide_polyester_cycle">Permanent press / sintetis 30–40 °C; segera angkat agar lipatan tidak menetap.</string>
+    <string name="fabric_guide_polyester_detergent">Deterjen cair standar; lewati pelembut kain untuk pakaian teknis atau olahraga.</string>
+    <string name="fabric_guide_polyester_dry_iron">Keringkan mesin panas rendah atau jemur gantung; setrika sedang/rendah (maks 150 °C) bila perlu.</string>
+    <string name="fabric_guide_polyamide_cycle">Cuci lembut 30–40 °C; cuci dalam kantong jala jika berisiko tersangkut.</string>
+    <string name="fabric_guide_polyamide_detergent">Deterjen cair lembut; hindari pemutih klorin yang membuat nilon menguning.</string>
+    <string name="fabric_guide_polyamide_dry_iron">Jemur angin atau mesin panas rendah saja; setrika dingin (maks 110 °C) tanpa uap.</string>
+    <string name="fabric_guide_elastane_cycle">Cuci lembut dingin 30 °C; panas tinggi merusak kelenturan secara permanen.</string>
+    <string name="fabric_guide_elastane_detergent">Deterjen lembut; hindari ketat pemutih klorin dan pelembut kain.</string>
+    <string name="fabric_guide_elastane_dry_iron">Jemur angin di tempat teduh; jangan dikeringkan mesin panas dan jangan menyetrika area elastis.</string>
+    <string name="fabric_guide_acrylic_cycle">Cuci lembut 30–40 °C posisi terbalik untuk mengurangi berbulu; putaran singkat kecepatan rendah.</string>
+    <string name="fabric_guide_acrylic_detergent">Deterjen lembut; pemutih oksigen hanya jika diizinkan label.</string>
+    <string name="fabric_guide_acrylic_dry_iron">Keringkan datar atau putaran rendah; jangan panas tinggi — akrilik mudah melunak dan mengilap.</string>
+    <string name="fabric_guide_acetate_cycle">Lebih disarankan cuci kering (F/P), atau cuci tangan dingin tanpa memelintir jika label mengizinkan.</string>
+    <string name="fabric_guide_acetate_detergent">Hanya pencuci netral lembut; hindari ketat aseton, alkohol, dan alkali kuat.</string>
+    <string name="fabric_guide_acetate_dry_iron">Jangan dikeringkan mesin; keringkan datar di teduh dan setrika suhu rendah (110 °C) memakai kain pelapis.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">Anggur merah</string>
+    <string name="stain_coffee_tea">Kopi &amp; teh</string>
+    <string name="stain_blood">Darah</string>
+    <string name="stain_grease">Minyak &amp; lemak</string>
+    <string name="stain_ink">Tinta</string>
+    <string name="stain_grass">Rumput</string>
+    <string name="stain_chocolate">Cokelat</string>
+    <string name="stain_makeup">Riasan</string>
+    <string name="stain_sweat">Keringat &amp; deodoran</string>
+    <string name="stain_mud">Lumpur</string>
+    <string name="stain_tomato">Saus tomat</string>
+
+    <string name="fabric_cotton">Katun &amp; denim</string>
+    <string name="fabric_linen">Linen</string>
+    <string name="fabric_synthetic">Poliester &amp; nilon</string>
+    <string name="fabric_viscose">Viskosa &amp; rayon</string>
+    <string name="fabric_wool">Wol &amp; kasmir</string>
+    <string name="fabric_silk">Sutra</string>
+
+    <string name="trim_vintage">Vintage / rapuh</string>
+    <string name="trim_metallic">Aksen logam / perangkat keras</string>
+    <string name="trim_acetate">Lapisan asetat</string>
+    <string name="trim_beaded">Manik-manik / payet</string>
+    <string name="trim_raw_indigo">Denim indigo mentah</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">Harian 40°C</string>
+    <string name="cycle_whites_60">Putih 60°C</string>
+    <string name="cycle_darks_cold">Gelap Dingin</string>
+    <string name="cycle_delicates">Bahan Halus</string>
+    <string name="cycle_wool_hand">Wol / Tangan</string>
+    <string name="cycle_dry_clean_only">Cuci Kering</string>
+
+    <string name="seasonal_clean_before_store">Cuci atau cuci kering sebelum disimpan</string>
+    <string name="seasonal_treat_stains">Periksa &amp; tangani noda keringat/makanan tersembunyi</string>
+    <string name="seasonal_dry_completely">Keringkan sepenuhnya (nol kelembapan)</string>
+    <string name="seasonal_breathable_storage">Simpan dalam kantong katun berpori / kayu aras</string>
+    <string name="seasonal_no_wire_hangers">Hindari gantungan kawat pada rajutan</string>
+
+    <string name="demo_merino_title">Sweter Wol Merino</string>
+    <string name="demo_merino_subtitle" formatted="false">100% Wol · Cuci tangan dingin · Keringkan datar</string>
+    <string name="demo_denim_title">Denim Selvedge Mentah</string>
+    <string name="demo_denim_subtitle" formatted="false">98% Katun, 2% Elastana · Dingin lembut · Jemur gantung</string>
+    <string name="demo_linen_title">Kemeja Oxford Linen</string>
+    <string name="demo_linen_subtitle" formatted="false">62% Linen, 38% Viskosa · 40 °C lembut · Keringkan teduh</string>
+    <string name="demo_silk_title">Blazer Sutra Terstruktur</string>
+    <string name="demo_silk_subtitle" formatted="false">70% Sutra, 30% Asetat · Cuci kering (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: Belum ditetapkan</string>
+    <string name="badge_adjust_cd">Sesuaikan simbol %1$s</string>
+    <string name="badge_tap_to_assign">Ketuk untuk menetapkan</string>
+    <string name="slot_source_glyph">Ikon</string>
+    <string name="slot_source_text">Teks</string>
+    <string name="slot_source_fused">Cocok</string>
+    <string name="slot_source_manual">Diedit</string>
+    <string name="tumbler_title_format">Sesuaikan Simbol %1$s</string>
+    <string name="tumbler_subtitle">Ketuk petak tumbler untuk mengunci simbol ISO yang tepat bagi tag aus atau terlipat.</string>
+    <string name="tumbler_clear_slot">Kosongkan Slot</string>
+    <string name="tumbler_lock_symbol">Kunci Simbol</string>
+    <string name="tumbler_empty_title">Tidak ada simbol pada slot ini</string>
+    <string name="tumbler_empty_desc">Kosongkan slot ini jika label pakaian tidak mencantumkan langkah perawatan ini.</string>
+    <string name="text_preview_header">LABEL PERAWATAN TEKS</string>
+    <string name="text_preview_fallback">Teks label perawatan diterjemahkan</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">Lab LoomTag</string>
+    <string name="scan_header_subtitle_format">%1$s · Dekoder Perawatan Offline</string>
+    <string name="scan_engine_vision_bench">Meja Visi Taktil</string>
+    <string name="scan_engine_care_bench">Meja Label Perawatan</string>
+    <string name="scan_engine_text_decoder">Dekoder Teks Perawatan</string>
+    <string name="scan_cd_save_card">Simpan kartu perawatan</string>
+    <string name="scan_btn_save_wardrobe">Simpan Kartu Perawatan ke Lemari (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">Jendela bidik kamera tag perawatan langsung</string>
+    <string name="scan_cd_label_preview">Pratinjau label perawatan kontras tinggi</string>
+    <string name="scan_clarity_format">Kejelasan tag: %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">Dekoder label teks aktif</string>
+    <string name="scan_cd_clahe_on">Peningkat kontras tinggi aktif</string>
+    <string name="scan_cd_clahe_off">Peningkat kontras tinggi mati</string>
+    <string name="scan_cd_torch_on">Lampu senter kamera aktif</string>
+    <string name="scan_cd_torch_off">Lampu senter kamera mati</string>
+    <string name="scan_cd_resume_scan">Lanjutkan pemindaian langsung</string>
+    <string name="scan_cd_freeze_frame">Bekukan gambar</string>
+    <string name="scan_btn_demo_bench">Meja Demo</string>
+    <string name="scan_btn_macro_camera">Kamera Makro</string>
+    <string name="scan_btn_photo">Foto</string>
+    <string name="scan_btn_tag_text">Teks Tag</string>
+    <string name="scan_verdict_caution_format">Perhatian: %1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d simbol perawatan terbaca · Ketuk petak mana pun untuk menyesuaikan</string>
+    <string name="scan_verdict_ready">Siap membaca: arahkan ke tag perawatan, pilih foto, atau tempel teks label.</string>
+    <string name="scan_pro_fiber_title">Pengurai Multi-Tag &amp; Campuran Serat</string>
+    <string name="scan_pro_fiber_summary" formatted="false">Ekstrak persentase serat (mis. 62% Viskosa / 38% Linen) &amp; peringatan tersembunyi.</string>
+    <string name="scan_fiber_section_title">Campuran Serat &amp; Peringatan Tag (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">Pindai atau tempel teks perawatan dengan persentase (mis. 80% Wol, 20% Nilon) untuk mengurai campuran.</string>
+    <string name="scan_paste_dialog_title">Baca Teks Tag Perawatan</string>
+    <string name="scan_paste_field_label">Tempel teks label tercetak</string>
+    <string name="scan_paste_btn_decode">Baca</string>
+    <string name="scan_save_dialog_title">Simpan Kartu Perawatan</string>
+    <string name="scan_save_default_category">Sweter</string>
+    <string name="scan_save_field_name">Nama Pakaian</string>
+    <string name="scan_save_field_category">Kategori (Atasan, Rajutan, Mantel)</string>
+    <string name="scan_save_pin_delicate">Sematkan peringatan bahan halus ke Widget</string>
+    <string name="scan_save_btn_save">Simpan Kartu</string>
+    <string name="scan_err_decode_image">Tidak dapat membaca gambar tag perawatan yang dipilih.</string>
+    <string name="scan_err_read_pixels">Tidak dapat membaca piksel dari gambar yang dipilih.</string>
+    <string name="scan_err_image_too_large">Gambar terlalu besar untuk dianalisis.</string>
+    <string name="scan_err_analyze_image">Tidak dapat menganalisis gambar yang dipilih.</string>
+    <string name="scan_banner_decoded_cues">Membaca %1$d petunjuk perawatan dari teks.</string>
+    <string name="scan_banner_saved_card">\"%1$s\" disimpan ke Lemari Digital.</string>
+    <string name="scan_banner_free_limit">Batas lemari gratis (15 kartu) tercapai. Tingkatkan ke Pro di Pengaturan untuk kartu tanpa batas.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">Lab Noda &amp; Simbol</string>
+    <string name="stain_subtitle">Triase kimia Noda × Kain &amp; referensi ISO 3758</string>
+    <string name="stain_tab_triage">Noda SOS</string>
+    <string name="stain_tab_glossary">Glosarium Simbol</string>
+    <string name="stain_glossary_empty_format">Tidak ada simbol perawatan atau kain yang cocok dengan \"%1$s\".</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">Rendam %1$dm</string>
+    <string name="stain_btn_active_notif">Aktif di Notifikasi</string>
+    <string name="stain_btn_pin_alert">Sematkan Pengingat Langkah</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · Maks %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. Jenis Noda</string>
+    <string name="stain_selector_fabric_heading">2. Jenis Kain</string>
+    <string name="stain_silk_warning">Peringatan sutra halus + minyak/pewarna: pertimbangkan cuci kering sebelum penanganan di rumah.</string>
+    <string name="stain_pro_complex_title">Penasihat Noda Kompleks &amp; Vintage</string>
+    <string name="stain_pro_complex_summary">Tabrakan multi-noda, serat campuran, aksen rapuh &amp; Gemini AI pribadi opsional.</string>
+    <string name="stain_complex_title">Penasihat Pakaian Kompleks &amp; Vintage (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">Noda Tunggal</string>
+    <string name="stain_complex_blend_format">Campuran: %1$s</string>
+    <string name="stain_complex_no_second_fiber">Tanpa Serat ke-2</string>
+    <string name="stain_complex_btn_run">Jalankan Rencana Kimia Offline</string>
+    <string name="stain_complex_asking_gemini">Bertanya ke Gemini...</string>
+    <string name="stain_complex_btn_ask_gemini">Tanya Gemini Pribadi</string>
+    <string name="stain_glossary_search_label">Cari simbol, °C, atau kain</string>
+    <string name="stain_err_gemini_format">Tidak dapat menghubungi Gemini: %1$s</string>
+    <string name="stain_err_request_failed">Permintaan gagal</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">Lemari Digital</string>
+    <string name="wardrobe_subtitle_pro">%1$d kartu · Pro Tanpa Batas</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d kartu gratis</string>
+    <string name="wardrobe_tab_closet">Kartu Lemari</string>
+    <string name="wardrobe_tab_load_check">Pemeriksa Cucian</string>
+    <string name="wardrobe_delete_title">Hapus Pakaian?</string>
+    <string name="wardrobe_delete_body">Hapus \"%1$s\" dari Lemari Digital Anda?</string>
+    <string name="wardrobe_filter_empty">Tidak ada pakaian yang cocok dengan pencarian atau filter siklus Anda.</string>
+    <string name="wardrobe_pro_export_title">Lemari Tanpa Batas + Ekspor</string>
+    <string name="wardrobe_pro_export_summary">Buka kartu perawatan tanpa batas, daftar periksa musiman, dan lembar perawatan Markdown.</string>
+    <string name="wardrobe_empty_title">Belum ada pakaian tersimpan</string>
+    <string name="wardrobe_empty_subtitle">Simpan label perawatan yang terbaca di sini atau muat 4 contoh pakaian untuk menguji Pemeriksa Cucian.</string>
+    <string name="wardrobe_btn_scan_tag">Pindai Tag</string>
+    <string name="wardrobe_btn_load_samples">Muat 4 Contoh</string>
+    <string name="wardrobe_search_label">Cari pakaian atau serat</string>
+    <string name="wardrobe_btn_export_backup">Ekspor Cadangan</string>
+    <string name="wardrobe_btn_import_backup">Impor Cadangan</string>
+    <string name="wardrobe_btn_care_sheet">Lembar Perawatan</string>
+    <string name="wardrobe_cd_unpin_format">Lepas sematan %1$s dari widget</string>
+    <string name="wardrobe_cd_pin_format">Sematkan %1$s ke widget</string>
+    <string name="wardrobe_cd_remove_format">Hapus %1$s</string>
+    <string name="wardrobe_no_symbols">Belum ada simbol perawatan terbaca</string>
+    <string name="wardrobe_seasonal_checklist_format">Daftar Penyimpanan Musiman (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">Pemeriksa Muatan Cuci Cerdas</string>
+    <string name="wardrobe_pro_load_summary">Pilih 2–6 pakaian untuk mencegah penyusutan wol/panas atau luntur sebelum mencuci.</string>
+    <string name="wardrobe_load_select_heading">Pilih pakaian di tumpukan (%1$d)</string>
+    <string name="wardrobe_btn_select_all">Pilih Semua</string>
+    <string name="wardrobe_load_min_hint">Pilih minimal 2 pakaian di atas untuk memeriksa kecocokan.</string>
+    <string name="wardrobe_load_suggested_split">Saran Pemisahan:</string>
+    <string name="wardrobe_btn_pin_load">Sematkan Ringkasan Cuci ke Widget</string>
+    <string name="wardrobe_import_title">Impor Cadangan</string>
+    <string name="wardrobe_import_field_label">Tempel teks cadangan</string>
+    <string name="wardrobe_banner_pinned_widget">Rencana cucian disematkan ke Widget Beranda.</string>
+    <string name="wardrobe_banner_removed_format">\"%1$s\" dihapus.</string>
+    <string name="wardrobe_banner_restored_format">\"%1$s\" dipulihkan.</string>
+    <string name="wardrobe_banner_seeded">4 kartu lemari contoh ditambahkan.</string>
+    <string name="wardrobe_chooser_care_sheet">Ekspor Lembar Perawatan Lemari</string>
+    <string name="wardrobe_chooser_backup">Ekspor Cadangan Lemari</string>
+    <string name="wardrobe_err_write_export">Tidak dapat menulis file ekspor (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">Tidak ditemukan aplikasi berbagi yang cocok untuk %1$s.</string>
+    <string name="wardrobe_import_partial">Mengimpor %1$d dari %2$d kartu (batas Gratis %3$d).</string>
+    <string name="wardrobe_import_success">Mengimpor %1$d kartu perawatan pakaian.</string>
+    <string name="wardrobe_import_limit">Batas gratis (%1$d kartu) tercapai. Buka Pro untuk tanpa batas.</string>
+    <string name="wardrobe_import_empty">Tidak ditemukan kartu perawatan valid dalam teks cadangan.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_monthly_period">per bulan</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_yearly_period">per tahun</string>
+    <string name="plan_yearly_badge" formatted="false">Hemat 44%</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_lifetime_period">sekali bayar</string>
+    <string name="plan_lifetime_badge">Paling Hemat</string>
+    <string name="plans_top_title">Paket &amp; Fitur Pro</string>
+    <string name="plans_hero_pro_title">LoomTag Pro Aktif</string>
+    <string name="plans_hero_free_title">Paket Gratis LoomTag</string>
+    <string name="plans_hero_pro_subtitle">Kartu lemari tanpa batas, pemeriksa kecocokan cucian, dan penasihat noda vintage aktif.</string>
+    <string name="plans_hero_free_subtitle">Semua pemindai inti, protokol noda, dan 15 kartu lemari gratis selamanya. Tingkatkan kapan saja.</string>
+    <string name="plans_comparison_title">Perbandingan Gratis vs Pro</string>
+    <string name="plans_avail_free_pro">Gratis &amp; Pro</string>
+    <string name="plans_avail_cards">15 Gratis · Pro Tanpa Batas</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">Kamera Makro + Peningkat Kontras Tinggi + Senter</string>
+    <string name="plans_feature_2">Dekoder Simbol ISO 3758 &amp; Dial Tumbler</string>
+    <string name="plans_feature_3">Triase Noda × Kain + Pengingat Timer Wastafel</string>
+    <string name="plans_feature_4">Widget Layar Utama &amp; Target Berbagi</string>
+    <string name="plans_feature_5">Kartu Perawatan Lemari Digital</string>
+    <string name="plans_feature_6">Pengurai Campuran Serat &amp; Peringatan Multibahasa</string>
+    <string name="plans_feature_7">Pemeriksa Kecocokan Muatan Cerdas &amp; Pemisah</string>
+    <string name="plans_feature_8">Daftar Penyimpanan Musiman &amp; Lembar Perawatan</string>
+    <string name="plans_feature_9">Penasihat Noda Kompleks &amp; Aksen Vintage</string>
+    <string name="plans_choose_title">Pilih Paket Anda</string>
+    <string name="plans_switch_preview">Ganti Pratinjau Aktif (%1$s)</string>
+    <string name="plans_unlock_pro">Buka LoomTag Pro (%1$s)</string>
+    <string name="plans_btn_restore">Pulihkan Pembelian</string>
+    <string name="plans_btn_manage">Kelola Langganan</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">Email &amp; Kata Sandi</string>
+    <string name="auth_method_local">Profil Lokal</string>
+    <string name="auth_hero_cloud_title">Cadangan Cloud Opsional</string>
+    <string name="auth_hero_offline_title">Privasi Offline Pertama</string>
+    <string name="auth_hero_cloud_subtitle">Cadangkan kartu perawatan &amp; preferensi antar perangkat. Pemindaian inti tidak pernah mewajibkan masuk.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">Rilis sumber terbuka: tanpa akses internet, tanpa pelacak, dan 100% penyimpanan Room lokal.</string>
+    <string name="auth_btn_continue_offline_later">Lanjut Offline (Nanti Saja)</string>
+    <string name="auth_top_title">Akun</string>
+    <string name="auth_btn_skip">Lewati</string>
+    <string name="auth_google_card_title">Sinkronisasi Cloud 1-Ketuk</string>
+    <string name="auth_google_desc_live">Masuk dengan Google untuk cadangan lemari cloud terenkripsi.</string>
+    <string name="auth_google_desc_preview">Layanan cloud berada dalam mode pratinjau lokal pada build ini — uji masuk kapan saja.</string>
+    <string name="auth_btn_continue_google">Lanjutkan dengan Google</string>
+    <string name="auth_tab_sign_in">Masuk</string>
+    <string name="auth_tab_create_account">Buat Akun</string>
+    <string name="auth_field_display_name">Nama Tampilan (Opsional)</string>
+    <string name="auth_field_email">Alamat Email</string>
+    <string name="auth_field_password_create">Kata Sandi (6+ karakter)</string>
+    <string name="auth_field_password">Kata Sandi</string>
+    <string name="auth_btn_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_foss_card_title" formatted="false">Edisi FOSS 100% Lokal</string>
+    <string name="auth_foss_card_desc">Edisi sumber terbuka ini menghapus izin jaringan dan SDK cloud sepenuhnya. Gunakan Cadangan JSON di Lemari atau Pengaturan untuk memindahkan kartu antar perangkat.</string>
+    <string name="auth_foss_field_label">Label Lemari Lokal (Opsional)</string>
+    <string name="auth_foss_btn_save">Simpan Label</string>
+    <string name="auth_foss_btn_continue">Lanjut Offline</string>
+    <string name="auth_reset_title">Atur Ulang Kata Sandi</string>
+    <string name="auth_reset_desc">Masukkan email akun Anda dan kami akan mengirim tautan atur ulang kata sandi.</string>
+    <string name="auth_reset_btn_send">Kirim Tautan Atur Ulang</string>
+    <string name="auth_err_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_err_empty_password">Masukkan kata sandi Anda.</string>
+    <string name="auth_err_short_password">Pilih kata sandi minimal 6 karakter.</string>
+    <string name="auth_err_reset_email">Masukkan alamat email untuk mengatur ulang kata sandi.</string>
+    <string name="auth_info_reset_sent">Tautan atur ulang kata sandi dikirim ke %1$s (cek kotak masuk atau spam).</string>
+    <string name="auth_err_google_failed">Masuk dengan Google tidak dapat diselesaikan.</string>
+    <string name="auth_err_auth_failed">Autentikasi tidak dapat diselesaikan.</string>
+    <string name="auth_err_reset_failed">Tidak dapat mengirim email atur ulang kata sandi.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_subtitle_format">Distribusi: %1$s</string>
+    <string name="settings_account_cloud_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_account_local_title">Profil Offline Lokal</string>
+    <string name="settings_account_cloud_desc">Masuk secara opsional dengan Google atau email untuk mencadangkan kartu perawatan lemari &amp; preferensi cucian Anda.</string>
+    <string name="settings_account_foss_desc">Build sumber terbuka: sepenuhnya offline tanpa pelacak atau akses jaringan. Label lemari lokal opsional.</string>
+    <string name="settings_btn_sign_in_create">Masuk / Buat Akun</string>
+    <string name="settings_btn_set_local_label">Atur Label Lemari Lokal</string>
+    <string name="settings_signed_in_via">Masuk melalui %1$s</string>
+    <string name="settings_syncing">Menyinkronkan...</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_prefs_title">Preferensi Aplikasi</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Nuansa wallpaper opsional (Android 12+); nonaktif menjaga ciri khas Linen &amp; Denim Indigo.</string>
+    <string name="settings_haptics_title">Haptik Klik Tumbler</string>
+    <string name="settings_haptics_subtitle">Klik mekanis tegas saat mengunci simbol perawatan di dial koreksi.</string>
+    <string name="settings_clahe_title">Peningkatan Label Kontras Tinggi</string>
+    <string name="settings_clahe_subtitle">Pertajam label tenun yang pudar atau berkontras rendah secara otomatis saat memindai.</string>
+    <string name="settings_fahrenheit_title">Tampilkan Suhu dalam Fahrenheit (°F)</string>
+    <string name="settings_fahrenheit_subtitle">Tampilkan konversi Fahrenheit AS di samping batas Celsius ISO.</string>
+    <string name="settings_sub_title">Langganan &amp; Paket</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag Gratis</string>
+    <string name="settings_sub_pro_desc">Kartu lemari tanpa batas (%1$d tersimpan), Pemeriksa Cuci, pengurai serat, &amp; penasihat noda vintage.</string>
+    <string name="settings_sub_free_desc">Alat gratis aktif (%1$d / 15 kartu lemari). Bandingkan paket atau buka fitur Pro.</string>
+    <string name="settings_btn_manage_plan">Kelola Paket &amp; Bandingkan Fitur</string>
+    <string name="settings_byok_title">Kunci API Gemini Pribadi (Opsional)</string>
+    <string name="settings_byok_subtitle">Disimpan khusus di perangkat ini dan tidak pernah disinkronkan ke cadangan cloud.</string>
+    <string name="settings_byok_field_label">Kunci API Gemini</string>
+    <string name="settings_cd_hide_api_key">Sembunyikan kunci API</string>
+    <string name="settings_cd_show_api_key">Tampilkan kunci API</string>
+    <string name="settings_byok_btn_save">Simpan Secara Lokal</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_data_privacy_desc" formatted="false">Visi simbol perawatan inti, kimia noda, dan penyimpanan lemari berjalan 100% di perangkat tanpa iklan.</string>
+    <string name="settings_btn_clear_cache">Hapus Cache</string>
+    <string name="settings_btn_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_btn_terms">Ketentuan Layanan</string>
+    <string name="settings_about_title">Tentang &amp; Komunitas</string>
+    <string name="settings_btn_rate_app">Beri Nilai Aplikasi</string>
+    <string name="settings_btn_share_app">Bagikan LoomTag</string>
+    <string name="settings_btn_send_feedback">Kirim Masukan</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Lisensi</string>
+    <string name="settings_dev_title">Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_cd_collapse">Ciutkan Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_cd_expand">Luaskan Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_pro_active">Pratinjau Pro Aktif</string>
+    <string name="settings_dev_free_active">Tingkat Gratis Aktif</string>
+    <string name="settings_dev_subtitle">Beralih antara fitur Gratis &amp; Pro untuk pengujian</string>
+    <string name="share_app_text">Coba LoomTag — pemindai label perawatan cucian &amp; lab kimia noda offline: %1$s</string>
+    <string name="share_app_chooser">Bagikan LoomTag</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">Kebijakan Privasi</string>
+    <string name="legal_terms_title">Ketentuan Layanan</string>
+    <string name="legal_licenses_title">Lisensi Sumber Terbuka</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. Jaminan FOSS 100% Offline: Build sumber terbuka LoomTag menghapus izin INTERNET Android sepenuhnya. Tidak ada bingkai kamera, tag perawatan, kartu lemari, atau telemetri yang pernah meninggalkan perangkat Anda.</string>
+    <string name="legal_privacy_foss_p2">2. Penyimpanan Lokal Saja: Kartu perawatan lemari, status timer noda, dan preferensi Anda disimpan secara lokal di Android Room dan DataStore.</string>
+    <string name="legal_privacy_foss_p3">3. Nol Iklan &amp; Pelacak: LoomTag tidak mengandung SDK analitik, jaringan iklan, maupun pelacakan pihak ketiga.</string>
+    <string name="legal_privacy_foss_p4">4. Kontrol Data Pengguna: Ekspor atau impor lemari Anda sebagai JSON kapan saja, atau bersihkan cache sementara dari Pengaturan.</string>
+    <string name="legal_privacy_play_p1">1. Desain Offline Pertama: Pemindaian simbol perawatan, OCR, triase kimia noda, dan penyimpanan lemari berjalan secara lokal di perangkat tanpa memerlukan akun.</string>
+    <string name="legal_privacy_play_p2">2. Sinkronisasi Cloud Opsional: Jika Anda memilih Masuk Google atau Email &amp; Kata Sandi, cuplikan lemari dan preferensi tampilan disimpan secara pribadi di bawah ID pengguna Anda pada basis data terisolasi LoomTag (loom-tag).</string>
+    <string name="legal_privacy_play_p3">3. Kunci Gemini Pribadi: Jika Anda memasukkan kunci API Gemini pribadi, kunci tetap terenkripsi/dikecualikan dari cadangan di perangkat dan tidak pernah diunggah ke cloud LoomTag.</string>
+    <string name="legal_privacy_play_p4">4. Penghapusan Akun &amp; Data: Anda dapat menghapus permanen cadangan cloud dan akun autentikasi kapan saja melalui Pengaturan -&gt; Hapus Akun.</string>
+    <string name="legal_terms_p1">1. Panduan Perawatan Pakaian: LoomTag menerjemahkan simbol perawatan ISO 3758 / ASTM D5489 dan memberi triase noda berbasis kimia sebagai panduan informasi. Selalu periksa tag yang pudar dan uji coba pada jahitan tersembunyi untuk kain halus, berwarna, atau vintage sebelum penanganan penuh.</string>
+    <string name="legal_terms_p2">2. Tanpa Garansi: LoomTag dilisensikan di bawah Apache License 2.0 dan disediakan apa adanya tanpa tanggung jawab atas keausan pakaian, kelunturan warna, atau penyusutan.</string>
+    <string name="legal_terms_p3">3. Langganan &amp; Sumber Terbuka: Pemindaian inti, triase noda, dan hingga 15 kartu lemari gratis. Peningkatan Pro opsional di Google Play membuka kartu tanpa batas dan perencana lanjutan.</string>
+    <string name="legal_licenses_p1">• Aplikasi LoomTag — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDK — Ketentuan Google Play</string>
+    <string name="legal_licenses_p4">• Font Bricolage Grotesque &amp; Figtree — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">Keluar?</string>
+    <string name="settings_logout_body">Kartu lemari lokal dan preferensi Anda tetap aman di perangkat ini. Sinkronisasi cloud akan dijeda hingga Anda masuk kembali.</string>
+    <string name="settings_delete_title_step1">Hapus Akun Cloud?</string>
+    <string name="settings_delete_title_step2">Konfirmasi Penghapusan Permanen</string>
+    <string name="settings_delete_body_step1">Ini akan menghapus akun cloud Anda (%1$s) secara permanen serta menghapus seluruh cadangan lemari cloud dan preferensi tersinkronisasi. Kartu lokal di perangkat tetap ada kecuali aplikasi dihapus.</string>
+    <string name="settings_delete_body_step2">Konfirmasi akhir: akun cloud dan cadangan tersinkronisasi tidak dapat dipulihkan setelah dihapus.</string>
+    <string name="settings_deleting">Menghapus...</string>
+    <string name="settings_delete_forever">Hapus Selamanya</string>
+    <string name="settings_reauth_title">Verifikasi Masuk Anda</string>
+    <string name="settings_reauth_body">Demi keamanan Anda, harap verifikasi masuk %1$s Anda sebelum kami menghapus cadangan cloud dan akun Anda.</string>
+    <string name="settings_reauth_current_password">Kata Sandi Saat Ini</string>
+    <string name="settings_cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="settings_cd_show_password">Tampilkan kata sandi</string>
+    <string name="settings_reauth_verify_google">Verifikasi dengan Google</string>
+    <string name="settings_reauth_verify_delete">Verifikasi &amp; Hapus</string>
+    <string name="settings_clear_cache_title">Hapus Cache Ekspor?</string>
+    <string name="settings_clear_cache_body">Menghapus file ekspor sementara dari cache. Lemari Digital dan preferensi tersimpan Anda tidak terpengaruh.</string>
+    <string name="settings_import_title">Impor Cadangan Lemari</string>
+    <string name="settings_import_field_label">Tempel cadangan JSON yang diekspor</string>
+    <string name="settings_banner_synced_restored">Menyinkronkan %1$d kartu dan memulihkan %2$d dari cloud.</string>
+    <string name="settings_banner_backup_updated">Cadangan cloud diperbarui (%1$d kartu perawatan).</string>
+    <string name="settings_banner_signed_out">Keluar berhasil. Lemari lokal Anda tetap aman di perangkat ini.</string>
+    <string name="settings_banner_reauth_failed">Verifikasi masuk gagal.</string>
+    <string name="settings_chooser_export_backup">Ekspor Cadangan Lemari LoomTag</string>
+    <string name="settings_banner_backup_write_failed">Tidak dapat menulis file cadangan.</string>
+    <string name="settings_banner_no_share_app">Cadangan ditulis ke cache, tetapi tidak ditemukan aplikasi berbagi.</string>
+    <string name="settings_banner_backup_shared">Lembar berbagi dibuka untuk cadangan JSON lemari.</string>
+    <string name="settings_banner_cache_cleared">Cache ekspor sementara dibersihkan (~%1$d KB). Lemari tersimpan tetap utuh.</string>
+    <string name="settings_banner_cache_already_clean">Cache sudah bersih. Lemari tersimpan tetap utuh.</string>
+    <string name="settings_banner_account_deleted">Akun &amp; cadangan cloud dihapus permanen. Kembali ke mode offline.</string>
+    <string name="settings_banner_byok_removed">Kunci Gemini pribadi dihapus dari perangkat ini.</string>
+    <string name="settings_banner_byok_saved">Kunci Gemini pribadi disimpan di perangkat ini.</string>
+</resources>

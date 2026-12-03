@@ -1,0 +1,26 @@
+LoomTag ist ein Offline-Scanner für Wäschepflegesymbole, Kleideretiketten-Reader und Fleckenchemie-Ratgeber für Tempo, klare Lesbarkeit und volle Privatsphäre. Richte die Kamera auf ein Etikett, importiere ein Foto oder füge Pflegetext aus einem Onlineshop ein, um ISO 3758 / ASTM D5489-Symbole zu entschlüsseln, gewebesichere Fleckenschritte zu befolgen und deinen Kleiderschrank ohne Konto, Werbung oder Tracker zu verwalten.
+
+WARUM LOOMTAG?
+- 100 % offline nutzbar: Kameravorverarbeitung, Symbolsegmentierung und Fleckentriage laufen vollständig auf deinem Gerät.
+- Gewebte Etikettenklarheit: Jedes erkannte Pflegesymbol erscheint als genähtes Stoff-Abzeichen mit klaren Hinweisen zu Waschen, Bleichen, Trockner, Naturtrocknen, Bügeln und professioneller Pflege.
+- Sofort einsatzbereit: Startet direkt auf der Scan-Werkbank inklusive interaktiver Demo-Pflegeetiketten zum sofortigen Testen.
+
+KOSTENLOSE FUNKTIONEN
+- Makro-CameraX + Kontrast-Boost + Taschenlampe: Rette verblasste oder schattige Webetiketten mit Echtzeit-Makroansicht, Taschenlampe, adaptiver Kontrastanhebung (CLAHE), Fotoimport und Demo-Werkbank.
+- ISO 3758 / ASTM-Decoder & Wählrad: Tippe auf jedes Symbol-Abzeichen, um unsichere Zeichen mit einer Wischbewegung für Waschen, Bleichen, Trocknen, Bügeln und Profireinigung anzupassen.
+- Durchsuchbares Symbol- & Stoffglossar: Stöbere durch alle ISO 3758 / ASTM D5489-Symbole und Stoff-Pflegeprofile.
+- Fleck × Stoff-Triage + Timer-Benachrichtigungen: 11 Fleckenprotokolle für 6 Stofffamilien mit Ersatzmitteln für verbotene Reiniger, Temperaturlimits, „Nie tun“-Warnungen und freihändigen Einweich-Timern.
+- Digitaler Kleiderschrank: Speichere Pflegekarten, Notizen und angepinnte Feinwäsche-Warnungen lokal auf deinem Gerät.
+- Glance-Widget: Prüfe deine angepinnte Waschladung und starte 1-Tipp-Flecken-SOS direkt vom Startbildschirm.
+- Faseranteil-Parser: Erkenne mehrsprachige Faserprozente und versteckte Pflegewarnungen aus Etikettentexten.
+- Smart Laundry Load Checker: Erkennt Temperatur-, Schleuder-, Bleich- und Trocknerkonflikte, teilt unverträgliche Wäscheberge in sichere Ladungen und pinnt die Übersicht ans Widget.
+- Ratgeber für komplexe Flecken: 100 % Offline-Triage für Mischfasern und empfindliche Verzierungen (Spitze, Pailletten, Leder, Perlen, Vintage).
+
+LOOMTAG PRO
+- Unbegrenzte Pflegekarten im Digitalen Kleiderschrank + Saison-Checklisten + Markdown (.md)- & JSON (.json)-Export/Backup.
+- Erweitertes Cloud-Backup (Play-Edition): Optionale Google- & E-Mail-Synchronisierung mit Kontolöschung in der App.
+
+DATENSCHUTZ & OPTIONALES CLOUD-BACKUP
+- Keine Werbung, keine Tracker, kein Registrierungszwang.
+- Die Open-Source-FOSS-Edition entfernt die INTERNET-Berechtigung vollständig für reine Offline-Nutzung.
+- Die Play-Edition bietet optionales Google- und E-Mail-Backup in isoliertem Firestore inklusive Kontolöschung in der App.

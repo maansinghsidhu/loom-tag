@@ -2,10 +2,12 @@ package io.appfactory.loomtag.ui.screens.settings
 
 import android.app.Activity
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.loomtag.AppContainer
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.preferences.UserPreferences
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.wardrobe.WardrobeExportFormatter
@@ -20,6 +22,7 @@ import io.appfactory.loomtag.platform.CloudSyncStatus
 import io.appfactory.loomtag.platform.DeleteAccountResult
 import io.appfactory.loomtag.platform.EntitlementSource
 import io.appfactory.loomtag.platform.ShareExportHelper
+import io.appfactory.loomtag.ui.components.LocalizedText
 import io.appfactory.loomtag.ui.theme.ThemePreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,10 +35,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-enum class LegalDocType(val title: String) {
-    PRIVACY("Privacy Policy"),
-    TERMS("Terms of Service"),
-    LICENSES("Open-Source Licenses"),
+enum class LegalDocType(val title: String, @StringRes val titleRes: Int) {
+    PRIVACY("Privacy Policy", R.string.legal_privacy_title),
+    TERMS("Terms of Service", R.string.legal_terms_title),
+    LICENSES("Open-Source Licenses", R.string.legal_licenses_title),
 }
 
 sealed interface SettingsAction {
@@ -79,6 +82,7 @@ data class SettingsUiState(
     val reauthChallenge: AuthMethod? = null,
     val reauthError: String? = null,
     val statusMessage: String? = null,
+    val statusText: LocalizedText? = null,
 )
 
 private data class SettingsInternalStatus(
@@ -86,6 +90,7 @@ private data class SettingsInternalStatus(
     val reauthChallenge: AuthMethod? = null,
     val reauthError: String? = null,
     val statusMessage: String? = null,
+    val statusText: LocalizedText? = null,
 )
 
 class SettingsViewModel(
@@ -130,6 +135,7 @@ class SettingsViewModel(
                 reauthChallenge = internal.reauthChallenge,
                 reauthError = internal.reauthError,
                 statusMessage = internal.statusMessage,
+                statusText = internal.statusText,
             )
         }.stateIn(
             scope = viewModelScope,
@@ -142,16 +148,16 @@ class SettingsViewModel(
             is SettingsAction.ActivatePlan ->
                 viewModelScope.launch {
                     val message = container.entitlementRepository.activatePlanPreview(action.plan)
-                    internalState.update { it.copy(statusMessage = message) }
+                    internalState.update { it.copy(statusMessage = message, statusText = null) }
                 }
             SettingsAction.RestorePurchases ->
                 viewModelScope.launch {
                     val message = container.entitlementRepository.restorePurchases()
-                    internalState.update { it.copy(statusMessage = message) }
+                    internalState.update { it.copy(statusMessage = message, statusText = null) }
                 }
             SettingsAction.DismissReauthChallenge ->
                 internalState.update { it.copy(reauthChallenge = null, reauthError = null, isDeleting = false) }
-            SettingsAction.ClearStatus -> internalState.update { it.copy(statusMessage = null) }
+            SettingsAction.ClearStatus -> internalState.update { it.copy(statusMessage = null, statusText = null) }
             is SettingsAction.ImportBackup ->
                 importWardrobeBackup(viewModelScope, container, internalState, action.rawJson)
             is SettingsAction.SetTheme ->
@@ -177,17 +183,22 @@ class SettingsViewModel(
     fun syncNow() {
         val account = authRepo.accountState.value as? AccountState.SignedIn ?: return
         viewModelScope.launch {
-            val message =
+            val (message, text) =
                 when (val result = syncRepo.syncNow(account)) {
                     is CloudSyncResult.Success ->
                         if (result.restoredCount > 0) {
-                            "Synced ${result.uploadedCount} cards and restored ${result.restoredCount} from cloud."
+                            "Synced ${result.uploadedCount} cards and restored ${result.restoredCount} from cloud." to
+                                LocalizedText(
+                                    R.string.settings_banner_synced_restored,
+                                    listOf(result.uploadedCount, result.restoredCount),
+                                )
                         } else {
-                            "Cloud backup updated (${result.uploadedCount} care cards)."
+                            "Cloud backup updated (${result.uploadedCount} care cards)." to
+                                LocalizedText(R.string.settings_banner_backup_updated, listOf(result.uploadedCount))
                         }
-                    is CloudSyncResult.Failure -> result.message
+                    is CloudSyncResult.Failure -> result.message to null
                 }
-            internalState.update { it.copy(statusMessage = message) }
+            internalState.update { it.copy(statusMessage = message, statusText = text) }
         }
     }
 
@@ -200,6 +211,7 @@ class SettingsViewModel(
                     reauthChallenge = null,
                     reauthError = null,
                     statusMessage = "Signed out. Your local wardrobe stays safe on this device.",
+                    statusText = LocalizedText(R.string.settings_banner_signed_out),
                 )
             }
         }
@@ -256,15 +268,21 @@ class SettingsViewModel(
                         context = context,
                         file = file,
                         mimeType = "application/json",
-                        chooserTitle = "Export LoomTag Wardrobe Backup",
+                        chooserTitle = context.getString(R.string.settings_chooser_export_backup),
                     )
-            val msg =
+            val (msg, text) =
                 when {
-                    file == null -> "Could not write backup file."
-                    !launched -> "Backup written to cache, but no share app was found."
-                    else -> "Opened share sheet for wardrobe JSON backup."
+                    file == null ->
+                        "Could not write backup file." to
+                            LocalizedText(R.string.settings_banner_backup_write_failed)
+                    !launched ->
+                        "Backup written to cache, but no share app was found." to
+                            LocalizedText(R.string.settings_banner_no_share_app)
+                    else ->
+                        "Opened share sheet for wardrobe JSON backup." to
+                            LocalizedText(R.string.settings_banner_backup_shared)
                 }
-            internalState.update { it.copy(statusMessage = msg) }
+            internalState.update { it.copy(statusMessage = msg, statusText = text) }
         }
     }
 
@@ -278,13 +296,15 @@ class SettingsViewModel(
                     bytes
                 }
             val kb = (clearedBytes / 1024L).coerceAtLeast(1L)
-            val msg =
+            val (msg, text) =
                 if (clearedBytes > 0L) {
-                    "Cleared temporary export cache (~$kb KB). Saved wardrobe intact."
+                    "Cleared temporary export cache (~$kb KB). Saved wardrobe intact." to
+                        LocalizedText(R.string.settings_banner_cache_cleared, listOf(kb))
                 } else {
-                    "Cache is already clean. Saved wardrobe intact."
+                    "Cache is already clean. Saved wardrobe intact." to
+                        LocalizedText(R.string.settings_banner_cache_already_clean)
                 }
-            internalState.update { it.copy(statusMessage = msg) }
+            internalState.update { it.copy(statusMessage = msg, statusText = text) }
         }
     }
 
@@ -318,6 +338,7 @@ private suspend fun applyDeleteOutcome(
                     reauthChallenge = null,
                     reauthError = null,
                     statusMessage = "Account & cloud backups permanently deleted. Returned to offline mode.",
+                    statusText = LocalizedText(R.string.settings_banner_account_deleted),
                 )
             }
         }
@@ -328,6 +349,7 @@ private suspend fun applyDeleteOutcome(
                     reauthChallenge = result.authMethod,
                     reauthError = null,
                     statusMessage = result.message,
+                    statusText = null,
                 )
             }
         is DeleteAccountResult.Failure ->
@@ -336,6 +358,7 @@ private suspend fun applyDeleteOutcome(
                     isDeleting = false,
                     reauthError = result.message,
                     statusMessage = result.message,
+                    statusText = null,
                 )
             }
     }
@@ -351,16 +374,25 @@ private fun importWardrobeBackup(
         val tier = container.entitlementRepository.tier.value
         val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
         val imported = container.wardrobeRepository.importJson(rawJson, tier)
-        val msg =
+        val (msg, text) =
             when {
                 imported > 0 && imported < parsedCount ->
-                    "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})."
-                imported > 0 -> "Imported $imported garment care card(s)."
+                    "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})." to
+                        LocalizedText(
+                            R.string.wardrobe_import_partial,
+                            listOf(imported, parsedCount, WardrobeRepository.FREE_LIMIT),
+                        )
+                imported > 0 ->
+                    "Imported $imported garment care card(s)." to
+                        LocalizedText(R.string.wardrobe_import_success, listOf(imported))
                 parsedCount > 0 ->
-                    "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited."
-                else -> "No valid garment care cards found in backup text."
+                    "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited." to
+                        LocalizedText(R.string.wardrobe_import_limit, listOf(WardrobeRepository.FREE_LIMIT))
+                else ->
+                    "No valid garment care cards found in backup text." to
+                        LocalizedText(R.string.wardrobe_import_empty)
             }
-        internalState.update { it.copy(statusMessage = msg) }
+        internalState.update { it.copy(statusMessage = msg, statusText = text) }
     }
 }
 
@@ -372,13 +404,15 @@ private fun saveLocalByokKey(
 ) {
     scope.launch {
         container.preferencesRepository.setByokGeminiKey(key.trim())
-        val msg =
+        val (msg, text) =
             if (key.isBlank()) {
-                "Removed personal Gemini key from this device."
+                "Removed personal Gemini key from this device." to
+                    LocalizedText(R.string.settings_banner_byok_removed)
             } else {
-                "Saved personal Gemini key on this device."
+                "Saved personal Gemini key on this device." to
+                    LocalizedText(R.string.settings_banner_byok_saved)
             }
-        internalState.update { it.copy(statusMessage = msg) }
+        internalState.update { it.copy(statusMessage = msg, statusText = text) }
     }
 }
 

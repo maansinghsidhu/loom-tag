@@ -1,0 +1,6 @@
+LoomTag: Bakım Etiketi Tarayıcı ilk sürümü.
+- Çevrimdışı çamaşır bakım sembolü tarayıcı ve ISO 3758 / ASTM D5489 dikişli rozet çözücü
+- Çok dilli lif karışımı çözümleyici (pamuk, keten, viskoz, yün, ipek, sentetikler)
+- 11 leke ve 6 kumaş türünde kimya temelli Leke SOS rehberi ve zamanlayıcı bildirim eylemleri
+- Çamaşır yük denetleyici, Glance ana ekran widget'ı, Share Target ve uygulama kısayolları
+- Sıfır INTERNET izni ve sıfır izleyici içeren %100 çevrimdışı FOSS derlemesi

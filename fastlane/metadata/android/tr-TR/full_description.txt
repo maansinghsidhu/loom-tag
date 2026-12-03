@@ -1,0 +1,26 @@
+LoomTag; hız, dokunsal netlik ve tam gizlilik için geliştirilmiş çevrimdışı bir çamaşır bakım sembolü tarayıcısı, giysi etiketi okuyucusu ve leke kimyası rehberidir. ISO 3758 / ASTM D5489 sembollerini çözmek, kumaşlara güvenli leke çıkarma adımlarını izlemek ve gardırobunuzu hesap, reklam veya izleyici olmadan düzenlemek için kameranızı etikete tutun, fotoğraf içe aktarın ya da çevrimiçi mağazadan bakım metnini yapıştırın.
+
+NEDEN LOOMTAG?
+- %100 çevrimdışı çalışır: Kamera ön işleme, sembol bölümleme ve leke rehberliği tamamen cihazınızda çalışır.
+- Dokuma etiket netliği: Çözülen her bakım simgesi; yıkama, ağartma, kurutma makinesi, doğal kurutma, ütü ve kuru temizleme talimatlarıyla dikişli kumaş rozeti olarak görünür.
+- Anında değer: Doğrudan Tarama tezgâhında açılır ve iş akışlarını hemen denemeniz için etkileşimli bir Demo Bakım Etiketi Tezgâhı sunar.
+
+ÜCRETSİZ ÖZELLİKLER
+- Makro CameraX + yüksek kontrast artırma + flaş: Gerçek zamanlı makro kadraj, flaş, CLAHE kontrast iyileştirme, fotoğraf içe aktarma ve demo tezgâhı ile solmuş ya da gölgede kalmış dokuma etiketleri kurtarın.
+- ISO 3758 / ASTM çözücü ve döner düzeltme kadranı: Kararsız sembolleri tek kaydırmada yıkama, ağartıcı, kurutma, ütü ve profesyonel bakım arasında düzeltin.
+- Aranabilir sembol ve kumaş sözlüğü: Tüm ISO 3758 / ASTM D5489 sembollerini ve kumaş bakım profillerini inceleyin.
+- Leke × Kumaş rehberi + lavabo zamanlayıcı uyarıları: 6 kumaş ailesinde 11 leke protokolü, yasaklı madde alternatifleri, sıcaklık sınırları, "Asla yapmayın" uyarıları ve eller serbest bildirim zamanlayıcıları.
+- Dijital Gardırop: Giysi bakım kartlarını, notları ve sabitlenmiş hassas giysi uyarılarını cihazınızda yerel olarak saklayın.
+- Glance widget: Sabitlenmiş çamaşır yükü özetinizi görün ve ana ekrandan tek dokunuşla Leke SOS protokollerini başlatın.
+- Lif karışımı çözümleyici: Etiket metninden çok dilli lif yüzdelerini ve özel bakım uyarılarını çıkarın.
+- Akıllı Çamaşır Yük Denetleyici: Yıkamadan önce sıcaklık, devir, ağartıcı ve ısı çakışmalarını yakalayın, uyumsuz giysileri güvenli gruplara ayırın ve özeti widget\'a sabitleyin.
+- Karmaşık Leke Danışmanı: Karışık lifler ve hassas süsler (dantel, payet, deri, boncuk, vintage) için %100 çevrimdışı kimyasal rehberlik.
+
+LOOMTAG PRO
+- Sınırsız Dijital Gardırop kartları + mevsimlik saklama listeleri + Markdown (.md) ve JSON (.json) dışa aktarma/yedekleme.
+- Gelişmiş Bulut Yedekleme (Play Sürümü): İsteğe bağlı Google ve E-posta senkronizasyonu ile uygulama içi hesap silme.
+
+GİZLİLİK VE İSTEĞE BAĞLI YEDEKLEME
+- Sıfır reklam, sıfır izleyici ve sıfır zorunlu üyelik.
+- Açık kaynaklı FOSS sürümü, %100 çevrimdışı saflık için INTERNET iznini tamamen kaldırır.
+- Play sürümü, izole Firestore üzerinde isteğe bağlı Google/E-posta yedeği ve uygulama içi hesap silme sunar.

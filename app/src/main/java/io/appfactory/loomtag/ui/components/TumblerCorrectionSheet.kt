@@ -34,10 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareSymbol
 import io.appfactory.loomtag.domain.care.CareSymbolCatalog
@@ -75,11 +77,11 @@ fun TumblerCorrectionSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "Adjust ${category.label} Symbol",
+                text = stringResource(R.string.tumbler_title_format, stringResource(category.labelRes)),
                 style = MaterialTheme.typography.headlineSmall,
             )
             Text(
-                text = "Tap a tumbler tile to snap the exact ISO symbol for worn or folded tags.",
+                text = stringResource(R.string.tumbler_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -114,7 +116,7 @@ fun TumblerCorrectionSheet(
                     },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text("Clear Slot")
+                    Text(stringResource(R.string.tumbler_clear_slot))
                 }
                 Button(
                     onClick = {
@@ -123,7 +125,7 @@ fun TumblerCorrectionSheet(
                     },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text("Lock Symbol")
+                    Text(stringResource(R.string.tumbler_lock_symbol))
                 }
             }
         }
@@ -157,7 +159,7 @@ private fun TumblerDialTile(symbol: CareSymbol, selected: Boolean, onSelect: () 
         ) {
             CareSymbolGlyph(symbol = symbol, size = 40.dp)
             Text(
-                text = symbol.title,
+                text = symbol.localizedTitle(),
                 style = MaterialTheme.typography.labelMedium,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
@@ -175,11 +177,11 @@ private fun TumblerSelectionPreview(symbol: CareSymbol?) {
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = symbol?.title ?: "No symbol assigned to this slot",
+                text = symbol?.localizedTitle() ?: stringResource(R.string.tumbler_empty_title),
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
-                text = symbol?.description ?: "Clear this slot if the garment label omits this care step.",
+                text = symbol?.localizedDescription() ?: stringResource(R.string.tumbler_empty_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1,0 +1,26 @@
+LoomTag adalah pemindai simbol perawatan cucian offline, pembaca label pakaian, dan panduan kimia noda yang dirancang untuk kecepatan, kejelasan taktil, dan privasi penuh. Arahkan kamera ke label pakaian, impor foto, atau tempel teks perawatan dari toko online untuk menerjemahkan simbol ISO 3758 / ASTM D5489, mengikuti langkah penghilangan noda yang aman bagi kain, dan menata lemari pakaian Anda tanpa akun, iklan, atau pelacak.
+
+MENGAPA LOOMTAG?
+- Bekerja 100% offline: Prapemrosesan kamera, segmentasi simbol, dan triase noda berjalan sepenuhnya di perangkat Anda.
+- Kejelasan label tenun taktil: Setiap ikon perawatan tampil sebagai lencana kain berjahit dengan petunjuk jelas untuk mencuci, pemutih, pengering mesin, pengeringan alami, setrika, dan cuci kering.
+- Langsung berguna: Terbuka langsung ke meja pindai beserta Meja Demo Tag Perawatan interaktif untuk mencoba alur kerja seketika.
+
+FITUR GRATIS
+- Kamera MakroX + peningkatan kontras tinggi + senter: Selamatkan label tenun yang pudar atau berbayang dengan pembingkaian makro real-time, senter, CLAHE, impor foto, dan meja demo.
+- Dekoder ISO 3758 / ASTM & dial koreksi tumbler: Ketuk lencana simbol mana saja untuk menyesuaikan simbol yang ragu dalam satu usapan untuk cuci, pemutih, pengeringan, setrika, dan perawatan profesional.
+- Glosarium simbol & kain yang dapat dicari: Jelajahi setiap simbol ISO 3758 / ASTM D5489 dan profil pencucian kain.
+- Triase Noda × Kain + pengingat timer wastafel: 11 protokol noda pada 6 keluarga kain beserta pengganti bahan terlarang, batas suhu, peringatan "Jangan lakukan", dan notifikasi timer bebas genggam.
+- Lemari Digital: Simpan kartu perawatan pakaian, catatan, dan pengingat bahan halus secara lokal di perangkat Anda.
+- Widget Glance: Cek ringkasan muatan cucian tersemat dan buka protokol Noda SOS 1-ketuk langsung dari layar utama.
+- Pengurai campuran serat: Ekstrak persentase serat multibahasa dan peringatan khusus dari teks label.
+- Pemeriksa Muatan Cuci Cerdas: Deteksi konflik suhu cuci, agitasi, pemutih, dan panas pengering antar pakaian, bagi tumpukan menjadi sub-muatan aman, dan sematkan ringkasan ke widget.
+- Penasihat Noda Kompleks: Triase 100% offline untuk serat campuran dan aksen rapuh (renda, payet, kulit, manik-manik, vintage).
+
+LOOMTAG PRO
+- Kartu Lemari Digital tanpa batas + daftar penyimpanan musiman + ekspor/cadangan Markdown (.md) dan JSON (.json).
+- Cadangan Cloud Lanjutan (Edisi Play): Sinkronisasi Google & Email opsional dengan penghapusan akun langsung di dalam aplikasi.
+
+PRIVASI & CADANGAN OPSIONAL
+- Nol iklan, nol pelacak, dan tanpa wajib daftar.
+- Edisi sumber terbuka FOSS menghapus izin INTERNET sepenuhnya demi kemurnian 100% offline.
+- Edisi Play menyediakan cadangan Google dan Email opsional di Firestore terisolasi serta penghapusan akun dalam aplikasi.

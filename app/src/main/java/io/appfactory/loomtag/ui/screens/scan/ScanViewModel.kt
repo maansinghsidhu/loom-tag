@@ -10,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.loomtag.AppContainer
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.repository.SaveGarmentResult
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareTag
@@ -25,6 +26,7 @@ import io.appfactory.loomtag.domain.wardrobe.GarmentCard
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.ImageBitmapUtils
+import io.appfactory.loomtag.ui.components.LocalizedText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,11 +54,13 @@ data class ScanUiState(
     val contrastBefore: Int = 0,
     val contrastAfter: Int = 0,
     val ocrEngineName: String = "Tactile Vision Bench",
+    val ocrEngineNameRes: Int? = R.string.scan_engine_vision_bench,
     val ocrText: String = "",
     val previewBitmap: Bitmap? = null,
     val editingCategory: CareCategory? = null,
     val savedCount: Int = 0,
     val statusBanner: String? = null,
+    val statusBannerText: LocalizedText? = null,
     val isAnalyzing: Boolean = false,
 ) {
     /** True only when live camera preview and controls should occupy the bench viewport. */
@@ -143,7 +147,7 @@ class ScanViewModel(
                 toggleScanClahe(viewModelScope, container, localState) { preset -> restoreDemoPreviewBitmap(preset) }
             is ScanAction.EditSlot -> localState.update { it.copy(editingCategory = action.category) }
             is ScanAction.UpdateSlotSymbol -> updateSlotSymbol(action.category, action.symbolId)
-            ScanAction.ClearStatusBanner -> localState.update { it.copy(statusBanner = null) }
+            ScanAction.ClearStatusBanner -> localState.update { it.copy(statusBanner = null, statusBannerText = null) }
         }
     }
 
@@ -192,6 +196,7 @@ class ScanViewModel(
                     contrastBefore = before,
                     contrastAfter = after,
                     ocrEngineName = "Care Label Bench",
+                    ocrEngineNameRes = R.string.scan_engine_care_bench,
                     previewBitmap = bitmap,
                 )
             }
@@ -235,6 +240,7 @@ class ScanViewModel(
                         contrastBefore = fusion.contrastBefore,
                         contrastAfter = fusion.contrastAfter,
                         ocrEngineName = "Care Label Bench",
+                        ocrEngineNameRes = R.string.scan_engine_care_bench,
                         ocrText = preset.simulatedOcrText,
                         previewBitmap = analysis.third,
                     )
@@ -269,6 +275,7 @@ class ScanViewModel(
                                 useDemoBench = priorUseDemo,
                                 isStaticPreview = priorStatic,
                                 statusBanner = "Could not decode selected care-tag image.",
+                                statusBannerText = LocalizedText(R.string.scan_err_decode_image),
                             )
                         }
                     } else {
@@ -283,6 +290,7 @@ class ScanViewModel(
                                     useDemoBench = priorUseDemo,
                                     isStaticPreview = priorStatic,
                                     statusBanner = "Could not read pixels from selected image.",
+                                    statusBannerText = LocalizedText(R.string.scan_err_read_pixels),
                                 )
                             }
                         }
@@ -293,6 +301,7 @@ class ScanViewModel(
                             useDemoBench = priorUseDemo,
                             isStaticPreview = priorStatic,
                             statusBanner = "Image too large to analyze.",
+                            statusBannerText = LocalizedText(R.string.scan_err_image_too_large),
                         )
                     }
                 } catch (_: RuntimeException) {
@@ -301,6 +310,7 @@ class ScanViewModel(
                             useDemoBench = priorUseDemo,
                             isStaticPreview = priorStatic,
                             statusBanner = "Unable to analyze selected image.",
+                            statusBannerText = LocalizedText(R.string.scan_err_analyze_image),
                         )
                     }
                 } finally {
@@ -344,7 +354,9 @@ class ScanViewModel(
                         sources = sources,
                         ocrText = bounded,
                         ocrEngineName = "Care Text Decoder",
+                        ocrEngineNameRes = R.string.scan_engine_text_decoder,
                         statusBanner = "Decoded ${tag.decodedCount} care cue(s) from text.",
+                        statusBannerText = LocalizedText(R.string.scan_banner_decoded_cues, listOf(tag.decodedCount)),
                     )
                 }
             }
@@ -386,6 +398,7 @@ class ScanViewModel(
                 contrastBefore = fusion.contrastBefore,
                 contrastAfter = fusion.contrastAfter,
                 ocrEngineName = engineName,
+                ocrEngineNameRes = null,
                 ocrText = ocrText,
                 previewBitmap = preview,
             )
@@ -427,13 +440,16 @@ class ScanViewModel(
                     updatedAtEpochMs = System.currentTimeMillis(),
                 )
             val result = container.wardrobeRepository.save(card, tier)
-            val msg =
+            val (msg, msgText) =
                 when (result) {
-                    is SaveGarmentResult.Saved -> "Saved \"$cleanName\" to Digital Wardrobe."
+                    is SaveGarmentResult.Saved ->
+                        "Saved \"$cleanName\" to Digital Wardrobe." to
+                            LocalizedText(R.string.scan_banner_saved_card, listOf(cleanName))
                     SaveGarmentResult.FreeLimitReached ->
-                        "Free wardrobe limit (15 cards) reached. Upgrade to Pro in Settings for unlimited cards."
+                        "Free wardrobe limit (15 cards) reached. Upgrade to Pro in Settings for unlimited cards." to
+                            LocalizedText(R.string.scan_banner_free_limit)
                 }
-            localState.update { it.copy(statusBanner = msg) }
+            localState.update { it.copy(statusBanner = msg, statusBannerText = msgText) }
         }
     }
 

@@ -1,0 +1,26 @@
+LoomTag è uno scanner offline di simboli di lavaggio, lettore di etichette tessili e guida alla chimica delle macchie progettato per velocità, chiarezza tattile e privacy totale. Inquadra l'etichetta di un capo, importa una foto o incolla il testo di cura da un negozio online per decodificare i simboli ISO 3758 / ASTM D5489, seguire passaggi sicuri per ogni tessuto e organizzare il guardaroba senza account, pubblicità o traccianti.
+
+PERCHÉ LOOMTAG?
+- Funziona al 100% offline: Pre-elaborazione fotocamera, segmentazione dei simboli e triage delle macchie girano interamente sul tuo dispositivo.
+- Chiarezza tattile da etichetta tessuta: Ogni icona decodificata appare come una targhetta cucita con istruzioni chiare per lavaggio, candeggio, asciugatrice, asciugatura naturale, stiro e lavaggio a secco.
+- Valore immediato: Si apre subito sul banco di scansione con un banco demo interattivo per provare subito i flussi.
+
+FUNZIONI GRATUITE
+- Fotocamera MacroX + alto contrasto + torcia: Recupera etichette tessute sbiadite o in ombra con inquadratura macro in tempo reale, torcia, miglioramento CLAHE, importazione foto e banco demo.
+- Decodificatore ISO 3758 / ASTM e selettore a tamburo: Tocca qualsiasi tessera per correggere simboli incerti con un gesto tra lavaggio, candeggio, asciugatrice, asciugatura naturale, stiro e cura professionale.
+- Glossario ricercabile di simboli e tessuti: Sfoglia tutti i simboli ISO 3758 / ASTM D5489 e le schede di lavaggio dei tessuti.
+- Triage Macchia × Tessuto + avvisi timer: 11 protocolli macchia su 6 famiglie di tessuti con sostituti per agenti vietati, limiti di temperatura, avvisi «Mai fare» e notifiche timer a mani libere.
+- Guardaroba Digitale: Salva schede dei capi, note e avvisi per delicati fissati in locale sul dispositivo.
+- Widget Glance: Controlla il riepilogo del carico fissato e avvia i protocolli SOS Macchie in 1 tocco dalla schermata Home.
+- Analizzatore composizione fibre: Estrai percentuali multilingua di fibre e avvisi speciali dal testo dell'etichetta.
+- Controllo intelligente del carico: Rileva conflitti di temperatura, centrifuga, candeggina e asciugatura, suddivide i capi incompatibili in carichi sicuri e fissa il riepilogo nel widget.
+- Consulente macchie complesse: Triage 100% offline per fibre miste e finiture delicate (pizzo, paillettes, pelle, perline, vintage).
+
+LOOMTAG PRO
+- Schede illimitate nel Guardaroba Digitale + checklist cambio stagione + esportazione/backup Markdown (.md) e JSON (.json).
+- Backup cloud avanzato (Edizione Play): Sincronizzazione opzionale Google ed e-mail con eliminazione account in-app.
+
+PRIVACY E BACKUP OPZIONALE
+- Zero pubblicità, zero traccianti e nessuna registrazione obbligatoria.
+- L'edizione open-source FOSS rimuove del tutto il permesso INTERNET per una purezza offline al 100%.
+- L'edizione Play offre backup opzionale con Google ed e-mail su Firestore isolato ed eliminazione account in-app.

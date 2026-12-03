@@ -56,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -66,6 +67,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.ui.components.LoomWovenTagHero
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 
@@ -122,13 +124,22 @@ private fun AuthScreenBody(
             item { AuthTopBar(onBack = onBack) }
             item {
                 LoomWovenTagHero(
-                    title = if (state.supportsCloudAccounts) "Optional Cloud Backup" else "Offline-First Privacy",
+                    title =
+                    stringResource(
+                        if (state.supportsCloudAccounts) {
+                            R.string.auth_hero_cloud_title
+                        } else {
+                            R.string.auth_hero_offline_title
+                        },
+                    ),
                     subtitle =
-                    if (state.supportsCloudAccounts) {
-                        "Back up garment care cards & preferences across devices. Core scanning never requires sign-in."
-                    } else {
-                        "Open-source build: zero internet access, zero trackers, and 100% local Room storage."
-                    },
+                    stringResource(
+                        if (state.supportsCloudAccounts) {
+                            R.string.auth_hero_cloud_subtitle
+                        } else {
+                            R.string.auth_hero_offline_subtitle
+                        },
+                    ),
                 )
             }
             if (!state.supportsCloudAccounts) {
@@ -142,7 +153,10 @@ private fun AuthScreenBody(
                 }
             } else {
                 item {
-                    AuthFeedbackBanners(errorMessage = state.errorMessage, infoMessage = state.infoMessage)
+                    AuthFeedbackBanners(
+                        errorMessage = state.errorText?.resolve() ?: state.errorMessage,
+                        infoMessage = state.infoText?.resolve() ?: state.infoMessage,
+                    )
                 }
                 item {
                     GoogleContinueCard(
@@ -168,7 +182,7 @@ private fun AuthScreenBody(
                         onClick = onBack,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
-                        Text("Continue Offline (Not Now)")
+                        Text(stringResource(R.string.auth_btn_continue_offline_later))
                     }
                 }
             }
@@ -184,15 +198,15 @@ private fun AuthTopBar(onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Text(
-            text = "Account",
+            text = stringResource(R.string.auth_top_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Skip")
+            Text(stringResource(R.string.auth_btn_skip))
         }
     }
 }
@@ -233,15 +247,13 @@ private fun GoogleContinueCard(isSubmitting: Boolean, isFirebaseConfigured: Bool
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.CloudSync, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text("1-Tap Cloud Sync", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.auth_google_card_title), style = MaterialTheme.typography.titleSmall)
             }
             Text(
                 text =
-                if (isFirebaseConfigured) {
-                    "Sign in with Google for encrypted cloud wardrobe backup."
-                } else {
-                    "Cloud services are in local preview mode on this build — test sign-in anytime."
-                },
+                stringResource(
+                    if (isFirebaseConfigured) R.string.auth_google_desc_live else R.string.auth_google_desc_preview,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -252,7 +264,7 @@ private fun GoogleContinueCard(isSubmitting: Boolean, isFirebaseConfigured: Bool
             ) {
                 Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Continue with Google")
+                Text(stringResource(R.string.auth_btn_continue_google))
             }
             if (isSubmitting) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -286,7 +298,7 @@ private fun EmailAuthCard(
                     shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.auth_tab_sign_in), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 SegmentedButton(
                     selected = state.mode == AuthMode.CREATE_ACCOUNT,
@@ -294,14 +306,18 @@ private fun EmailAuthCard(
                     shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.auth_tab_create_account),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             if (state.mode == AuthMode.CREATE_ACCOUNT) {
                 OutlinedTextField(
                     value = state.displayName,
                     onValueChange = onDisplayNameChange,
-                    label = { Text("Display Name (Optional)") },
+                    label = { Text(stringResource(R.string.auth_field_display_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -330,7 +346,7 @@ private fun EmailPasswordFields(
     OutlinedTextField(
         value = state.email,
         onValueChange = onEmailChange,
-        label = { Text("Email Address") },
+        label = { Text(stringResource(R.string.auth_field_email)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
         modifier = Modifier.fillMaxWidth(),
@@ -339,7 +355,15 @@ private fun EmailPasswordFields(
         value = state.password,
         onValueChange = onPasswordChange,
         label = {
-            Text(if (state.mode == AuthMode.CREATE_ACCOUNT) "Password (6+ chars)" else "Password")
+            Text(
+                stringResource(
+                    if (state.mode == AuthMode.CREATE_ACCOUNT) {
+                        R.string.auth_field_password_create
+                    } else {
+                        R.string.auth_field_password
+                    },
+                ),
+            )
         },
         singleLine = true,
         visualTransformation =
@@ -350,7 +374,14 @@ private fun EmailPasswordFields(
                 Icon(
                     imageVector =
                     if (state.isPasswordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                    contentDescription = if (state.isPasswordVisible) "Hide password" else "Show password",
+                    contentDescription =
+                    stringResource(
+                        if (state.isPasswordVisible) {
+                            R.string.settings_cd_hide_password
+                        } else {
+                            R.string.settings_cd_show_password
+                        },
+                    ),
                 )
             }
         },
@@ -363,7 +394,7 @@ private fun EmailPasswordFields(
     ) {
         if (state.mode == AuthMode.SIGN_IN) {
             TextButton(onClick = onOpenForgot, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Forgot Password?")
+                Text(stringResource(R.string.auth_btn_forgot_password))
             }
         } else {
             Spacer(Modifier.width(1.dp))
@@ -375,7 +406,11 @@ private fun EmailPasswordFields(
         ) {
             Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text(if (state.mode == AuthMode.SIGN_IN) "Sign In" else "Create Account")
+            Text(
+                stringResource(
+                    if (state.mode == AuthMode.SIGN_IN) R.string.auth_tab_sign_in else R.string.auth_tab_create_account,
+                ),
+            )
         }
     }
 }
@@ -396,12 +431,10 @@ private fun FossOfflineProfileCard(
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Shield, contentDescription = null, tint = LoomTagTheme.semantic.safeMint)
-                Text("100% Local FOSS Edition", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.auth_foss_card_title), style = MaterialTheme.typography.titleMedium)
             }
             Text(
-                text =
-                "This open-source edition removes network permissions and cloud SDKs completely. " +
-                    "Use JSON Backup in Wardrobe or Settings to move your care cards between devices.",
+                text = stringResource(R.string.auth_foss_card_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -409,7 +442,7 @@ private fun FossOfflineProfileCard(
             OutlinedTextField(
                 value = displayName,
                 onValueChange = onDisplayNameChange,
-                label = { Text("Local Closet Label (Optional)") },
+                label = { Text(stringResource(R.string.auth_foss_field_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -418,13 +451,13 @@ private fun FossOfflineProfileCard(
                     onClick = onSaveLocal,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text("Save Label")
+                    Text(stringResource(R.string.auth_foss_btn_save))
                 }
                 OutlinedButton(
                     onClick = onContinueOffline,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text("Continue Offline")
+                    Text(stringResource(R.string.auth_foss_btn_continue))
                 }
             }
         }
@@ -436,17 +469,17 @@ private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, on
     var email by rememberSaveable(initialEmail) { mutableStateOf(initialEmail) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Reset Password") },
+        title = { Text(stringResource(R.string.auth_reset_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "Enter your account email and we will send a password reset link.",
+                    stringResource(R.string.auth_reset_desc),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 OutlinedTextField(
                     value = email,
                     onValueChange = { email = it.take(120) },
-                    label = { Text("Email Address") },
+                    label = { Text(stringResource(R.string.auth_field_email)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -458,12 +491,12 @@ private fun ForgotPasswordDialog(initialEmail: String, onDismiss: () -> Unit, on
                 enabled = email.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Send Reset Link")
+                Text(stringResource(R.string.auth_reset_btn_send))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

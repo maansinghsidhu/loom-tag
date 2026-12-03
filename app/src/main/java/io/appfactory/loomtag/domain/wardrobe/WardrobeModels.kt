@@ -1,5 +1,7 @@
 package io.appfactory.loomtag.domain.wardrobe
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareTag
 import io.appfactory.loomtag.domain.care.Fiber
@@ -15,9 +17,33 @@ enum class WashCycleTag(val label: String) {
     DELICATES("Delicates"),
     WOOL_HAND("Wool / Hand"),
     DRY_CLEAN_ONLY("Dry Clean"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                EVERYDAY_40 -> R.string.cycle_everyday_40
+                WHITES_60 -> R.string.cycle_whites_60
+                DARKS_COLD -> R.string.cycle_darks_cold
+                DELICATES -> R.string.cycle_delicates
+                WOOL_HAND -> R.string.cycle_wool_hand
+                DRY_CLEAN_ONLY -> R.string.cycle_dry_clean_only
+            }
 }
 
-data class SeasonalChecklistItem(val id: String, val title: String)
+data class SeasonalChecklistItem(val id: String, val title: String) {
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (id) {
+                "clean_before_store" -> R.string.seasonal_clean_before_store
+                "treat_stains" -> R.string.seasonal_treat_stains
+                "dry_completely" -> R.string.seasonal_dry_completely
+                "breathable_storage" -> R.string.seasonal_breathable_storage
+                else -> R.string.seasonal_no_wire_hangers
+            }
+}
 
 object SeasonalChecklistCatalog {
     val defaults: List<SeasonalChecklistItem> =
@@ -48,7 +74,27 @@ data class DemoCareBenchPreset(
     val subtitle: String,
     val symbolIds: List<String>,
     val simulatedOcrText: String,
-)
+) {
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (id) {
+                "merino_knit" -> R.string.demo_merino_title
+                "selvedge_denim" -> R.string.demo_denim_title
+                "linen_shirt" -> R.string.demo_linen_title
+                else -> R.string.demo_silk_title
+            }
+
+    @get:StringRes
+    val subtitleRes: Int
+        get() =
+            when (id) {
+                "merino_knit" -> R.string.demo_merino_subtitle
+                "selvedge_denim" -> R.string.demo_denim_subtitle
+                "linen_shirt" -> R.string.demo_linen_subtitle
+                else -> R.string.demo_silk_subtitle
+            }
+}
 
 object DemoCareBenchCatalog {
     val presets: List<DemoCareBenchPreset> =

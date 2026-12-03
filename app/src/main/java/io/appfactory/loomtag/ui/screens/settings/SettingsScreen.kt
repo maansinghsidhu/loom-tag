@@ -25,14 +25,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Logout
 import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -40,6 +44,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -52,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -60,7 +66,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AccountState
+import io.appfactory.loomtag.platform.AppLocaleManager
 import io.appfactory.loomtag.platform.DistributionInfo
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
 import io.appfactory.loomtag.ui.components.initialsFor
@@ -83,12 +91,14 @@ fun SettingsScreen(
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
     var showClearCacheDialog by rememberSaveable { mutableStateOf(false) }
     var showImportDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocType?>(null) }
 
     SettingsListBody(
         state = state,
         onOpenAuth = onOpenAuth,
         onOpenSubscription = onOpenSubscription,
+        onOpenLanguagePicker = { showLanguageDialog = true },
         onRequestLogout = { showLogoutDialog = true },
         onRequestDelete = { showDeleteDialog = true },
         onOpenImport = { showImportDialog = true },
@@ -105,11 +115,13 @@ fun SettingsScreen(
         showDeleteDialog = showDeleteDialog,
         showClearCacheDialog = showClearCacheDialog,
         showImportDialog = showImportDialog,
+        showLanguageDialog = showLanguageDialog,
         activeLegalDoc = activeLegalDoc,
         onDismissLogout = { showLogoutDialog = false },
         onDismissDelete = { showDeleteDialog = false },
         onDismissClearCache = { showClearCacheDialog = false },
         onDismissImport = { showImportDialog = false },
+        onDismissLanguage = { showLanguageDialog = false },
         onDismissLegal = { activeLegalDoc = null },
         viewModel = viewModel,
     )
@@ -121,6 +133,7 @@ private fun SettingsListBody(
     state: SettingsUiState,
     onOpenAuth: () -> Unit,
     onOpenSubscription: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     onRequestLogout: () -> Unit,
     onRequestDelete: () -> Unit,
     onOpenImport: () -> Unit,
@@ -130,6 +143,7 @@ private fun SettingsListBody(
     modifier: Modifier = Modifier,
 ) {
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val resolvedStatus = state.statusText?.resolve() ?: state.statusMessage
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().imePadding(),
@@ -138,11 +152,11 @@ private fun SettingsListBody(
         ) {
             item {
                 WovenTwillHeader(
-                    title = "Settings",
-                    subtitle = "Distribution: ${DistributionInfo.CHANNEL}",
+                    title = stringResource(R.string.settings_title),
+                    subtitle = stringResource(R.string.settings_subtitle_format, DistributionInfo.CHANNEL),
                 )
             }
-            state.statusMessage?.let { msg ->
+            resolvedStatus?.let { msg ->
                 item {
                     SettingsStatusBanner(
                         message = msg,
@@ -175,6 +189,9 @@ private fun SettingsListBody(
                     onToggleClahe = { viewModel.dispatch(SettingsAction.SetClahe(it)) },
                     onToggleFahrenheit = { viewModel.dispatch(SettingsAction.SetFahrenheit(it)) },
                 )
+            }
+            item {
+                LanguageSectionCard(onOpenLanguagePicker = onOpenLanguagePicker)
             }
             settingsTailItems(
                 state = state,
@@ -236,11 +253,13 @@ private fun SettingsDialogsHost(
     showDeleteDialog: Boolean,
     showClearCacheDialog: Boolean,
     showImportDialog: Boolean,
+    showLanguageDialog: Boolean,
     activeLegalDoc: LegalDocType?,
     onDismissLogout: () -> Unit,
     onDismissDelete: () -> Unit,
     onDismissClearCache: () -> Unit,
     onDismissImport: () -> Unit,
+    onDismissLanguage: () -> Unit,
     onDismissLegal: () -> Unit,
     viewModel: SettingsViewModel,
 ) {
@@ -293,9 +312,59 @@ private fun SettingsDialogsHost(
             },
         )
     }
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
+    }
     activeLegalDoc?.let { doc ->
         LegalInfoSheet(docType = doc, onDismiss = onDismissLegal)
     }
+}
+
+@Composable
+private fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
 @Composable
@@ -313,7 +382,7 @@ private fun SettingsStatusBanner(message: String, onDismiss: () -> Unit) {
         ) {
             Text(message, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("OK")
+                Text(stringResource(R.string.action_ok))
             }
         }
     }
@@ -335,7 +404,14 @@ private fun AccountAndSyncCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = if (state.supportsCloudAccounts) "Account & Cloud Sync" else "Local Offline Profile",
+                text =
+                stringResource(
+                    if (state.supportsCloudAccounts) {
+                        R.string.settings_account_cloud_title
+                    } else {
+                        R.string.settings_account_local_title
+                    },
+                ),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
@@ -362,11 +438,13 @@ private fun AccountAndSyncCard(
 private fun SignedOutAccountContent(supportsCloudAccounts: Boolean, onOpenAuth: () -> Unit) {
     Text(
         text =
-        if (supportsCloudAccounts) {
-            "Sign in optionally with Google or email to back up your wardrobe care cards & laundry preferences."
-        } else {
-            "Open-source build: offline-only with zero trackers or network access. Optional local closet label."
-        },
+        stringResource(
+            if (supportsCloudAccounts) {
+                R.string.settings_account_cloud_desc
+            } else {
+                R.string.settings_account_foss_desc
+            },
+        ),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -376,7 +454,15 @@ private fun SignedOutAccountContent(supportsCloudAccounts: Boolean, onOpenAuth: 
     ) {
         Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(if (supportsCloudAccounts) "Sign In / Create Account" else "Set Local Closet Label")
+        Text(
+            stringResource(
+                if (supportsCloudAccounts) {
+                    R.string.settings_btn_sign_in_create
+                } else {
+                    R.string.settings_btn_set_local_label
+                },
+            ),
+        )
     }
 }
 
@@ -408,7 +494,7 @@ private fun SignedInAccountContent(
             Text(account.displayName, style = MaterialTheme.typography.titleSmall)
             Text(account.email, style = TabularBodyStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                text = "Signed in via ${account.provider}",
+                text = stringResource(R.string.settings_signed_in_via, account.provider),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -467,13 +553,13 @@ private fun SignedInActionButtons(
             ) {
                 Icon(Icons.Outlined.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(if (isSyncing) "Syncing..." else "Sync Now")
+                Text(stringResource(if (isSyncing) R.string.settings_syncing else R.string.settings_btn_sync_now))
             }
         }
         OutlinedButton(onClick = onRequestLogout, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.Logout, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Log Out")
+            Text(stringResource(R.string.settings_btn_log_out))
         }
         if (supportsCloudAccounts) {
             TextButton(
@@ -483,7 +569,7 @@ private fun SignedInActionButtons(
             ) {
                 Icon(Icons.Outlined.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Delete Account")
+                Text(stringResource(R.string.settings_btn_delete_account))
             }
         }
     }
@@ -508,7 +594,7 @@ private fun PreferencesCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "App Preferences",
+                text = stringResource(R.string.settings_prefs_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
@@ -520,32 +606,32 @@ private fun PreferencesCard(
                     FilterChip(
                         selected = state.preferences.themePreference == pref,
                         onClick = { onSelectTheme(pref) },
-                        label = { Text(pref.label) },
+                        label = { Text(stringResource(pref.labelRes)) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
             }
             SettingsToggleRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Optional wallpaper tint (Android 12+); off keeps Linen & Indigo Denim signature.",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = state.preferences.useDynamicColor,
                 onCheckedChange = onToggleDynamic,
             )
             SettingsToggleRow(
-                title = "Tumbler-Click Haptics",
-                subtitle = "Crisp mechanical clicks when snapping care symbols in the correction dial.",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = state.preferences.hapticsEnabled,
                 onCheckedChange = onToggleHaptics,
             )
             SettingsToggleRow(
-                title = "High-Contrast Label Boost",
-                subtitle = "Enhance faded or low-contrast woven labels automatically during scanning.",
+                title = stringResource(R.string.settings_clahe_title),
+                subtitle = stringResource(R.string.settings_clahe_subtitle),
                 checked = state.preferences.claheEnabled,
                 onCheckedChange = onToggleClahe,
             )
             SettingsToggleRow(
-                title = "Show Temperatures in Fahrenheit (°F)",
-                subtitle = "Display US Fahrenheit conversions alongside ISO Celsius limits.",
+                title = stringResource(R.string.settings_fahrenheit_title),
+                subtitle = stringResource(R.string.settings_fahrenheit_subtitle),
                 checked = state.preferences.useFahrenheit,
                 onCheckedChange = onToggleFahrenheit,
             )

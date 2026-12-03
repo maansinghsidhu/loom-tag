@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">织标助手</string>
+    <string name="widget_description">洗衣负载与去渍 SOS 快捷入口</string>
+    <string name="shortcut_scan_short">扫描洗标</string>
+    <string name="shortcut_scan_long">扫描衣物护理标签</string>
+    <string name="shortcut_stain_short">去渍 SOS</string>
+    <string name="shortcut_stain_long">打开去渍 SOS 指南</string>
+    <string name="shortcut_load_short">混洗检测</string>
+    <string name="shortcut_load_long">检查同桶洗衣兼容性</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">扫描</string>
+    <string name="nav_stain">去渍 SOS</string>
+    <string name="nav_wardrobe">衣橱</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_back">返回</string>
+    <string name="action_done">完成</string>
+    <string name="action_remove">移除</string>
+    <string name="action_continue">继续</string>
+    <string name="action_clear">清除</string>
+    <string name="action_import">导入</string>
+    <string name="action_undo">撤销</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">方案</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">原色亚麻</string>
+    <string name="theme_dark">靛蓝牛仔</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">系统默认</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">洗衣混洗与去渍 SOS</string>
+    <string name="widget_no_load_planned">暂未规划洗衣</string>
+    <string name="widget_delicates_pinned_format">已置顶 %1$d 件娇贵衣物 · %2$s</string>
+    <string name="widget_no_pinned_delicates">暂无置顶娇贵衣物</string>
+    <string name="widget_action_scan">扫描</string>
+    <string name="widget_action_wine">红酒</string>
+    <string name="widget_action_grease">油渍</string>
+    <string name="widget_action_blood">血渍</string>
+    <string name="notif_channel_name">去渍计时提醒</string>
+    <string name="notif_channel_desc">免手动分步去渍处理提醒</string>
+    <string name="notif_action_finish">完成</string>
+    <string name="notif_action_next_step">下一步</string>
+    <string name="notif_step_header_format">%2$s上的%1$s · 第 %3$d/%4$d 步</string>
+    <string name="notif_step_title_format">%1$s：%2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">水洗</string>
+    <string name="care_category_bleach">漂白</string>
+    <string name="care_category_tumble_dry">翻转干燥</string>
+    <string name="care_category_natural_dry">自然晾干</string>
+    <string name="care_category_iron">熨烫</string>
+    <string name="care_category_dry_clean">专业护理</string>
+    <string name="agitation_normal">常规洗涤</string>
+    <string name="agitation_permanent_press">缓和 / 化纤程序</string>
+    <string name="agitation_delicate">非常缓和 / 羊毛程序</string>
+    <string name="agitation_hand">仅限手洗</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">最高水温 %1$d °C 机洗</string>
+    <string name="symbol_wash_title_gentle">最高 %1$d °C 机洗 · 缓和</string>
+    <string name="symbol_wash_title_very_gentle">最高 %1$d °C 机洗 · 非常缓和</string>
+    <string name="symbol_wash_desc">最高水温 %1$d °C 常规机洗。%2$s。</string>
+    <string name="symbol_wash_desc_reduced_spin">最高水温 %1$d °C 机洗。%2$s。降低脱水转速，减少搅动。</string>
+    <string name="symbol_wash_hand_title">仅限手洗</string>
+    <string name="symbol_wash_hand_desc">最高 40 °C 温水手洗。不可拧干，轻压去水。</string>
+    <string name="symbol_wash_no_title">不可水洗</string>
+    <string name="symbol_wash_no_desc">不可用水清洗。仅限专业干洗或局部清洁。</string>
+    <string name="symbol_bleach_any_title">允许使用任何漂白剂</string>
+    <string name="symbol_bleach_any_desc">需要时可使用含氯或氧系漂白剂。</string>
+    <string name="symbol_bleach_oxygen_title">仅限氧漂 / 非氯漂白剂</string>
+    <string name="symbol_bleach_oxygen_desc">仅可使用氧系漂白剂（过氧化氢/过碳酸钠），不可氯漂。</string>
+    <string name="symbol_bleach_no_title">不可漂白</string>
+    <string name="symbol_bleach_no_desc">禁止使用氯漂或氧漂，包括含漂白成分的洗涤剂。</string>
+    <string name="symbol_tumble_high_title">可翻转干燥，常规温度</string>
+    <string name="symbol_tumble_high_desc">可在常规温度下滚筒烘干（最高排气温度 80 °C）。</string>
+    <string name="symbol_tumble_low_title">可翻转干燥，低温</string>
+    <string name="symbol_tumble_low_desc">仅限低温/轻柔模式滚筒烘干（最高排气温度 60 °C）。</string>
+    <string name="symbol_tumble_no_title">不可翻转干燥</string>
+    <string name="symbol_tumble_no_desc">烘干机将导致缩水或损伤衣物，请自然晾干。</string>
+    <string name="symbol_dry_line_title">悬挂晾干</string>
+    <string name="symbol_dry_line_desc">挂在晾衣绳或衣架上晾干。</string>
+    <string name="symbol_dry_drip_title">滴干</string>
+    <string name="symbol_dry_drip_desc">不拧干、不脱水，带水直接悬挂晾干。</string>
+    <string name="symbol_dry_flat_title">平摊晾干</string>
+    <string name="symbol_dry_flat_desc">平铺在毛巾上晾干以防变形 — 针织与羊毛常见要求。</string>
+    <string name="symbol_dry_shade_title">阴干</string>
+    <string name="symbol_dry_shade_desc">置于阴凉处晾干，避免阳光直射导致褪色或泛黄。</string>
+    <string name="symbol_iron_high_title">高温熨烫 (200 °C)</string>
+    <string name="symbol_iron_high_desc">熨斗底板最高温度 200 °C — 适用于棉、麻材质。</string>
+    <string name="symbol_iron_medium_title">中温熨烫 (150 °C)</string>
+    <string name="symbol_iron_medium_desc">熨斗底板最高温度 150 °C — 适用于羊毛、涤纶、真丝。</string>
+    <string name="symbol_iron_low_title">低温熨烫 (110 °C)</string>
+    <string name="symbol_iron_low_desc">最高 110 °C 干烫（不可用蒸汽）— 腈纶、锦纶、醋酸纤维。</string>
+    <string name="symbol_iron_no_title">不可熨烫</string>
+    <string name="symbol_iron_no_desc">高温会熔化或烫亮纤维，禁止熨烫或蒸汽。</string>
+    <string name="symbol_dryclean_p_title">专业干洗 (P)</string>
+    <string name="symbol_dryclean_p_desc">使用四氯乙烯或碳氢溶剂进行专业干洗。</string>
+    <string name="symbol_dryclean_f_title">专业干洗 (F)</string>
+    <string name="symbol_dryclean_f_desc">仅使用碳氢溶剂进行缓和专业干洗。</string>
+    <string name="symbol_wetclean_w_title">专业湿洗 (W)</string>
+    <string name="symbol_wetclean_w_desc">采用受控水洗工艺的专业湿洗。</string>
+    <string name="symbol_dryclean_no_title">不可干洗</string>
+    <string name="symbol_dryclean_no_desc">干洗溶剂会损伤该衣物 — 禁止干洗。</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">棉</string>
+    <string name="fiber_linen">亚麻</string>
+    <string name="fiber_viscose">粘胶纤维</string>
+    <string name="fiber_wool">羊毛</string>
+    <string name="fiber_cashmere">羊绒</string>
+    <string name="fiber_silk">真丝（蚕丝）</string>
+    <string name="fiber_polyester">聚酯纤维（涤纶）</string>
+    <string name="fiber_polyamide">聚酰胺（锦纶/尼龙）</string>
+    <string name="fiber_elastane">氨纶（莱卡）</string>
+    <string name="fiber_acrylic">聚丙烯腈（腈纶）</string>
+    <string name="fiber_acetate">醋酯纤维</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">40–60 °C 常规水洗（纯白可 95 °C；深色或牛仔建议 30 °C）。</string>
+    <string name="fabric_guide_cotton_detergent">标准含酶洗衣液；白色及固色良好衣物可用氧系漂白剂。</string>
+    <string name="fabric_guide_cotton_dry_iron">悬挂晾干或低温至常规烘干；微湿时高温（最高 200 °C）熨烫。</string>
+    <string name="fabric_guide_linen_cycle">40 °C 轻柔洗（本白可达 60 °C）；切勿装得太满以减少褶皱。</string>
+    <string name="fabric_guide_linen_detergent">温和液体洗涤剂；避免会削弱亚麻纤维的氯漂。</string>
+    <string name="fabric_guide_linen_dry_iron">阴凉处悬挂或平摊晾干；微湿时带蒸汽高温（200 °C）熨烫。</string>
+    <string name="fabric_guide_viscose_cycle">30 °C 轻柔程序低速脱水；纤维素纤维湿水后强度降低。</string>
+    <string name="fabric_guide_viscose_detergent">温和中性洗衣液；禁用氯漂及强力搓揉。</string>
+    <string name="fabric_guide_viscose_dry_iron">不可烘干；湿时整形后平铺或宽衣架晾干；反面中低温熨烫。</string>
+    <string name="fabric_guide_wool_cycle">30 °C 羊毛/超柔程序或手洗；水温骤变会导致缩绒毡化。</string>
+    <string name="fabric_guide_wool_detergent">仅用 pH 中性羊毛专用洗剂 — 严禁含酶洗剂或漂白剂。</string>
+    <string name="fabric_guide_wool_dry_iron">毛巾卷压去水后平摊晾干；垫湿布轻压或微蒸汽。</string>
+    <string name="fabric_guide_cashmere_cycle">冷水手洗（最高 30 °C）或认证羊毛程序，全程严禁拧绞。</string>
+    <string name="fabric_guide_cashmere_detergent">仅用羊绒/羊毛中性洗液；禁用酶、增白剂及柔顺剂。</string>
+    <string name="fabric_guide_cashmere_dry_iron">毛巾轻按吸干后远离暖气平摊阴干；切勿湿水悬挂。</string>
+    <string name="fabric_guide_silk_cycle">冷水手洗（最高 30 °C）或装洗衣袋轻柔洗；浸泡不超过 5 分钟。</string>
+    <string name="fabric_guide_silk_detergent">真丝专用中性洗液；严禁加酶洗剂、醋泡或漂白剂。</string>
+    <string name="fabric_guide_silk_dry_iron">背阴处平摊晾干；干燥或微潮时反面中低温熨烫。</string>
+    <string name="fabric_guide_polyester_cycle">化纤/免烫 30–40 °C 洗涤；洗完及时取出防止产生死褶。</string>
+    <string name="fabric_guide_polyester_detergent">普通洗衣液；功能性/运动针织面料请勿使用柔顺剂。</string>
+    <string name="fabric_guide_polyester_dry_iron">低温烘干或悬挂晾干；需要时中低温（最高 150 °C）熨烫。</string>
+    <string name="fabric_guide_polyamide_cycle">30–40 °C 轻柔水洗；有勾丝风险请放入洗衣袋。</string>
+    <string name="fabric_guide_polyamide_detergent">温和液体洗剂；避免会导致尼龙发黄的氯漂。</string>
+    <string name="fabric_guide_polyamide_dry_iron">自然晾干或低温烘干；无蒸汽低温（最高 110 °C）熨烫。</string>
+    <string name="fabric_guide_elastane_cycle">30 °C 冷水轻柔洗；高温会永久破坏弹力纤维回弹性。</string>
+    <string name="fabric_guide_elastane_detergent">温和洗剂；严禁氯漂和柔顺剂。</string>
+    <string name="fabric_guide_elastane_dry_iron">阴凉处自然晾干；不可高温烘干，勿熨烫弹力区域。</string>
+    <string name="fabric_guide_acrylic_cycle">翻面 30–40 °C 轻柔洗以减少起球；短时低速脱水。</string>
+    <string name="fabric_guide_acrylic_detergent">温和洗剂；仅在洗标允许时使用氧漂。</string>
+    <string name="fabric_guide_acrylic_dry_iron">平摊或低温烘干；严禁高温 — 腈纶遇热易软化发亮。</string>
+    <string name="fabric_guide_acetate_cycle">优先选择干洗 (F/P)，洗标允许时可不拧绞冷水手洗。</string>
+    <string name="fabric_guide_acetate_detergent">仅用温和中性洗液；严禁丙酮、酒精与强碱。</string>
+    <string name="fabric_guide_acetate_dry_iron">绝对不可烘干；背阴平铺晾干后垫布低温（110 °C）熨烫。</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">红酒</string>
+    <string name="stain_coffee_tea">咖啡与茶</string>
+    <string name="stain_blood">血渍</string>
+    <string name="stain_grease">油脂</string>
+    <string name="stain_ink">墨水</string>
+    <string name="stain_grass">草汁</string>
+    <string name="stain_chocolate">巧克力</string>
+    <string name="stain_makeup">化妆品</string>
+    <string name="stain_sweat">汗渍与止汗露</string>
+    <string name="stain_mud">泥渍</string>
+    <string name="stain_tomato">番茄酱</string>
+
+    <string name="fabric_cotton">棉与牛仔</string>
+    <string name="fabric_linen">亚麻</string>
+    <string name="fabric_synthetic">涤纶与尼龙</string>
+    <string name="fabric_viscose">粘胶与人造丝</string>
+    <string name="fabric_wool">羊毛与羊绒</string>
+    <string name="fabric_silk">真丝</string>
+
+    <string name="trim_vintage">古董 / 脆弱面料</string>
+    <string name="trim_metallic">金属饰件 / 配件</string>
+    <string name="trim_acetate">醋酸纤维里衬</string>
+    <string name="trim_beaded">串珠 / 亮片</string>
+    <string name="trim_raw_indigo">原色靛蓝牛仔</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">日常 40°C</string>
+    <string name="cycle_whites_60">白色 60°C</string>
+    <string name="cycle_darks_cold">深色冷水</string>
+    <string name="cycle_delicates">轻柔</string>
+    <string name="cycle_wool_hand">羊毛 / 手洗</string>
+    <string name="cycle_dry_clean_only">干洗</string>
+
+    <string name="seasonal_clean_before_store">收纳前先水洗或干洗</string>
+    <string name="seasonal_treat_stains">检查并处理隐蔽的汗渍或食物污渍</string>
+    <string name="seasonal_dry_completely">彻底晾干（零潮气）</string>
+    <string name="seasonal_breathable_storage">放入透气棉布袋 / 配雪松木收纳</string>
+    <string name="seasonal_no_wire_hangers">针织衣物避免使用细铁丝衣架</string>
+
+    <string name="demo_merino_title">美丽奴羊毛衫</string>
+    <string name="demo_merino_subtitle" formatted="false">100% 羊毛 · 冷水手洗 · 平摊晾干</string>
+    <string name="demo_denim_title">原色赤耳牛仔裤</string>
+    <string name="demo_denim_subtitle" formatted="false">98% 棉, 2% 氨纶 · 冷水轻柔 · 悬挂晾干</string>
+    <string name="demo_linen_title">亚麻牛津纺衬衫</string>
+    <string name="demo_linen_subtitle" formatted="false">62% 亚麻, 38% 粘胶 · 40 °C 轻柔 · 阴干</string>
+    <string name="demo_silk_title">真丝修身西装</string>
+    <string name="demo_silk_subtitle" formatted="false">70% 真丝, 30% 醋酯 · 专业干洗 (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s：%2$s。%3$s</string>
+    <string name="badge_a11y_unassigned">%1$s：未指定</string>
+    <string name="badge_adjust_cd">调整%1$s图标</string>
+    <string name="badge_tap_to_assign">点击设置</string>
+    <string name="slot_source_glyph">图标</string>
+    <string name="slot_source_text">文本</string>
+    <string name="slot_source_fused">融合</string>
+    <string name="slot_source_manual">已改</string>
+    <string name="tumbler_title_format">调整%1$s图标</string>
+    <string name="tumbler_subtitle">针对磨损或折叠洗标，点击拨盘卡片以锁定准确的 ISO 护理图标。</string>
+    <string name="tumbler_clear_slot">清空槽位</string>
+    <string name="tumbler_lock_symbol">锁定图标</string>
+    <string name="tumbler_empty_title">该槽位未分配图标</string>
+    <string name="tumbler_empty_desc">若洗标省略了此项护理步骤，请清空该槽位。</string>
+    <string name="text_preview_header">文本护理标签</string>
+    <string name="text_preview_fallback">已解析洗标文本</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Lab</string>
+    <string name="scan_header_subtitle_format">%1$s · 离线洗标解码</string>
+    <string name="scan_engine_vision_bench">织物视觉工作台</string>
+    <string name="scan_engine_care_bench">洗标示例台</string>
+    <string name="scan_engine_text_decoder">文本解码器</string>
+    <string name="scan_cd_save_card">保存护理卡</string>
+    <string name="scan_btn_save_wardrobe">保存护理卡到衣橱 (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">洗标实时取景器</string>
+    <string name="scan_cd_label_preview">高对比度洗标预览</string>
+    <string name="scan_clarity_format">标签清晰度：%1$d → %2$d</string>
+    <string name="scan_text_decoder_active">文本解码器已激活</string>
+    <string name="scan_cd_clahe_on">高对比度增强已开启</string>
+    <string name="scan_cd_clahe_off">高对比度增强已关闭</string>
+    <string name="scan_cd_torch_on">闪光灯已开启</string>
+    <string name="scan_cd_torch_off">闪光灯已关闭</string>
+    <string name="scan_cd_resume_scan">恢复实时扫描</string>
+    <string name="scan_cd_freeze_frame">冻结画面</string>
+    <string name="scan_btn_demo_bench">示例台</string>
+    <string name="scan_btn_macro_camera">微距相机</string>
+    <string name="scan_btn_photo">照片</string>
+    <string name="scan_btn_tag_text">文本</string>
+    <string name="scan_verdict_caution_format">注意：%1$s</string>
+    <string name="scan_verdict_decoded_format">已解码 %1$d 个护理图标 · 点击任意卡片微调</string>
+    <string name="scan_verdict_ready">准备就绪：对准洗标、选取照片或粘贴标签文本。</string>
+    <string name="scan_pro_fiber_title">多标签与成分混纺解析</string>
+    <string name="scan_pro_fiber_summary" formatted="false">提取纤维比例（如 62% 粘胶 / 38% 亚麻）与隐藏护理警告。</string>
+    <string name="scan_fiber_section_title">纤维混纺与洗标警告 (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">扫描或粘贴含百分比的护理文本（如 80% 羊毛, 20% 锦纶）即可解析。</string>
+    <string name="scan_paste_dialog_title">解码洗标文本</string>
+    <string name="scan_paste_field_label">粘贴洗标上的文字</string>
+    <string name="scan_paste_btn_decode">解码</string>
+    <string name="scan_save_dialog_title">保存护理卡</string>
+    <string name="scan_save_default_category">毛衣</string>
+    <string name="scan_save_field_name">衣物名称</string>
+    <string name="scan_save_field_category">分类（上衣、针织、外套）</string>
+    <string name="scan_save_pin_delicate">将娇贵提醒置顶至桌面小组件</string>
+    <string name="scan_save_btn_save">保存卡片</string>
+    <string name="scan_err_decode_image">无法解码所选的洗标图片。</string>
+    <string name="scan_err_read_pixels">无法读取所选图片的像素。</string>
+    <string name="scan_err_image_too_large">图片过大，无法分析。</string>
+    <string name="scan_err_analyze_image">无法分析所选图片。</string>
+    <string name="scan_banner_decoded_cues">已从文本解码 %1$d 条护理信息。</string>
+    <string name="scan_banner_saved_card">已将“%1$s”保存到数字衣橱。</string>
+    <string name="scan_banner_free_limit">已达免费版上限（15 张）。请在设置中升级 Pro 解锁无限卡片。</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">去渍与图标实验室</string>
+    <string name="stain_subtitle">污渍 × 面料化学处理方案与 ISO 3758 参考</string>
+    <string name="stain_tab_triage">去渍 SOS</string>
+    <string name="stain_tab_glossary">图标词典</string>
+    <string name="stain_glossary_empty_format">没有与“%1$s”匹配的图标或面料。</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">浸泡 %1$d 分钟</string>
+    <string name="stain_btn_active_notif">通知栏计时中</string>
+    <string name="stain_btn_pin_alert">固定步骤提醒</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · 最高 %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. 污渍类型</string>
+    <string name="stain_selector_fabric_heading">2. 面料类型</string>
+    <string name="stain_silk_warning">娇贵真丝 + 油/色素警告：居家处理前建议先咨询专业干洗店。</string>
+    <string name="stain_pro_complex_title">复杂污渍与古董衣物顾问</string>
+    <string name="stain_pro_complex_summary">多重污渍冲突、混纺面料、脆弱饰边与可选个人 Gemini AI。</string>
+    <string name="stain_complex_title">复杂与古董衣物顾问 (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">单一污渍</string>
+    <string name="stain_complex_blend_format">混纺：%1$s</string>
+    <string name="stain_complex_no_second_fiber">无第二种纤维</string>
+    <string name="stain_complex_btn_run">生成离线化学处理方案</string>
+    <string name="stain_complex_asking_gemini">正在询问 Gemini...</string>
+    <string name="stain_complex_btn_ask_gemini">询问个人 Gemini</string>
+    <string name="stain_glossary_search_label">搜索图标、°C 或面料</string>
+    <string name="stain_err_gemini_format">无法连接 Gemini：%1$s</string>
+    <string name="stain_err_request_failed">请求失败</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">数字衣橱</string>
+    <string name="wardrobe_subtitle_pro">%1$d 张卡片 · Pro 无限</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d 免费卡片</string>
+    <string name="wardrobe_tab_closet">衣橱卡片</string>
+    <string name="wardrobe_tab_load_check">混洗检测</string>
+    <string name="wardrobe_delete_title">移除衣物？</string>
+    <string name="wardrobe_delete_body">确定从数字衣橱中移除“%1$s”？</string>
+    <string name="wardrobe_filter_empty">没有衣物符合当前的搜索或洗涤程序筛选条件。</string>
+    <string name="wardrobe_pro_export_title">无限衣橱 + 导出</string>
+    <string name="wardrobe_pro_export_summary">解锁无限护理卡片、换季收纳清单与 Markdown 护理单。</string>
+    <string name="wardrobe_empty_title">暂未保存任何衣物</string>
+    <string name="wardrobe_empty_subtitle">可在此保存解码后的洗标，或加载 4 件示例衣物体验混洗检测。</string>
+    <string name="wardrobe_btn_scan_tag">扫描洗标</string>
+    <string name="wardrobe_btn_load_samples">加载 4 个示例</string>
+    <string name="wardrobe_search_label">搜索衣物或纤维</string>
+    <string name="wardrobe_btn_export_backup">导出备份</string>
+    <string name="wardrobe_btn_import_backup">导入备份</string>
+    <string name="wardrobe_btn_care_sheet">护理清单</string>
+    <string name="wardrobe_cd_unpin_format">从桌面小组件取消置顶 %1$s</string>
+    <string name="wardrobe_cd_pin_format">将 %1$s 置顶至桌面小组件</string>
+    <string name="wardrobe_cd_remove_format">移除 %1$s</string>
+    <string name="wardrobe_no_symbols">尚未解码护理图标</string>
+    <string name="wardrobe_seasonal_checklist_format">换季收纳清单 (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">智能混洗兼容性检测</string>
+    <string name="wardrobe_pro_load_summary">选择 2–6 件衣物，在洗衣前提前发现羊毛缩水或染色冲突。</string>
+    <string name="wardrobe_load_select_heading">选择待洗衣物 (%1$d)</string>
+    <string name="wardrobe_btn_select_all">全选</string>
+    <string name="wardrobe_load_min_hint">请在上方至少选择 2 件衣物以检查兼容性。</string>
+    <string name="wardrobe_load_suggested_split">建议分批：</string>
+    <string name="wardrobe_btn_pin_load">将混洗摘要置顶到小组件</string>
+    <string name="wardrobe_import_title">导入备份</string>
+    <string name="wardrobe_import_field_label">粘贴备份文本</string>
+    <string name="wardrobe_banner_pinned_widget">已将洗衣计划置顶至桌面小组件。</string>
+    <string name="wardrobe_banner_removed_format">已移除“%1$s”。</string>
+    <string name="wardrobe_banner_restored_format">已恢复“%1$s”。</string>
+    <string name="wardrobe_banner_seeded">已添加 4 张示例衣物卡片。</string>
+    <string name="wardrobe_chooser_care_sheet">导出衣橱护理单</string>
+    <string name="wardrobe_chooser_backup">导出衣橱备份</string>
+    <string name="wardrobe_err_write_export">无法写入导出文件 (%1$s)。</string>
+    <string name="wardrobe_err_no_share_target">未找到可分享 %1$s 的应用。</string>
+    <string name="wardrobe_import_partial">已导入 %1$d / %2$d 张卡片（免费上限 %3$d）。</string>
+    <string name="wardrobe_import_success">成功导入 %1$d 张衣物护理卡。</string>
+    <string name="wardrobe_import_limit">已达免费上限（%1$d 张）。升级 Pro 可享无限卡片。</string>
+    <string name="wardrobe_import_empty">备份文本中未找到有效的护理卡片。</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">按月订阅</string>
+    <string name="plan_monthly_period">每月</string>
+    <string name="plan_yearly_title">按年订阅</string>
+    <string name="plan_yearly_period">每年</string>
+    <string name="plan_yearly_badge" formatted="false">省 44%</string>
+    <string name="plan_lifetime_title">终身买断</string>
+    <string name="plan_lifetime_period">一次性解锁</string>
+    <string name="plan_lifetime_badge">超值推荐</string>
+    <string name="plans_top_title">方案与 Pro 功能</string>
+    <string name="plans_hero_pro_title">织标助手 Pro 已激活</string>
+    <string name="plans_hero_free_title">织标助手免费版</string>
+    <string name="plans_hero_pro_subtitle">已解锁无限衣橱卡片、混洗兼容性检测与古董衣物去渍顾问。</string>
+    <string name="plans_hero_free_subtitle">核心扫描、去渍指南与 15 张护理卡永久免费，随时按需升级。</string>
+    <string name="plans_comparison_title">免费版 vs Pro 版对比</string>
+    <string name="plans_avail_free_pro">免费与 Pro</string>
+    <string name="plans_avail_cards">免费 15 张 · Pro 无限</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">微距相机 + 高对比度增强 + 闪光灯</string>
+    <string name="plans_feature_2">ISO 3758 图标解码与滚轮校对</string>
+    <string name="plans_feature_3">污渍 × 面料处理 + 浸泡定时提醒</string>
+    <string name="plans_feature_4">桌面小组件与系统分享接收</string>
+    <string name="plans_feature_5">数字衣橱护理卡片</string>
+    <string name="plans_feature_6">多语言成分混纺与警告解析</string>
+    <string name="plans_feature_7">智能混洗检测与自动分组</string>
+    <string name="plans_feature_8">换季收纳清单与 Markdown 护理单</string>
+    <string name="plans_feature_9">复杂污渍与古董饰边顾问</string>
+    <string name="plans_choose_title">选择您的方案</string>
+    <string name="plans_switch_preview">切换预览方案 (%1$s)</string>
+    <string name="plans_unlock_pro">解锁织标助手 Pro (%1$s)</string>
+    <string name="plans_btn_restore">恢复购买</string>
+    <string name="plans_btn_manage">管理订阅</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">邮箱与密码</string>
+    <string name="auth_method_local">本地配置</string>
+    <string name="auth_hero_cloud_title">可选云端备份</string>
+    <string name="auth_hero_offline_title">离线优先隐私</string>
+    <string name="auth_hero_cloud_subtitle">跨设备备份护理卡与偏好设置。核心扫描无需登录即可使用。</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">开源版本：零网络权限、零追踪器、100% 本地 Room 存储。</string>
+    <string name="auth_btn_continue_offline_later">暂不登录，离线使用</string>
+    <string name="auth_top_title">账号</string>
+    <string name="auth_btn_skip">跳过</string>
+    <string name="auth_google_card_title">一键云端同步</string>
+    <string name="auth_google_desc_live">使用 Google 登录开启加密云端衣橱备份。</string>
+    <string name="auth_google_desc_preview">当前构建处于本地预览模式 — 随时可测试登录流程。</string>
+    <string name="auth_btn_continue_google">使用 Google 继续</string>
+    <string name="auth_tab_sign_in">登录</string>
+    <string name="auth_tab_create_account">创建账号</string>
+    <string name="auth_field_display_name">显示名称（可选）</string>
+    <string name="auth_field_email">电子邮箱</string>
+    <string name="auth_field_password_create">密码（至少 6 位）</string>
+    <string name="auth_field_password">密码</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_foss_card_title" formatted="false">100% 本地开源版 (FOSS)</string>
+    <string name="auth_foss_card_desc">此开源版本已完全移除网络权限和云端 SDK。请在衣橱或设置中使用 JSON 备份迁移卡片。</string>
+    <string name="auth_foss_field_label">本地衣橱名称（可选）</string>
+    <string name="auth_foss_btn_save">保存名称</string>
+    <string name="auth_foss_btn_continue">继续离线使用</string>
+    <string name="auth_reset_title">重置密码</string>
+    <string name="auth_reset_desc">输入您的账号邮箱，我们将发送密码重置链接。</string>
+    <string name="auth_reset_btn_send">发送重置链接</string>
+    <string name="auth_err_invalid_email">请输入有效的电子邮箱。</string>
+    <string name="auth_err_empty_password">请输入密码。</string>
+    <string name="auth_err_short_password">请选择至少 6 位字符的密码。</string>
+    <string name="auth_err_reset_email">请输入用于重置密码的电子邮箱。</string>
+    <string name="auth_info_reset_sent">已向 %1$s 发送密码重置链接（请检查收件箱或垃圾箱）。</string>
+    <string name="auth_err_google_failed">Google 登录未能完成。</string>
+    <string name="auth_err_auth_failed">身份验证未能完成。</string>
+    <string name="auth_err_reset_failed">无法发送密码重置邮件。</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle_format">发行渠道：%1$s</string>
+    <string name="settings_account_cloud_title">账号与云同步</string>
+    <string name="settings_account_local_title">本地离线资料</string>
+    <string name="settings_account_cloud_desc">可选择使用 Google 或邮箱登录，备份您的衣橱卡片与洗衣偏好。</string>
+    <string name="settings_account_foss_desc">开源版本：完全离线、零追踪且无网络权限。可设置本地衣橱名称。</string>
+    <string name="settings_btn_sign_in_create">登录 / 创建账号</string>
+    <string name="settings_btn_set_local_label">设置本地衣橱名称</string>
+    <string name="settings_signed_in_via">已通过 %1$s 登录</string>
+    <string name="settings_syncing">正在同步...</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_prefs_title">应用偏好</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">可选壁纸取色（Android 12+）；关闭则保持原色亚麻与靛蓝风格。</string>
+    <string name="settings_haptics_title">拨盘触觉反馈</string>
+    <string name="settings_haptics_subtitle">在修正拨盘对齐护理图标时提供清脆的机械震动。</string>
+    <string name="settings_clahe_title">高对比度标签增强</string>
+    <string name="settings_clahe_subtitle">扫描时自动增强褪色或低对比度的织物洗标。</string>
+    <string name="settings_fahrenheit_title">以华氏度 (°F) 显示温度</string>
+    <string name="settings_fahrenheit_subtitle">在 ISO 摄氏度旁同时显示美标华氏度换算。</string>
+    <string name="settings_sub_title">订阅与方案</string>
+    <string name="settings_tier_pro">织标助手 Pro</string>
+    <string name="settings_tier_free">织标助手 免费版</string>
+    <string name="settings_sub_pro_desc">无限衣橱卡片（已存 %1$d 张）、混洗检测、纤维解析与古董去渍顾问。</string>
+    <string name="settings_sub_free_desc">免费功能已激活（%1$d / 15 张卡片）。对比方案或解锁 Pro 功能。</string>
+    <string name="settings_btn_manage_plan">管理方案与功能对比</string>
+    <string name="settings_byok_title">个人 Gemini API 密钥（可选）</string>
+    <string name="settings_byok_subtitle">仅存储于本机，绝不会同步到云端备份。</string>
+    <string name="settings_byok_field_label">Gemini API 密钥</string>
+    <string name="settings_cd_hide_api_key">隐藏 API 密钥</string>
+    <string name="settings_cd_show_api_key">显示 API 密钥</string>
+    <string name="settings_byok_btn_save">本地保存</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_data_privacy_desc" formatted="false">洗标视觉识别、去渍化学与衣橱存储 100% 本地运行，无任何广告。</string>
+    <string name="settings_btn_clear_cache">清理缓存</string>
+    <string name="settings_btn_privacy_policy">隐私政策</string>
+    <string name="settings_btn_terms">服务条款</string>
+    <string name="settings_about_title">关于与社区</string>
+    <string name="settings_btn_rate_app">给应用评分</string>
+    <string name="settings_btn_share_app">分享织标助手</string>
+    <string name="settings_btn_send_feedback">发送反馈</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">开源许可</string>
+    <string name="settings_dev_title">开发者与预览</string>
+    <string name="settings_dev_cd_collapse">收起开发者与预览</string>
+    <string name="settings_dev_cd_expand">展开开发者与预览</string>
+    <string name="settings_dev_pro_active">Pro 预览已开启</string>
+    <string name="settings_dev_free_active">免费版已开启</string>
+    <string name="settings_dev_subtitle">在免费版与 Pro 功能之间切换以供测试</string>
+    <string name="share_app_text">推荐织标助手 (LoomTag) — 离线洗衣护理标签扫描仪与去渍化学实验室：%1$s</string>
+    <string name="share_app_chooser">分享织标助手</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. 100% 离线开源保证：开源版 LoomTag 完全移除了 Android INTERNET 权限。相机画面、洗标、衣橱卡片及遥测数据均不会离开您的设备。</string>
+    <string name="legal_privacy_foss_p2">2. 仅本地存储：您的衣橱护理卡、去渍计时状态和偏好设置均本地保存在 Android Room 与 DataStore 中。</string>
+    <string name="legal_privacy_foss_p3">3. 零广告零追踪：LoomTag 不含任何统计 SDK、广告联盟或第三方追踪组件。</string>
+    <string name="legal_privacy_foss_p4">4. 数据掌控：随时可在设置中以 JSON 导出或导入衣橱，或清理临时缓存。</string>
+    <string name="legal_privacy_play_p1">1. 离线优先设计：洗标识别、OCR、去渍处理与衣橱存储均在本地运行，无需账号。</string>
+    <string name="legal_privacy_play_p2">2. 可选云同步：若您选择 Google 或邮箱登录，衣橱快照与显示偏好将私密保存在 LoomTag 独立数据库（loom-tag）中。</string>
+    <string name="legal_privacy_play_p3">3. 个人 Gemini 密钥：若填写个人密钥，仅保存在设备端并排除在备份之外，绝不上传至 LoomTag 云端。</string>
+    <string name="legal_privacy_play_p4">4. 账号与数据删除：您可随时通过 设置 -&gt; 删除账号 永久抹除云端备份和认证账号。</string>
+    <string name="legal_terms_p1">1. 衣物护理参考：LoomTag 解码 ISO 3758 / ASTM D5489 图标并提供化学去渍参考方案。处理娇贵、染色或古董面料前请核对原洗标并在隐蔽缝线处试洗。</string>
+    <string name="legal_terms_p2">2. 免责声明：LoomTag 按 Apache License 2.0 协议按原样提供，不对衣物磨损、串色或缩水承担责任。</string>
+    <string name="legal_terms_p3">3. 订阅与开源：核心扫描、去渍指南及 15 张卡片免费提供。Google Play 的 Pro 升级可解锁无限卡片与高级工具。</string>
+    <string name="legal_licenses_p1">• LoomTag 应用 — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android 与 tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit 文本识别与 Firebase SDK — Google Play 条款</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque 与 Figtree 字体 — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">退出登录？</string>
+    <string name="settings_logout_body">您的本地衣橱卡片和设置仍安全保留在本机。云端同步将暂停，直至您重新登录。</string>
+    <string name="settings_delete_title_step1">删除云端账号？</string>
+    <string name="settings_delete_title_step2">确认永久删除</string>
+    <string name="settings_delete_body_step1">这将永久删除您的云端账号（%1$s）并清除所有同步的云端衣橱备份和偏好。卸载前本地卡片仍保留。</string>
+    <string name="settings_delete_body_step2">最终确认：云端账号与同步备份一经删除将无法恢复。</string>
+    <string name="settings_deleting">正在删除...</string>
+    <string name="settings_delete_forever">永久删除</string>
+    <string name="settings_reauth_title">验证您的登录</string>
+    <string name="settings_reauth_body">为保障安全，删除云端备份与账号前请先验证您的 %1$s 登录。</string>
+    <string name="settings_reauth_current_password">当前密码</string>
+    <string name="settings_cd_hide_password">隐藏密码</string>
+    <string name="settings_cd_show_password">显示密码</string>
+    <string name="settings_reauth_verify_google">通过 Google 验证</string>
+    <string name="settings_reauth_verify_delete">验证并删除</string>
+    <string name="settings_clear_cache_title">清理导出缓存？</string>
+    <string name="settings_clear_cache_body">移除缓存中的临时导出文件。已保存的数字衣橱和设置不受影响。</string>
+    <string name="settings_import_title">导入衣橱备份</string>
+    <string name="settings_import_field_label">粘贴导出的 JSON 备份</string>
+    <string name="settings_banner_synced_restored">已同步 %1$d 张卡片，并从云端恢复 %2$d 张。</string>
+    <string name="settings_banner_backup_updated">云端备份已更新（%1$d 张卡片）。</string>
+    <string name="settings_banner_signed_out">已退出登录。本地衣橱安全保存在此设备上。</string>
+    <string name="settings_banner_reauth_failed">登录验证失败。</string>
+    <string name="settings_chooser_export_backup">导出织标助手衣橱备份</string>
+    <string name="settings_banner_backup_write_failed">无法写入备份文件。</string>
+    <string name="settings_banner_no_share_app">备份已写入缓存，但未找到可用的分享应用。</string>
+    <string name="settings_banner_backup_shared">已打开衣橱 JSON 备份的分享面板。</string>
+    <string name="settings_banner_cache_cleared">已清理临时导出缓存（约 %1$d KB）。已保存衣橱完好无损。</string>
+    <string name="settings_banner_cache_already_clean">缓存已处于清理状态。已保存衣橱完好无损。</string>
+    <string name="settings_banner_account_deleted">账号与云端备份已永久删除，已恢复离线模式。</string>
+    <string name="settings_banner_byok_removed">已从此设备移除个人 Gemini 密钥。</string>
+    <string name="settings_banner_byok_saved">已在此设备上保存个人 Gemini 密钥。</string>
+</resources>

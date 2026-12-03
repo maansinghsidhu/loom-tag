@@ -33,11 +33,13 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareSeverity
 import io.appfactory.loomtag.domain.care.CareSymbol
@@ -73,12 +75,8 @@ fun StitchedCareBadge(
         } else {
             palette.accent.copy(alpha = 0.48f)
         }
-    val a11yText =
-        if (symbol != null) {
-            "${category.label}: ${symbol.accessibilityLabel}. ${symbol.description}"
-        } else {
-            "${category.label}: Not assigned"
-        }
+    val categoryLabel = stringResource(category.labelRes)
+    val a11yText = badgeA11yDescription(categoryLabel, symbol)
 
     Surface(
         color = palette.background,
@@ -94,7 +92,7 @@ fun StitchedCareBadge(
             .clip(RoundedCornerShape(14.dp))
             .clickable(
                 role = Role.Button,
-                onClickLabel = "Adjust ${category.label} symbol",
+                onClickLabel = stringResource(R.string.badge_adjust_cd, categoryLabel),
                 onClick = onClick,
             )
             .semantics(mergeDescendants = true) { contentDescription = a11yText },
@@ -130,6 +128,18 @@ fun StitchedCareBadge(
     }
 }
 
+@Composable
+private fun badgeA11yDescription(categoryLabel: String, symbol: CareSymbol?): String = if (symbol != null) {
+    stringResource(
+        R.string.badge_a11y_assigned,
+        categoryLabel,
+        symbol.localizedAccessibilityLabel(),
+        symbol.localizedDescription(),
+    )
+} else {
+    stringResource(R.string.badge_a11y_unassigned, categoryLabel)
+}
+
 private data class BadgePalette(val background: Color, val accent: Color, val titleText: Color, val bodyText: Color)
 
 @Composable
@@ -143,7 +153,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = category.label.uppercase(),
+                text = stringResource(category.labelRes).uppercase(),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.accent,
                 maxLines = 1,
@@ -170,7 +180,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = symbol?.title ?: "Tap to assign",
+                    text = symbol?.localizedTitle() ?: stringResource(R.string.badge_tap_to_assign),
                     style = MaterialTheme.typography.titleSmall,
                     color = palette.titleText,
                     maxLines = maxTextLines,
@@ -178,7 +188,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
                 )
                 if (symbol != null) {
                     Text(
-                        text = symbol.description,
+                        text = symbol.localizedDescription(),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.bodyText,
                         maxLines = maxTextLines,
@@ -190,12 +200,15 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
     }
 }
 
-private fun SlotSource.displayTag(): String = when (this) {
-    SlotSource.GLYPH -> "Icon"
-    SlotSource.TEXT -> "Text"
-    SlotSource.FUSED -> "Matched"
-    SlotSource.MANUAL -> "Edited"
-}
+@Composable
+private fun SlotSource.displayTag(): String = stringResource(
+    when (this) {
+        SlotSource.GLYPH -> R.string.slot_source_glyph
+        SlotSource.TEXT -> R.string.slot_source_text
+        SlotSource.FUSED -> R.string.slot_source_fused
+        SlotSource.MANUAL -> R.string.slot_source_manual
+    },
+)
 
 @Composable
 private fun resolveBadgePalette(

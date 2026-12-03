@@ -76,6 +76,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -86,6 +87,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareTag
 import io.appfactory.loomtag.domain.wardrobe.DemoCareBenchCatalog
@@ -98,6 +100,8 @@ import io.appfactory.loomtag.ui.components.ProPreviewBanner
 import io.appfactory.loomtag.ui.components.StitchedCareBadge
 import io.appfactory.loomtag.ui.components.TumblerCorrectionSheet
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
+import io.appfactory.loomtag.ui.components.localizedDisplay
+import io.appfactory.loomtag.ui.components.localizedTitle
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
 import kotlinx.coroutines.delay
@@ -179,12 +183,16 @@ private fun ScanScreenContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
+                val engineLabel = state.ocrEngineNameRes?.let { stringResource(it) } ?: state.ocrEngineName
                 WovenTwillHeader(
-                    title = "LoomTag Lab",
-                    subtitle = "${state.ocrEngineName} · Offline Care Decoder",
+                    title = stringResource(R.string.scan_header_title),
+                    subtitle = stringResource(R.string.scan_header_subtitle_format, engineLabel),
                     trailing = {
                         IconButton(onClick = onOpenSave) {
-                            Icon(Icons.Outlined.BookmarkAdd, contentDescription = "Save care card")
+                            Icon(
+                                Icons.Outlined.BookmarkAdd,
+                                contentDescription = stringResource(R.string.scan_cd_save_card),
+                            )
                         }
                     },
                 )
@@ -219,7 +227,8 @@ private fun ScanScreenContent(
             item { FiberAndWarningsSection(state = state, onOpenPlans = onOpenPlans) }
             item { SaveToWardrobeButton(savedCount = state.savedCount, onClick = onOpenSave) }
         }
-        state.statusBanner?.let { banner ->
+        val resolvedBanner = state.statusBannerText?.resolve() ?: state.statusBanner
+        resolvedBanner?.let { banner ->
             Surface(
                 color = MaterialTheme.colorScheme.inverseSurface,
                 contentColor = MaterialTheme.colorScheme.inverseOnSurface,
@@ -245,7 +254,7 @@ private fun SaveToWardrobeButton(savedCount: Int, onClick: () -> Unit) {
     ) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Save Care Card to Wardrobe ($savedCount)", style = TabularBodyStyle)
+        Text(stringResource(R.string.scan_btn_save_wardrobe, savedCount), style = TabularBodyStyle)
     }
 }
 
@@ -350,7 +359,8 @@ private fun ScannerPreviewBox(
         contentAlignment = Alignment.Center,
     ) {
         when {
-            showLive ->
+            showLive -> {
+                val viewfinderDesc = stringResource(R.string.scan_cd_live_viewfinder)
                 LoomCameraPreview(
                     torchEnabled = state.torchEnabled,
                     isFrozen = state.isFrozen,
@@ -359,12 +369,13 @@ private fun ScannerPreviewBox(
                     modifier =
                     Modifier
                         .fillMaxSize()
-                        .semantics { contentDescription = "Live care-tag camera viewfinder" },
+                        .semantics { contentDescription = viewfinderDesc },
                 )
+            }
             state.previewBitmap != null ->
                 Image(
                     bitmap = state.previewBitmap.asImageBitmap(),
-                    contentDescription = "High-contrast care label preview",
+                    contentDescription = stringResource(R.string.scan_cd_label_preview),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -391,9 +402,9 @@ private fun ScannerTelemetryRow(
     ) {
         val clarityText =
             if (state.contrastAfter > 0 || state.contrastBefore > 0) {
-                "Tag clarity: ${state.contrastBefore} → ${state.contrastAfter}"
+                stringResource(R.string.scan_clarity_format, state.contrastBefore, state.contrastAfter)
             } else {
-                "Text label decoder active"
+                stringResource(R.string.scan_text_decoder_active)
             }
         Text(
             text = clarityText,
@@ -406,7 +417,9 @@ private fun ScannerTelemetryRow(
                 Icon(
                     Icons.Outlined.Contrast,
                     contentDescription =
-                    if (state.claheEnabled) "High-contrast boost on" else "High-contrast boost off",
+                    stringResource(
+                        if (state.claheEnabled) R.string.scan_cd_clahe_on else R.string.scan_cd_clahe_off,
+                    ),
                     tint =
                     if (state.claheEnabled) {
                         MaterialTheme.colorScheme.primary
@@ -419,13 +432,19 @@ private fun ScannerTelemetryRow(
                 IconToggleButton(checked = state.torchEnabled, onCheckedChange = { onToggleTorch() }) {
                     Icon(
                         if (state.torchEnabled) Icons.Outlined.FlashlightOn else Icons.Outlined.FlashlightOff,
-                        contentDescription = if (state.torchEnabled) "Camera torch on" else "Camera torch off",
+                        contentDescription =
+                        stringResource(
+                            if (state.torchEnabled) R.string.scan_cd_torch_on else R.string.scan_cd_torch_off,
+                        ),
                     )
                 }
                 IconButton(onClick = onToggleFrozen) {
                     Icon(
                         if (state.isFrozen) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
-                        contentDescription = if (state.isFrozen) "Resume live scan" else "Freeze frame",
+                        contentDescription =
+                        stringResource(
+                            if (state.isFrozen) R.string.scan_cd_resume_scan else R.string.scan_cd_freeze_frame,
+                        ),
                     )
                 }
             }
@@ -461,17 +480,17 @@ private fun ScannerActionRow(
         ) {
             Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(if (showLive) "Demo Bench" else "Macro Camera")
+            Text(stringResource(if (showLive) R.string.scan_btn_demo_bench else R.string.scan_btn_macro_camera))
         }
         OutlinedButton(onClick = onPickPhoto, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Photo")
+            Text(stringResource(R.string.scan_btn_photo))
         }
         OutlinedButton(onClick = onOpenPaste, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.EditNote, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Tag Text")
+            Text(stringResource(R.string.scan_btn_tag_text))
         }
     }
 }
@@ -483,7 +502,7 @@ private fun DemoPresetRow(activePresetId: String, onSelectPreset: (DemoCareBench
             FilterChip(
                 selected = preset.id == activePresetId,
                 onClick = { onSelectPreset(preset) },
-                label = { Text(preset.title) },
+                label = { Text(stringResource(preset.titleRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -514,9 +533,13 @@ private fun SafetyVerdictBanner(tag: CareTag) {
     val icon = if (isWarning) Icons.Outlined.WarningAmber else Icons.Outlined.CheckCircle
     val message =
         when {
-            isWarning -> "Caution: " + prohibitions.joinToString(" · ") { it.title }
-            hasDecoded -> "${tag.decodedCount} care symbol(s) decoded · Tap any tile to adjust"
-            else -> "Ready to decode: point at a care tag, pick a photo, or paste label text."
+            isWarning ->
+                stringResource(
+                    R.string.scan_verdict_caution_format,
+                    prohibitions.map { it.localizedTitle() }.joinToString(" · "),
+                )
+            hasDecoded -> stringResource(R.string.scan_verdict_decoded_format, tag.decodedCount)
+            else -> stringResource(R.string.scan_verdict_ready)
         }
     Surface(
         color = containerColor,
@@ -576,8 +599,8 @@ private fun DecodedSlotGrid(state: ScanUiState, onTapSlot: (CareCategory) -> Uni
 private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
-            featureTitle = "Multi-Tag & Fiber-Blend Parser",
-            featureSummary = "Extract fiber percentages (e.g. 62% Viscose / 38% Linen) & hidden warnings.",
+            featureTitle = stringResource(R.string.scan_pro_fiber_title),
+            featureSummary = stringResource(R.string.scan_pro_fiber_summary),
             onOpenSettings = onOpenPlans,
         )
         return
@@ -590,13 +613,13 @@ private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit)
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Fiber Blend & Tag Warnings (Pro)",
+                text = stringResource(R.string.scan_fiber_section_title),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { heading() },
             )
             if (state.currentTag.fibers.isEmpty() && state.currentTag.warnings.isEmpty()) {
                 Text(
-                    text = "Scan or paste care text with percentages (e.g. 80% Wool, 20% Nylon) to parse blend.",
+                    text = stringResource(R.string.scan_fiber_empty_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -611,7 +634,7 @@ private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit)
                             shape = MaterialTheme.shapes.extraSmall,
                         ) {
                             Text(
-                                text = share.display,
+                                text = share.localizedDisplay(),
                                 style = TabularBodyStyle,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -636,12 +659,12 @@ private fun PasteCareTextDialog(initialText: String, onDismiss: () -> Unit, onDe
     var text by rememberSaveable(initialText) { mutableStateOf(initialText.take(8_000)) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Decode Care Tag Text") },
+        title = { Text(stringResource(R.string.scan_paste_dialog_title)) },
         text = {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it.take(8_000) },
-                label = { Text("Paste printed label text") },
+                label = { Text(stringResource(R.string.scan_paste_field_label)) },
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -652,25 +675,28 @@ private fun PasteCareTextDialog(initialText: String, onDismiss: () -> Unit, onDe
                 enabled = text.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Decode")
+                Text(stringResource(R.string.scan_paste_btn_decode))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
 
 @Composable
 private fun SaveGarmentDialog(onDismiss: () -> Unit, onSave: (String, String, WashCycleTag, Boolean) -> Unit) {
+    val defaultCategory = stringResource(R.string.scan_save_default_category)
     var name by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("Sweater") }
+    var category by rememberSaveable { mutableStateOf(defaultCategory) }
     var selectedCycle by rememberSaveable { mutableStateOf(WashCycleTag.EVERYDAY_40) }
     var pinDelicate by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Save Care Card") },
+        title = { Text(stringResource(R.string.scan_save_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -679,14 +705,14 @@ private fun SaveGarmentDialog(onDismiss: () -> Unit, onSave: (String, String, Wa
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it.take(120) },
-                    label = { Text("Garment Name") },
+                    label = { Text(stringResource(R.string.scan_save_field_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = category,
                     onValueChange = { category = it.take(80) },
-                    label = { Text("Category (Top, Knit, Coat)") },
+                    label = { Text(stringResource(R.string.scan_save_field_category)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -695,7 +721,7 @@ private fun SaveGarmentDialog(onDismiss: () -> Unit, onSave: (String, String, Wa
                         FilterChip(
                             selected = tag == selectedCycle,
                             onClick = { selectedCycle = tag },
-                            label = { Text(tag.label) },
+                            label = { Text(stringResource(tag.labelRes)) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
@@ -718,7 +744,7 @@ private fun SaveGarmentDialog(onDismiss: () -> Unit, onSave: (String, String, Wa
                         modifier = Modifier.clearAndSetSemantics {},
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Pin delicate alert to Widget", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.scan_save_pin_delicate), style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
@@ -728,11 +754,13 @@ private fun SaveGarmentDialog(onDismiss: () -> Unit, onSave: (String, String, Wa
                 enabled = name.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Save Card")
+                Text(stringResource(R.string.scan_save_btn_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }

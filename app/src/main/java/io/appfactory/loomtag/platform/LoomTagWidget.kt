@@ -34,6 +34,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.MainActivity
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.stain.StainType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -66,20 +67,21 @@ class LoomTagWidget : GlanceAppWidget() {
             val prefs = container.preferencesRepository.getSync()
             val garments = container.database.garmentDao().getAllSync()
             val pinned = garments.filter { it.isPinnedDelicate }
+            val fallbackSummary = context.getString(R.string.widget_no_load_planned)
             WidgetSnapshot(
-                plannedLoadSummary = prefs.plannedLoadSummary,
+                plannedLoadSummary = prefs.plannedLoadSummary.ifBlank { fallbackSummary },
                 pinnedCount = pinned.size,
                 pinnedSampleName = pinned.firstOrNull()?.name,
             )
         } catch (e: IOException) {
             Log.w(TAG, "Unable to read widget preferences", e)
-            WidgetSnapshot("No load planned yet", 0, null)
+            WidgetSnapshot(context.getString(R.string.widget_no_load_planned), 0, null)
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Unable to read widget state", e)
-            WidgetSnapshot("No load planned yet", 0, null)
+            WidgetSnapshot(context.getString(R.string.widget_no_load_planned), 0, null)
         } catch (e: SQLiteException) {
             Log.w(TAG, "Unable to read widget database", e)
-            WidgetSnapshot("No load planned yet", 0, null)
+            WidgetSnapshot(context.getString(R.string.widget_no_load_planned), 0, null)
         }
     }
 
@@ -93,7 +95,7 @@ class LoomTagWidget : GlanceAppWidget() {
                 .cornerRadius(20.dp)
                 .padding(12.dp),
         ) {
-            WidgetHeader()
+            WidgetHeader(context)
             Spacer(modifier = GlanceModifier.height(6.dp))
             StatusCard(context = context, snapshot = snapshot)
             Spacer(modifier = GlanceModifier.height(8.dp))
@@ -102,18 +104,18 @@ class LoomTagWidget : GlanceAppWidget() {
     }
 
     @Composable
-    private fun WidgetHeader() {
+    private fun WidgetHeader(context: Context) {
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "LoomTag",
+                text = context.getString(R.string.app_name),
                 style = TextStyle(color = WidgetPalette.ink, fontSize = 14.sp, fontWeight = FontWeight.Bold),
             )
             Spacer(modifier = GlanceModifier.defaultWeight())
             Text(
-                text = "Wash Load & Stain SOS",
+                text = context.getString(R.string.widget_subtitle),
                 style =
                 TextStyle(
                     color = WidgetPalette.secondaryText,
@@ -130,9 +132,15 @@ class LoomTagWidget : GlanceAppWidget() {
         val delicatesLabel =
             if (snapshot.pinnedCount > 0) {
                 val sample = snapshot.pinnedSampleName.orEmpty()
-                "${snapshot.pinnedCount} delicate pinned · $sample"
+                context.getString(R.string.widget_delicates_pinned_format, snapshot.pinnedCount, sample)
             } else {
-                "No pinned delicates yet"
+                context.getString(R.string.widget_no_pinned_delicates)
+            }
+        val displayedSummary =
+            if (snapshot.plannedLoadSummary == "No load planned yet") {
+                context.getString(R.string.widget_no_load_planned)
+            } else {
+                snapshot.plannedLoadSummary
             }
         Column(
             modifier =
@@ -144,7 +152,7 @@ class LoomTagWidget : GlanceAppWidget() {
                 .clickable(actionStartActivity(loadIntent)),
         ) {
             Text(
-                text = snapshot.plannedLoadSummary,
+                text = displayedSummary,
                 style = TextStyle(color = WidgetPalette.ink, fontSize = 13.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
@@ -163,7 +171,7 @@ class LoomTagWidget : GlanceAppWidget() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ActionPill(
-                label = "Scan",
+                label = context.getString(R.string.widget_action_scan),
                 bg = WidgetPalette.primary,
                 fg = WidgetPalette.onAccent,
                 intent = buildLaunchIntent(context, LaunchExtras.MODE_SCAN, stainType = null),
@@ -171,7 +179,7 @@ class LoomTagWidget : GlanceAppWidget() {
             )
             Spacer(modifier = GlanceModifier.width(6.dp))
             ActionPill(
-                label = "Wine",
+                label = context.getString(R.string.widget_action_wine),
                 bg = WidgetPalette.danger,
                 fg = WidgetPalette.onAccent,
                 intent = buildLaunchIntent(context, LaunchExtras.MODE_STAIN_SOS, StainType.RED_WINE),
@@ -179,7 +187,7 @@ class LoomTagWidget : GlanceAppWidget() {
             )
             Spacer(modifier = GlanceModifier.width(6.dp))
             ActionPill(
-                label = "Grease",
+                label = context.getString(R.string.widget_action_grease),
                 bg = WidgetPalette.tile,
                 fg = WidgetPalette.ink,
                 intent = buildLaunchIntent(context, LaunchExtras.MODE_STAIN_SOS, StainType.GREASE),
@@ -187,7 +195,7 @@ class LoomTagWidget : GlanceAppWidget() {
             )
             Spacer(modifier = GlanceModifier.width(6.dp))
             ActionPill(
-                label = "Blood",
+                label = context.getString(R.string.widget_action_blood),
                 bg = WidgetPalette.tile,
                 fg = WidgetPalette.dangerText,
                 intent = buildLaunchIntent(context, LaunchExtras.MODE_STAIN_SOS, StainType.BLOOD),

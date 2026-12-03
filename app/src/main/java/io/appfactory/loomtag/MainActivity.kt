@@ -1,5 +1,6 @@
 package io.appfactory.loomtag
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.BadParcelableException
@@ -10,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import io.appfactory.loomtag.platform.AppLocaleManager
 import io.appfactory.loomtag.platform.LaunchExtras
 import io.appfactory.loomtag.ui.AppRoot
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +21,10 @@ class MainActivity : ComponentActivity() {
     private val stainTypeFlow = MutableStateFlow<String?>(null)
     private val sharedImageUriFlow = MutableStateFlow<Uri?>(null)
     private val sharedTextFlow = MutableStateFlow<String?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {

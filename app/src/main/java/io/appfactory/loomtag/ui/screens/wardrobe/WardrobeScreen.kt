@@ -61,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -71,6 +72,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
@@ -82,6 +84,8 @@ import io.appfactory.loomtag.ui.components.CareSymbolGlyph
 import io.appfactory.loomtag.ui.components.ProPreviewBanner
 import io.appfactory.loomtag.ui.components.RinseDrumSpinner
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
+import io.appfactory.loomtag.ui.components.localizedAccessibilityLabel
+import io.appfactory.loomtag.ui.components.localizedDisplay
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
 import kotlinx.coroutines.delay
@@ -128,8 +132,8 @@ fun WardrobeScreen(
     if (cardToDelete != null) {
         AlertDialog(
             onDismissRequest = { pendingDeleteCard = null },
-            title = { Text("Remove Garment?") },
-            text = { Text("Remove \"${cardToDelete.name}\" from your Digital Wardrobe?") },
+            title = { Text(stringResource(R.string.wardrobe_delete_title)) },
+            text = { Text(stringResource(R.string.wardrobe_delete_body, cardToDelete.name)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -139,7 +143,7 @@ fun WardrobeScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Remove")
+                    Text(stringResource(R.string.action_remove))
                 }
             },
             dismissButton = {
@@ -147,7 +151,7 @@ fun WardrobeScreen(
                     onClick = { pendingDeleteCard = null },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             },
         )
@@ -211,7 +215,7 @@ private fun WardrobeScreenContent(
         }
 
         WardrobeBannerOverlay(
-            banner = state.statusBanner,
+            banner = state.statusBannerText?.resolve() ?: state.statusBanner,
             canUndo = state.lastDeletedGarment != null,
             onUndo = viewModel::undoLastDelete,
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -246,7 +250,7 @@ private fun LazyListScope.closetItems(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    text = "No garments match your current search or cycle filter.",
+                    text = stringResource(R.string.wardrobe_filter_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(16.dp),
                 )
@@ -268,8 +272,8 @@ private fun LazyListScope.closetItems(
     if (state.tier == AppTier.FREE) {
         item {
             ProPreviewBanner(
-                featureTitle = "Unlimited Closet + Export",
-                featureSummary = "Unlock unlimited care cards, seasonal checklists, and Markdown care sheets.",
+                featureTitle = stringResource(R.string.wardrobe_pro_export_title),
+                featureSummary = stringResource(R.string.wardrobe_pro_export_summary),
                 onOpenSettings = onOpenPlans,
             )
         }
@@ -302,7 +306,7 @@ private fun WardrobeBannerOverlay(
                 Text(msg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f, fill = false))
                 if (canUndo) {
                     TextButton(onClick = onUndo, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Undo", color = MaterialTheme.colorScheme.inversePrimary)
+                        Text(stringResource(R.string.action_undo), color = MaterialTheme.colorScheme.inversePrimary)
                     }
                 }
             }
@@ -314,11 +318,11 @@ private fun WardrobeBannerOverlay(
 private fun WardrobeHeaderCard(state: WardrobeUiState) {
     val limitText =
         if (state.tier == AppTier.PRO) {
-            "${state.garments.size} cards · Pro Unlimited"
+            stringResource(R.string.wardrobe_subtitle_pro, state.garments.size)
         } else {
-            "${state.garments.size} / ${WardrobeRepository.FREE_LIMIT} free cards"
+            stringResource(R.string.wardrobe_subtitle_free, state.garments.size, WardrobeRepository.FREE_LIMIT)
         }
-    WovenTwillHeader(title = "Digital Wardrobe", subtitle = limitText)
+    WovenTwillHeader(title = stringResource(R.string.wardrobe_title), subtitle = limitText)
 }
 
 @Composable
@@ -330,7 +334,7 @@ private fun WardrobeTabRow(activeTab: WardrobeTab, onSelectTab: (WardrobeTab) ->
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Closet Cards", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.wardrobe_tab_closet), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         SegmentedButton(
             selected = activeTab == WardrobeTab.LOAD_CHECK,
@@ -338,7 +342,7 @@ private fun WardrobeTabRow(activeTab: WardrobeTab, onSelectTab: (WardrobeTab) ->
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Load Checker", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.wardrobe_tab_load_check), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -358,9 +362,9 @@ private fun EmptyWardrobeCard(onSeedSample: () -> Unit, onScanTag: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(Icons.Outlined.Checkroom, contentDescription = null, modifier = Modifier.size(36.dp))
-            Text("No garments saved yet", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.wardrobe_empty_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Save decoded care labels here or load 4 sample garments to test the Load Checker.",
+                text = stringResource(R.string.wardrobe_empty_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -368,9 +372,11 @@ private fun EmptyWardrobeCard(onSeedSample: () -> Unit, onScanTag: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(onClick = onScanTag, modifier = Modifier.heightIn(min = 48.dp)) { Text("Scan Tag") }
+                Button(onClick = onScanTag, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.wardrobe_btn_scan_tag))
+                }
                 OutlinedButton(onClick = onSeedSample, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Load 4 Samples")
+                    Text(stringResource(R.string.wardrobe_btn_load_samples))
                 }
             }
         }
@@ -392,7 +398,7 @@ private fun ClosetFilterControls(
             value = state.searchQuery,
             onValueChange = onSearch,
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            label = { Text("Search garment or fiber") },
+            label = { Text(stringResource(R.string.wardrobe_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -401,7 +407,7 @@ private fun ClosetFilterControls(
                 FilterChip(
                     selected = state.selectedCycleFilter == cycle,
                     onClick = { onSelectCycle(cycle) },
-                    label = { Text(cycle.label) },
+                    label = { Text(stringResource(cycle.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -413,18 +419,18 @@ private fun ClosetFilterControls(
             OutlinedButton(onClick = onExportJson, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Export Backup")
+                Text(stringResource(R.string.wardrobe_btn_export_backup))
             }
             OutlinedButton(onClick = onOpenImport, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Import Backup")
+                Text(stringResource(R.string.wardrobe_btn_import_backup))
             }
             if (state.tier == AppTier.PRO) {
                 OutlinedButton(onClick = onExportMarkdown, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Care Sheet")
+                    Text(stringResource(R.string.wardrobe_btn_care_sheet))
                 }
             }
         }
@@ -448,47 +454,13 @@ private fun GarmentCareCardRow(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(card.name, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = "${card.categoryLabel} · ${card.cycleTag.label}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                IconButton(onClick = onTogglePin) {
-                    Icon(
-                        imageVector =
-                        if (card.isPinnedDelicate) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
-                        contentDescription =
-                        if (card.isPinnedDelicate) {
-                            "Unpin ${card.name} from widget"
-                        } else {
-                            "Pin ${card.name} to widget"
-                        },
-                        tint =
-                        if (card.isPinnedDelicate) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                }
-                IconButton(onClick = onDelete) {
-                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "Remove ${card.name}")
-                }
-            }
+            GarmentCardHeaderRow(card = card, onTogglePin = onTogglePin, onDelete = onDelete)
             val symbolSummary =
                 CareCategory.entries
                     .sortedBy { it.isoOrder }
-                    .mapNotNull { card.tag.symbol(it)?.accessibilityLabel }
+                    .mapNotNull { card.tag.symbol(it)?.localizedAccessibilityLabel() }
                     .joinToString(", ")
-                    .ifEmpty { "No care symbols decoded" }
+                    .ifEmpty { stringResource(R.string.wardrobe_no_symbols) }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = symbolSummary },
@@ -501,7 +473,7 @@ private fun GarmentCareCardRow(
             }
             if (card.tag.fibers.isNotEmpty()) {
                 Text(
-                    text = card.tag.fibers.joinToString(" · ") { it.display },
+                    text = card.tag.fibers.map { it.localizedDisplay() }.joinToString(" · "),
                     style = TabularBodyStyle,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -519,6 +491,47 @@ private fun GarmentCareCardRow(
 }
 
 @Composable
+private fun GarmentCardHeaderRow(card: GarmentCard, onTogglePin: () -> Unit, onDelete: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(card.name, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "${card.categoryLabel} · ${stringResource(card.cycleTag.labelRes)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(onClick = onTogglePin) {
+            Icon(
+                imageVector = if (card.isPinnedDelicate) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
+                contentDescription =
+                if (card.isPinnedDelicate) {
+                    stringResource(R.string.wardrobe_cd_unpin_format, card.name)
+                } else {
+                    stringResource(R.string.wardrobe_cd_pin_format, card.name)
+                },
+                tint =
+                if (card.isPinnedDelicate) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+        }
+        IconButton(onClick = onDelete) {
+            Icon(
+                Icons.Outlined.DeleteOutline,
+                contentDescription = stringResource(R.string.wardrobe_cd_remove_format, card.name),
+            )
+        }
+    }
+}
+
+@Composable
 private fun SeasonalChecklistSection(
     checkedIds: Set<String>,
     isExpanded: Boolean,
@@ -528,7 +541,10 @@ private fun SeasonalChecklistSection(
     TextButton(onClick = onToggleExpand, modifier = Modifier.heightIn(min = 48.dp)) {
         val done = checkedIds.size
         val total = SeasonalChecklistCatalog.defaults.size
-        Text("Seasonal Storage Checklist ($done/$total)", style = TabularBodyStyle)
+        Text(
+            stringResource(R.string.wardrobe_seasonal_checklist_format, done, total),
+            style = TabularBodyStyle,
+        )
     }
     if (isExpanded) {
         SeasonalChecklistCatalog.defaults.forEach { item ->
@@ -550,7 +566,7 @@ private fun SeasonalChecklistSection(
                     onCheckedChange = null,
                     modifier = Modifier.clearAndSetSemantics {},
                 )
-                Text(item.title, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(item.titleRes), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -568,8 +584,8 @@ private fun LoadCompatibilitySection(
 ) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
-            featureTitle = "Smart Laundry Load Checker",
-            featureSummary = "Select 2-6 garments to catch wool/heat shrink or bleed conflicts before washing.",
+            featureTitle = stringResource(R.string.wardrobe_pro_load_title),
+            featureSummary = stringResource(R.string.wardrobe_pro_load_summary),
             onOpenSettings = onOpenPlans,
         )
         return
@@ -581,17 +597,17 @@ private fun LoadCompatibilitySection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Select garments in pile (${state.selectedForLoadIds.size})",
+                text = stringResource(R.string.wardrobe_load_select_heading, state.selectedForLoadIds.size),
                 style = TabularBodyStyle,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = onSelectPile, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Select All")
+                    Text(stringResource(R.string.wardrobe_btn_select_all))
                 }
                 if (state.selectedForLoadIds.isNotEmpty()) {
                     TextButton(onClick = onClearPile, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Clear")
+                        Text(stringResource(R.string.action_clear))
                     }
                 }
             }
@@ -605,7 +621,7 @@ private fun LoadCompatibilitySection(
         }
         if (state.selectedForLoadIds.size < 2) {
             Text(
-                text = "Select at least 2 garments above to check compatibility.",
+                text = stringResource(R.string.wardrobe_load_min_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -649,7 +665,7 @@ private fun LoadGarmentSelectionRow(card: GarmentCard, checked: Boolean, onToggl
             Spacer(Modifier.width(8.dp))
             Column {
                 Text(card.name, style = MaterialTheme.typography.titleSmall)
-                Text(card.cycleTag.label, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(card.cycleTag.labelRes), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -679,7 +695,10 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
                 )
             }
             if (report.recommendedSubLoads.isNotEmpty()) {
-                Text("Suggested Split:", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.wardrobe_load_suggested_split),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 report.recommendedSubLoads.forEach { group ->
                     Text(
                         text = "${group.label} (${group.recommendedCycle}): ${group.garmentNames.joinToString()}",
@@ -692,7 +711,7 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = containerText),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Pin Load Summary to Widget")
+                Text(stringResource(R.string.wardrobe_btn_pin_load))
             }
         }
     }
@@ -703,13 +722,13 @@ private fun ImportBackupDialog(onDismiss: () -> Unit, onImport: (String) -> Unit
     var raw by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import Backup") },
+        title = { Text(stringResource(R.string.wardrobe_import_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = raw,
                     onValueChange = { raw = it.take(MAX_IMPORT_DIALOG_CHARS) },
-                    label = { Text("Paste backup text") },
+                    label = { Text(stringResource(R.string.wardrobe_import_field_label)) },
                     minLines = 4,
                     maxLines = 12,
                     modifier = Modifier.fillMaxWidth(),
@@ -722,11 +741,13 @@ private fun ImportBackupDialog(onDismiss: () -> Unit, onImport: (String) -> Unit
                 enabled = raw.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Import")
+                Text(stringResource(R.string.action_import))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancel") }
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }

@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">룸태그</string>
+    <string name="widget_description">세탁 코스 확인 및 얼룩 응급처치 빠른 실행</string>
+    <string name="shortcut_scan_short">라벨 스캔</string>
+    <string name="shortcut_scan_long">세탁 케어 라벨 스캔</string>
+    <string name="shortcut_stain_short">얼룩 SOS</string>
+    <string name="shortcut_stain_long">얼룩 SOS 가이드 열기</string>
+    <string name="shortcut_load_short">세탁 확인</string>
+    <string name="shortcut_load_long">함께 빨래 호환성 확인</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">스캔</string>
+    <string name="nav_stain">얼룩 SOS</string>
+    <string name="nav_wardrobe">옷장</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">확인</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_done">완료</string>
+    <string name="action_remove">삭제</string>
+    <string name="action_continue">계속</string>
+    <string name="action_clear">지우기</string>
+    <string name="action_import">가져오기</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">요금제</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">시스템 설정 따르기</string>
+    <string name="theme_light">내추럴 리넨</string>
+    <string name="theme_dark">인디고 데님</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">세탁 호환 &amp; 얼룩 SOS</string>
+    <string name="widget_no_load_planned">예정된 세탁 없음</string>
+    <string name="widget_delicates_pinned_format">섬세 의류 %1$d벌 고정됨 · %2$s</string>
+    <string name="widget_no_pinned_delicates">고정된 섬세 의류 없음</string>
+    <string name="widget_action_scan">스캔</string>
+    <string name="widget_action_wine">와인</string>
+    <string name="widget_action_grease">기름</string>
+    <string name="widget_action_blood">혈액</string>
+    <string name="notif_channel_name">얼룩 제거 타이머</string>
+    <string name="notif_channel_desc">단계별 핸즈프리 얼룩 제거 알림</string>
+    <string name="notif_action_finish">완료</string>
+    <string name="notif_action_next_step">다음 단계</string>
+    <string name="notif_step_header_format">%1$s(%2$s) · %3$d/%4$d단계</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">물세탁</string>
+    <string name="care_category_bleach">표백</string>
+    <string name="care_category_tumble_dry">기계 건조</string>
+    <string name="care_category_natural_dry">자연 건조</string>
+    <string name="care_category_iron">다림질</string>
+    <string name="care_category_dry_clean">전문 세탁</string>
+    <string name="agitation_normal">표준 코스</string>
+    <string name="agitation_permanent_press">약하게 / 합성섬유 코스</string>
+    <string name="agitation_delicate">매우 약하게 / 울 코스</string>
+    <string name="agitation_hand">손세탁 전용</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">세탁기 %1$d °C</string>
+    <string name="symbol_wash_title_gentle">세탁기 %1$d °C · 약하게</string>
+    <string name="symbol_wash_title_very_gentle">세탁기 %1$d °C · 매우 약하게</string>
+    <string name="symbol_wash_desc">물 온도 %1$d °C 이하 세탁기 사용. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">물 온도 %1$d °C 이하 세탁기 사용. %2$s. 약한 탈수 및 약한 회전.</string>
+    <string name="symbol_wash_hand_title">손세탁 전용</string>
+    <string name="symbol_wash_hand_desc">40 °C 이하 미온수에서 손세탁. 비틀어 짜지 말고 가볍게 눌러 물기 제거.</string>
+    <string name="symbol_wash_no_title">물세탁 금지</string>
+    <string name="symbol_wash_no_desc">물세탁 불가. 전문 드라이클리닝 또는 부분 세탁만 가능.</string>
+    <string name="symbol_bleach_any_title">모든 표백제 사용 가능</string>
+    <string name="symbol_bleach_any_desc">필요 시 염소계 및 산소계 표백제 모두 사용할 수 있습니다.</string>
+    <string name="symbol_bleach_oxygen_title">산소계 표백제만 사용 가능 (염소계 금지)</string>
+    <string name="symbol_bleach_oxygen_desc">산소계 표백제(과산화수소/과탄산소다)만 사용. 염소계 표백제 금지.</string>
+    <string name="symbol_bleach_no_title">표백 금지</string>
+    <string name="symbol_bleach_no_desc">표백제 포함 세제를 포함한 염소계 및 산소계 표백제 사용 금지.</string>
+    <string name="symbol_tumble_high_title">기계 건조, 일반 온도</string>
+    <string name="symbol_tumble_high_desc">일반 온도(배기 최대 80 °C)로 회전식 건조 가능.</string>
+    <string name="symbol_tumble_low_title">기계 건조, 낮은 온도</string>
+    <string name="symbol_tumble_low_desc">낮은 온도/섬세 모드(최대 60 °C)로만 기계 건조 가능.</string>
+    <string name="symbol_tumble_no_title">기계 건조 금지</string>
+    <string name="symbol_tumble_no_desc">건조기 사용 시 옷이 줄어들거나 손상됩니다. 자연 건조하세요.</string>
+    <string name="symbol_dry_line_title">줄에 널어 건조</string>
+    <string name="symbol_dry_line_desc">빨랫줄이나 옷걸이에 걸어 건조하세요.</string>
+    <string name="symbol_dry_drip_title">물기 짜지 않고 걸어 건조</string>
+    <string name="symbol_dry_drip_desc">비틀어 짜거나 탈수하지 말고 젖은 상태로 걸어 말리세요.</string>
+    <string name="symbol_dry_flat_title">뉘어서 건조</string>
+    <string name="symbol_dry_flat_desc">수건 위에 평평하게 펴서 모양을 유지하며 건조 — 니트와 울에 적합.</string>
+    <string name="symbol_dry_shade_title">그늘에서 건조</string>
+    <string name="symbol_dry_shade_desc">변색과 황변을 막기 위해 직사광선을 피해 건조하세요.</string>
+    <string name="symbol_iron_high_title">높은 온도 다림질 (200 °C)</string>
+    <string name="symbol_iron_high_desc">최대 200 °C 다림질 — 면과 리넨 설정.</string>
+    <string name="symbol_iron_medium_title">중간 온도 다림질 (150 °C)</string>
+    <string name="symbol_iron_medium_desc">최대 150 °C 다림질 — 울, 폴리에스터, 실크 설정.</string>
+    <string name="symbol_iron_low_title">낮은 온도 다림질 (110 °C)</string>
+    <string name="symbol_iron_low_desc">스팀 없이 최대 110 °C 다림질 — 아크릴, 나일론, 아세테이트.</string>
+    <string name="symbol_iron_no_title">다림질 금지</string>
+    <string name="symbol_iron_no_desc">열에 의해 섬유가 녹거나 번들거릴 수 있습니다. 다림질/스팀 금지.</string>
+    <string name="symbol_dryclean_p_title">드라이클리닝 (P)</string>
+    <string name="symbol_dryclean_p_desc">퍼클로로에틸렌 또는 석유계 용제 전문 드라이클리닝.</string>
+    <string name="symbol_dryclean_f_title">드라이클리닝 (F)</string>
+    <string name="symbol_dryclean_f_desc">석유계 용제 전용 전문 드라이클리닝 — 약한 공정.</string>
+    <string name="symbol_wetclean_w_title">전문 웨트클리닝 (W)</string>
+    <string name="symbol_wetclean_w_desc">제어된 물세탁 공정 기반의 전문 세탁.</string>
+    <string name="symbol_dryclean_no_title">드라이클리닝 금지</string>
+    <string name="symbol_dryclean_no_desc">용제가 의류를 손상시킵니다 — 드라이클리닝 불가.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">면 (코튼)</string>
+    <string name="fiber_linen">마 (리넨)</string>
+    <string name="fiber_viscose">비스코스 / 레이온</string>
+    <string name="fiber_wool">모 (울)</string>
+    <string name="fiber_cashmere">캐시미어</string>
+    <string name="fiber_silk">견 (실크)</string>
+    <string name="fiber_polyester">폴리에스터</string>
+    <string name="fiber_polyamide">나일론 (폴리아미드)</string>
+    <string name="fiber_elastane">폴리우레탄 (엘라스테인)</string>
+    <string name="fiber_acrylic">아크릴</string>
+    <string name="fiber_acetate">아세테이트</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">표준 40–60 °C 세탁 (흰색 95 °C 가능, 어두운 색·데님은 30 °C).</string>
+    <string name="fabric_guide_cotton_detergent">일반 효소 세제 사용 가능; 흰옷과 견뢰도 높은 색상은 산소계 표백 가능.</string>
+    <string name="fabric_guide_cotton_dry_iron">자연 건조 또는 약·표준 건조기; 살짝 젖은 상태에서 고온(최대 200 °C) 다림질.</string>
+    <string name="fabric_guide_linen_cycle">약한 40 °C 세탁 (무염색은 60 °C); 구김 방지를 위해 세탁물 과적 금지.</string>
+    <string name="fabric_guide_linen_detergent">순한 액체 세제; 아마 섬유를 약화시키는 염소 표백제는 피하세요.</string>
+    <string name="fabric_guide_linen_dry_iron">그늘에서 널거나 뉘어 건조; 촉촉할 때 스팀 고온(200 °C) 다림질.</string>
+    <string name="fabric_guide_viscose_cycle">약한 30 °C 코스 및 약탈수; 셀룰로스 섬유는 젖으면 약해집니다.</string>
+    <string name="fabric_guide_viscose_detergent">중성 액체 세제; 염소 표백 금지 및 강한 마찰 회피.</string>
+    <string name="fabric_guide_viscose_dry_iron">건조기 금지; 젖었을 때 모양을 잡아 뉘어 말리고 안쪽에서 미지근하게 다림질.</string>
+    <string name="fabric_guide_wool_cycle">찬물 30 °C 울/섬세 코스 또는 손세탁; 급격한 온도 변화는 수축·펠트화 유발.</string>
+    <string name="fabric_guide_wool_detergent">울 전용 중성 세제만 사용 — 효소 세제 및 표백제 절대 금지.</string>
+    <string name="fabric_guide_wool_dry_iron">수건으로 눌러 물기 제거 후 뉘어 건조; 가벼운 스팀이나 젖은 천 덧대어 다림질.</string>
+    <string name="fabric_guide_cashmere_cycle">찬물 손세탁(최대 30 °C) 또는 인증된 울 코스, 비틀기 금지.</string>
+    <string name="fabric_guide_cashmere_detergent">캐시미어/울 중성 세제만 사용; 효소, 형광증백제, 섬유유연제 제외.</string>
+    <string name="fabric_guide_cashmere_dry_iron">수건에 눌러 닦고 난방기구와 떨어진 곳에 뉘어 건조; 젖은 채 걸지 마세요.</string>
+    <string name="fabric_guide_silk_cycle">찬물 손세탁(최대 30 °C) 또는 세탁망 섬세 코스; 담금 시간 5분 이내.</string>
+    <string name="fabric_guide_silk_detergent">실크 전용 중성 세제; 효소 세제, 식초 담금, 표백제 금지.</string>
+    <string name="fabric_guide_silk_dry_iron">직사광선을 피해 그늘에서 뉘어 건조; 안쪽에서 저/중온으로 가볍게 다림질.</string>
+    <string name="fabric_guide_polyester_cycle">합성섬유 / 구김 방지 30–40 °C; 구김 고착을 막기 위해 종료 즉시 꺼내세요.</string>
+    <string name="fabric_guide_polyester_detergent">표준 액체 세제; 기능성·스포츠웨어에는 섬유유연제 생략.</string>
+    <string name="fabric_guide_polyester_dry_iron">저온 건조기 또는 자연 건조; 필요 시 중/저온(최대 150 °C) 다림질.</string>
+    <string name="fabric_guide_polyamide_cycle">약한 30–40 °C 세탁; 올 뜯김 방지를 위해 세탁망 사용 권장.</string>
+    <string name="fabric_guide_polyamide_detergent">순한 액체 세제; 나일론을 누렇게 만드는 염소 표백 피하기.</string>
+    <string name="fabric_guide_polyamide_dry_iron">자연 건조 또는 저온 건조기; 스팀 없이 저온(최대 110 °C) 다림질.</string>
+    <string name="fabric_guide_elastane_cycle">찬물 30 °C 약한 세탁; 고열은 탄성 복원력을 영구적으로 손상시킵니다.</string>
+    <string name="fabric_guide_elastane_detergent">순한 중성 세제; 염소 표백제 및 섬유유연제 엄금.</string>
+    <string name="fabric_guide_elastane_dry_iron">그늘에서 자연 건조; 고열 건조기 금지 및 신축 부위 다림질 금지.</string>
+    <string name="fabric_guide_acrylic_cycle">보풀 방지를 위해 뒤집어서 30–40 °C 약세탁; 짧은 약탈수.</string>
+    <string name="fabric_guide_acrylic_detergent">순한 세제; 라벨이 허용할 때만 산소계 표백제 사용.</string>
+    <string name="fabric_guide_acrylic_dry_iron">뉘어 건조 또는 저온 건조; 고열 엄금 — 아크릴이 늘어나거나 번들거립니다.</string>
+    <string name="fabric_guide_acetate_cycle">드라이클리닝(F/P) 권장, 허용 시 비틀지 않고 찬물 손세탁.</string>
+    <string name="fabric_guide_acetate_detergent">순한 중성 세탁만; 아세톤, 알코올, 강알칼리 절대 금지.</string>
+    <string name="fabric_guide_acetate_dry_iron">건조기 절대 금지; 그늘에서 뉘어 건조 후 보호 천을 대고 저온(110 °C) 다림질.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">레드 와인</string>
+    <string name="stain_coffee_tea">커피 &amp; 차</string>
+    <string name="stain_blood">혈액</string>
+    <string name="stain_grease">기름 &amp; 오일</string>
+    <string name="stain_ink">잉크</string>
+    <string name="stain_grass">풀물</string>
+    <string name="stain_chocolate">초콜릿</string>
+    <string name="stain_makeup">화장품</string>
+    <string name="stain_sweat">땀 &amp; 데오도란트</string>
+    <string name="stain_mud">진흙</string>
+    <string name="stain_tomato">토마토 소스</string>
+
+    <string name="fabric_cotton">면 &amp; 데님</string>
+    <string name="fabric_linen">리넨 (마)</string>
+    <string name="fabric_synthetic">폴리에스터 &amp; 나일론</string>
+    <string name="fabric_viscose">비스코스 &amp; 레이온</string>
+    <string name="fabric_wool">울 &amp; 캐시미어</string>
+    <string name="fabric_silk">실크</string>
+
+    <string name="trim_vintage">빈티지 / 약한 원단</string>
+    <string name="trim_metallic">금속 장식 / 부자재</string>
+    <string name="trim_acetate">아세테이트 안감</string>
+    <string name="trim_beaded">비즈 / 스팽글</string>
+    <string name="trim_raw_indigo">생지 인디고 데님</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">일상 40°C</string>
+    <string name="cycle_whites_60">흰옷 60°C</string>
+    <string name="cycle_darks_cold">어두운 옷 찬물</string>
+    <string name="cycle_delicates">섬세 의류</string>
+    <string name="cycle_wool_hand">울 / 손세탁</string>
+    <string name="cycle_dry_clean_only">드라이 전용</string>
+
+    <string name="seasonal_clean_before_store">보관 전 물세탁 또는 드라이클리닝 완료</string>
+    <string name="seasonal_treat_stains">보이지 않는 땀·음식물 얼룩 점검 및 제거</string>
+    <string name="seasonal_dry_completely">완전 건조 (습기 제로)</string>
+    <string name="seasonal_breathable_storage">통기성 면 커버 / 삼나무 방충제와 보관</string>
+    <string name="seasonal_no_wire_hangers">니트류에는 철제 옷걸이 사용 피하기</string>
+
+    <string name="demo_merino_title">메리노 울 스웨터</string>
+    <string name="demo_merino_subtitle" formatted="false">울 100% · 찬물 손세탁 · 뉘어 건조</string>
+    <string name="demo_denim_title">생지 셀비지 데님</string>
+    <string name="demo_denim_subtitle" formatted="false">면 98%, 엘라스테인 2% · 찬물 약세탁 · 걸어 건조</string>
+    <string name="demo_linen_title">리넨 옥스퍼드 셔츠</string>
+    <string name="demo_linen_subtitle" formatted="false">마 62%, 비스코스 38% · 40 °C 약세탁 · 그늘 건조</string>
+    <string name="demo_silk_title">실크 테일러드 블레이저</string>
+    <string name="demo_silk_subtitle" formatted="false">실크 70%, 아세테이트 30% · 드라이클리닝 (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: 지정 안 됨</string>
+    <string name="badge_adjust_cd">%1$s 기호 조정</string>
+    <string name="badge_tap_to_assign">탭하여 지정</string>
+    <string name="slot_source_glyph">아이콘</string>
+    <string name="slot_source_text">텍스트</string>
+    <string name="slot_source_fused">일치</string>
+    <string name="slot_source_manual">수정됨</string>
+    <string name="tumbler_title_format">%1$s 기호 조정</string>
+    <string name="tumbler_subtitle">낡거나 접힌 라벨에 맞춰 정확한 ISO 기호를 다이얼 타일에서 선택하세요.</string>
+    <string name="tumbler_clear_slot">슬롯 비우기</string>
+    <string name="tumbler_lock_symbol">기호 확정</string>
+    <string name="tumbler_empty_title">할당된 기호 없음</string>
+    <string name="tumbler_empty_desc">의류 라벨에 이 항목이 없다면 슬롯을 비워두세요.</string>
+    <string name="text_preview_header">텍스트 케어 라벨</string>
+    <string name="text_preview_fallback">케어 라벨 텍스트 해독됨</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Lab</string>
+    <string name="scan_header_subtitle_format">%1$s · 오프라인 케어 디코더</string>
+    <string name="scan_engine_vision_bench">택타일 비전 벤치</string>
+    <string name="scan_engine_care_bench">케어 라벨 벤치</string>
+    <string name="scan_engine_text_decoder">텍스트 디코더</string>
+    <string name="scan_cd_save_card">케어 카드 저장</string>
+    <string name="scan_btn_save_wardrobe">옷장에 카드 저장 (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">실시간 케어 라벨 카메라 뷰파인더</string>
+    <string name="scan_cd_label_preview">고대비 케어 라벨 미리보기</string>
+    <string name="scan_clarity_format">선명도: %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">텍스트 라벨 디코더 활성</string>
+    <string name="scan_cd_clahe_on">고대비 보정 켜짐</string>
+    <string name="scan_cd_clahe_off">고대비 보정 꺼짐</string>
+    <string name="scan_cd_torch_on">손전등 켜짐</string>
+    <string name="scan_cd_torch_off">손전등 꺼짐</string>
+    <string name="scan_cd_resume_scan">실시간 스캔 재개</string>
+    <string name="scan_cd_freeze_frame">화면 정지</string>
+    <string name="scan_btn_demo_bench">데모 벤치</string>
+    <string name="scan_btn_macro_camera">매크로 카메라</string>
+    <string name="scan_btn_photo">사진</string>
+    <string name="scan_btn_tag_text">텍스트</string>
+    <string name="scan_verdict_caution_format">주의: %1$s</string>
+    <string name="scan_verdict_decoded_format">기호 %1$d개 해독됨 · 타일을 탭해 조정</string>
+    <string name="scan_verdict_ready">준비 완료: 케어 라벨을 비추거나 사진·텍스트를 불러오세요.</string>
+    <string name="scan_pro_fiber_title">혼용률 &amp; 주의 문구 분석기</string>
+    <string name="scan_pro_fiber_summary" formatted="false">섬유 비율(예: 비스코스 62% / 리넨 38%) 및 숨겨진 주의 문구를 추출합니다.</string>
+    <string name="scan_fiber_section_title">섬유 혼용률 &amp; 주의사항 (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">혼용률 텍스트(예: 울 80%, 나일론 20%)를 스캔하거나 붙여넣으세요.</string>
+    <string name="scan_paste_dialog_title">케어 라벨 텍스트 해독</string>
+    <string name="scan_paste_field_label">인쇄된 라벨 문구 붙여넣기</string>
+    <string name="scan_paste_btn_decode">해독하기</string>
+    <string name="scan_save_dialog_title">케어 카드 저장</string>
+    <string name="scan_save_default_category">스웨터</string>
+    <string name="scan_save_field_name">의류 이름</string>
+    <string name="scan_save_field_category">카테고리 (상의, 니트, 코트)</string>
+    <string name="scan_save_pin_delicate">섬세 주의 알림을 위젯에 고정</string>
+    <string name="scan_save_btn_save">카드 저장</string>
+    <string name="scan_err_decode_image">선택한 라벨 이미지를 해독할 수 없습니다.</string>
+    <string name="scan_err_read_pixels">선택한 이미지의 픽셀을 읽을 수 없습니다.</string>
+    <string name="scan_err_image_too_large">이미지가 너무 커서 분석할 수 없습니다.</string>
+    <string name="scan_err_analyze_image">선택한 이미지를 분석할 수 없습니다.</string>
+    <string name="scan_banner_decoded_cues">텍스트에서 케어 단서 %1$d개를 해독했습니다.</string>
+    <string name="scan_banner_saved_card">\"%1$s\" 카드를 디지털 옷장에 저장했습니다.</string>
+    <string name="scan_banner_free_limit">무료 한도(15장)에 도달했습니다. 무제한 사용은 설정에서 Pro로 업그레이드하세요.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">얼룩 &amp; 기호 연구소</string>
+    <string name="stain_subtitle">얼룩 × 소재 화학 응급처치 &amp; ISO 3758 사전</string>
+    <string name="stain_tab_triage">얼룩 SOS</string>
+    <string name="stain_tab_glossary">기호 사전</string>
+    <string name="stain_glossary_empty_format">\"%1$s\"에 해당하는 기호나 소재가 없습니다.</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$d분 담금</string>
+    <string name="stain_btn_active_notif">알림에서 진행 중</string>
+    <string name="stain_btn_pin_alert">단계 알림 고정</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · 최대 %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. 얼룩 종류</string>
+    <string name="stain_selector_fabric_heading">2. 원단 종류</string>
+    <string name="stain_silk_warning">섬세한 실크 + 기름/염료 경고: 자가 처치 전 드라이클리닝 전문점 문의를 권장합니다.</string>
+    <string name="stain_pro_complex_title">복합 얼룩 &amp; 빈티지 어드바이저</string>
+    <string name="stain_pro_complex_summary">다중 얼룩 충돌, 혼방 섬유, 약한 장식 및 선택적 개인 Gemini AI.</string>
+    <string name="stain_complex_title">복합 &amp; 빈티지 어드바이저 (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">단일 얼룩</string>
+    <string name="stain_complex_blend_format">혼방: %1$s</string>
+    <string name="stain_complex_no_second_fiber">제2섬유 없음</string>
+    <string name="stain_complex_btn_run">오프라인 화학 플랜 실행</string>
+    <string name="stain_complex_asking_gemini">Gemini에 문의 중...</string>
+    <string name="stain_complex_btn_ask_gemini">개인 Gemini에게 묻기</string>
+    <string name="stain_glossary_search_label">기호, °C 또는 소재 검색</string>
+    <string name="stain_err_gemini_format">Gemini에 연결할 수 없음: %1$s</string>
+    <string name="stain_err_request_failed">요청 실패</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">디지털 옷장</string>
+    <string name="wardrobe_subtitle_pro">%1$d벌 · Pro 무제한</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d 무료 카드</string>
+    <string name="wardrobe_tab_closet">옷장 카드</string>
+    <string name="wardrobe_tab_load_check">빨래 호환</string>
+    <string name="wardrobe_delete_title">의류를 삭제할까요?</string>
+    <string name="wardrobe_delete_body">디지털 옷장에서 \"%1$s\"을(를) 삭제할까요?</string>
+    <string name="wardrobe_filter_empty">검색어나 세탁 코스 필터와 일치하는 옷이 없습니다.</string>
+    <string name="wardrobe_pro_export_title">무제한 옷장 + 내보내기</string>
+    <string name="wardrobe_pro_export_summary">무제한 케어 카드, 계절별 체크리스트, Markdown 관리 시트를 잠금 해제하세요.</string>
+    <string name="wardrobe_empty_title">저장된 의류가 아직 없습니다</string>
+    <string name="wardrobe_empty_subtitle">해독된 라벨을 저장하거나 샘플 4벌을 불러와 호환성 검사를 테스트하세요.</string>
+    <string name="wardrobe_btn_scan_tag">라벨 스캔</string>
+    <string name="wardrobe_btn_load_samples">샘플 4벌 불러오기</string>
+    <string name="wardrobe_search_label">의류 또는 섬유 검색</string>
+    <string name="wardrobe_btn_export_backup">백업 내보내기</string>
+    <string name="wardrobe_btn_import_backup">백업 가져오기</string>
+    <string name="wardrobe_btn_care_sheet">케어 시트</string>
+    <string name="wardrobe_cd_unpin_format">%1$s 위젯 고정 해제</string>
+    <string name="wardrobe_cd_pin_format">%1$s 위젯에 고정</string>
+    <string name="wardrobe_cd_remove_format">%1$s 삭제</string>
+    <string name="wardrobe_no_symbols">해독된 기호 없음</string>
+    <string name="wardrobe_seasonal_checklist_format">계절 보관 체크리스트 (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">스마트 세탁 호환성 검사</string>
+    <string name="wardrobe_pro_load_summary">2–6벌을 선택해 세탁 전 울 수축, 고열 손상, 이염 충돌을 미리 잡으세요.</string>
+    <string name="wardrobe_load_select_heading">세탁물 선택 (%1$d)</string>
+    <string name="wardrobe_btn_select_all">전체 선택</string>
+    <string name="wardrobe_load_min_hint">호환성을 확인하려면 위에서 2벌 이상 선택하세요.</string>
+    <string name="wardrobe_load_suggested_split">권장 분리 세탁:</string>
+    <string name="wardrobe_btn_pin_load">세탁 요약을 위젯에 고정</string>
+    <string name="wardrobe_import_title">백업 가져오기</string>
+    <string name="wardrobe_import_field_label">백업 텍스트 붙여넣기</string>
+    <string name="wardrobe_banner_pinned_widget">세탁 계획을 홈 위젯에 고정했습니다.</string>
+    <string name="wardrobe_banner_removed_format">\"%1$s\" 삭제됨.</string>
+    <string name="wardrobe_banner_restored_format">\"%1$s\" 복원됨.</string>
+    <string name="wardrobe_banner_seeded">샘플 의류 카드 4장을 추가했습니다.</string>
+    <string name="wardrobe_chooser_care_sheet">옷장 케어 시트 내보내기</string>
+    <string name="wardrobe_chooser_backup">옷장 백업 내보내기</string>
+    <string name="wardrobe_err_write_export">내보내기 파일을 쓸 수 없습니다 (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">%1$s을(를) 공유할 호환 앱이 없습니다.</string>
+    <string name="wardrobe_import_partial">%2$d장 중 %1$d장 가져옴 (무료 한도 %3$d장).</string>
+    <string name="wardrobe_import_success">케어 카드 %1$d장을 가져왔습니다.</string>
+    <string name="wardrobe_import_limit">무료 한도(%1$d장)에 도달했습니다. 무제한 사용은 Pro를 해제하세요.</string>
+    <string name="wardrobe_import_empty">백업 텍스트에서 유효한 카드를 찾지 못했습니다.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_period">매월</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_period">매년</string>
+    <string name="plan_yearly_badge" formatted="false">44% 할인</string>
+    <string name="plan_lifetime_title">평생 이용</string>
+    <string name="plan_lifetime_period">1회 결제</string>
+    <string name="plan_lifetime_badge">최고 가성비</string>
+    <string name="plans_top_title">요금제 &amp; Pro 기능</string>
+    <string name="plans_hero_pro_title">LoomTag Pro 사용 중</string>
+    <string name="plans_hero_free_title">LoomTag 무료 플랜</string>
+    <string name="plans_hero_pro_subtitle">무제한 옷장 카드, 세탁 호환성 검사 및 빈티지 얼룩 어드바이저가 잠금 해제되었습니다.</string>
+    <string name="plans_hero_free_subtitle">핵심 스캐너, 얼룩 처치법 및 옷장 카드 15장은 평생 무료입니다. 언제든 업그레이드하세요.</string>
+    <string name="plans_comparison_title">무료 vs Pro 비교</string>
+    <string name="plans_avail_free_pro">무료 &amp; Pro</string>
+    <string name="plans_avail_cards">무료 15장 · Pro 무제한</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">매크로 카메라 + 고대비 보정 + 플래시</string>
+    <string name="plans_feature_2">ISO 3758 기호 디코더 &amp; 다이얼 교정</string>
+    <string name="plans_feature_3">얼룩 × 소재 트리아지 + 타이머 알림</string>
+    <string name="plans_feature_4">홈 화면 위젯 &amp; Android 공유 지원</string>
+    <string name="plans_feature_5">디지털 옷장 케어 카드</string>
+    <string name="plans_feature_6">다국어 혼용률 &amp; 주의 문구 분석기</string>
+    <string name="plans_feature_7">스마트 세탁 호환성 검사 &amp; 분리 제안</string>
+    <string name="plans_feature_8">계절 보관 체크리스트 &amp; Markdown 시트</string>
+    <string name="plans_feature_9">복합 얼룩 &amp; 빈티지 장식 어드바이저</string>
+    <string name="plans_choose_title">요금제 선택</string>
+    <string name="plans_switch_preview">미리보기 전환 (%1$s)</string>
+    <string name="plans_unlock_pro">LoomTag Pro 잠금 해제 (%1$s)</string>
+    <string name="plans_btn_restore">구매 내역 복원</string>
+    <string name="plans_btn_manage">구독 관리</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">이메일 &amp; 비밀번호</string>
+    <string name="auth_method_local">로컬 프로필</string>
+    <string name="auth_hero_cloud_title">선택적 클라우드 백업</string>
+    <string name="auth_hero_offline_title">오프라인 우선 프라이버시</string>
+    <string name="auth_hero_cloud_subtitle">기기 간 케어 카드와 설정을 백업하세요. 기본 스캔에는 로그인이 필요 없습니다.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">오픈소스 빌드: 인터넷 접근 제로, 추적기 제로, 100% 로컬 Room 저장소.</string>
+    <string name="auth_btn_continue_offline_later">오프라인으로 계속 (나중에)</string>
+    <string name="auth_top_title">계정</string>
+    <string name="auth_btn_skip">건너뛰기</string>
+    <string name="auth_google_card_title">원탭 클라우드 동기화</string>
+    <string name="auth_google_desc_live">Google로 로그인하여 암호화된 클라우드 옷장 백업을 이용하세요.</string>
+    <string name="auth_google_desc_preview">이 빌드에서는 클라우드 서비스가 로컬 미리보기 모드로 동작합니다.</string>
+    <string name="auth_btn_continue_google">Google로 계속하기</string>
+    <string name="auth_tab_sign_in">로그인</string>
+    <string name="auth_tab_create_account">계정 만들기</string>
+    <string name="auth_field_display_name">표시 이름 (선택)</string>
+    <string name="auth_field_email">이메일 주소</string>
+    <string name="auth_field_password_create">비밀번호 (6자 이상)</string>
+    <string name="auth_field_password">비밀번호</string>
+    <string name="auth_btn_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_foss_card_title" formatted="false">100% 로컬 FOSS 에디션</string>
+    <string name="auth_foss_card_desc">이 오픈소스 에디션은 네트워크 권한과 클라우드 SDK를 완전히 제거했습니다. 기기 이동 시 JSON 백업을 이용하세요.</string>
+    <string name="auth_foss_field_label">로컬 옷장 이름 (선택)</string>
+    <string name="auth_foss_btn_save">라벨 저장</string>
+    <string name="auth_foss_btn_continue">오프라인으로 계속</string>
+    <string name="auth_reset_title">비밀번호 재설정</string>
+    <string name="auth_reset_desc">계정 이메일을 입력하면 비밀번호 재설정 링크를 보내드립니다.</string>
+    <string name="auth_reset_btn_send">재설정 링크 보내기</string>
+    <string name="auth_err_invalid_email">올바른 이메일 주소를 입력하세요.</string>
+    <string name="auth_err_empty_password">비밀번호를 입력하세요.</string>
+    <string name="auth_err_short_password">비밀번호는 6자 이상으로 입력하세요.</string>
+    <string name="auth_err_reset_email">재설정할 이메일 주소를 입력하세요.</string>
+    <string name="auth_info_reset_sent">%1$s(으)로 재설정 링크를 보냈습니다 (받은편지함 또는 스팸함 확인).</string>
+    <string name="auth_err_google_failed">Google 로그인을 완료할 수 없습니다.</string>
+    <string name="auth_err_auth_failed">인증을 완료할 수 없습니다.</string>
+    <string name="auth_err_reset_failed">비밀번호 재설정 이메일을 보낼 수 없습니다.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">설정</string>
+    <string name="settings_subtitle_format">배포 채널: %1$s</string>
+    <string name="settings_account_cloud_title">계정 &amp; 클라우드 동기화</string>
+    <string name="settings_account_local_title">로컬 오프라인 프로필</string>
+    <string name="settings_account_cloud_desc">선택적으로 Google 또는 이메일로 로그인해 옷장 카드와 설정을 백업하세요.</string>
+    <string name="settings_account_foss_desc">오픈소스 빌드: 추적기나 네트워크 접근 없는 완전 오프라인입니다. 선택적 로컬 라벨 설정 가능.</string>
+    <string name="settings_btn_sign_in_create">로그인 / 계정 만들기</string>
+    <string name="settings_btn_set_local_label">로컬 옷장 이름 설정</string>
+    <string name="settings_signed_in_via">%1$s(으)로 로그인됨</string>
+    <string name="settings_syncing">동기화 중...</string>
+    <string name="settings_btn_sync_now">지금 동기화</string>
+    <string name="settings_btn_log_out">로그아웃</string>
+    <string name="settings_btn_delete_account">계정 삭제</string>
+    <string name="settings_prefs_title">앱 환경설정</string>
+    <string name="settings_dynamic_color_title">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_subtitle">배경화면 색상 적용(Android 12+); 끄면 리넨 &amp; 인디고 데님 테마를 유지합니다.</string>
+    <string name="settings_haptics_title">다이얼 클릭 햅틱</string>
+    <string name="settings_haptics_subtitle">교정 다이얼에서 세탁 기호를 맞출 때 선명한 기계식 진동을 제공합니다.</string>
+    <string name="settings_clahe_title">고대비 라벨 보정</string>
+    <string name="settings_clahe_subtitle">스캔 시 빛바래거나 대비가 낮은 직물 라벨을 자동으로 선명하게 보정합니다.</string>
+    <string name="settings_fahrenheit_title">화씨(°F) 온도 함께 표시</string>
+    <string name="settings_fahrenheit_subtitle">ISO 섭씨 제한과 함께 미국 화씨(°F) 환산 온도를 표시합니다.</string>
+    <string name="settings_sub_title">구독 &amp; 요금제</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag 무료</string>
+    <string name="settings_sub_pro_desc">무제한 옷장 카드(%1$d장 저장됨), 세탁 호환 검사, 섬유 파서, 빈티지 얼룩 어드바이저.</string>
+    <string name="settings_sub_free_desc">무료 도구 활성 (%1$d / 15장). 요금제를 비교하거나 Pro 기능을 잠금 해제하세요.</string>
+    <string name="settings_btn_manage_plan">요금제 관리 &amp; 기능 비교</string>
+    <string name="settings_byok_title">개인 Gemini API 키 (선택)</string>
+    <string name="settings_byok_subtitle">이 기기에만 저장되며 클라우드 백업에 동기화되지 않습니다.</string>
+    <string name="settings_byok_field_label">Gemini API 키</string>
+    <string name="settings_cd_hide_api_key">API 키 숨기기</string>
+    <string name="settings_cd_show_api_key">API 키 보기</string>
+    <string name="settings_byok_btn_save">기기에 저장</string>
+    <string name="settings_data_privacy_title">데이터 &amp; 개인정보</string>
+    <string name="settings_data_privacy_desc" formatted="false">세탁 기호 인식, 얼룩 화학, 옷장 저장소는 광고 없이 100% 기기 내에서 실행됩니다.</string>
+    <string name="settings_btn_clear_cache">캐시 비우기</string>
+    <string name="settings_btn_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_btn_terms">이용약관</string>
+    <string name="settings_about_title">정보 &amp; 커뮤니티</string>
+    <string name="settings_btn_rate_app">앱 평가</string>
+    <string name="settings_btn_share_app">룸태그 공유</string>
+    <string name="settings_btn_send_feedback">피드백 보내기</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">라이선스</string>
+    <string name="settings_dev_title">개발자 &amp; 미리보기</string>
+    <string name="settings_dev_cd_collapse">개발자 &amp; 미리보기 접기</string>
+    <string name="settings_dev_cd_expand">개발자 &amp; 미리보기 펼치기</string>
+    <string name="settings_dev_pro_active">Pro 미리보기 활성</string>
+    <string name="settings_dev_free_active">무료 등급 활성</string>
+    <string name="settings_dev_subtitle">테스트를 위해 무료와 Pro 기능을 전환합니다</string>
+    <string name="share_app_text">LoomTag(룸태그) — 오프라인 세탁 라벨 스캐너 &amp; 얼룩 화학 연구소: %1$s</string>
+    <string name="share_app_chooser">LoomTag 공유</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">개인정보 처리방침</string>
+    <string name="legal_terms_title">이용약관</string>
+    <string name="legal_licenses_title">오픈소스 라이선스</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. 100% 오프라인 FOSS 보장: 오픈소스 LoomTag 빌드는 Android INTERNET 권한을 완전히 제거합니다. 카메라 프레임, 케어 태그, 옷장 카드 또는 원격 측정 데이터가 기기 밖으로 전송되지 않습니다.</string>
+    <string name="legal_privacy_foss_p2">2. 로컬 저장만 지원: 옷장 케어 카드, 얼룩 타이머 상태 및 설정은 기기 내 Android Room 및 DataStore에 저장됩니다.</string>
+    <string name="legal_privacy_foss_p3">3. 광고 및 추적기 제로: LoomTag에는 분석 SDK, 광고 네트워크 또는 제3자 추적이 전혀 없습니다.</string>
+    <string name="legal_privacy_foss_p4">4. 데이터 제어: 설정에서 언제든지 옷장을 JSON으로 내보내거나 가져오고 임시 캐시를 지울 수 있습니다.</string>
+    <string name="legal_privacy_play_p1">1. 오프라인 우선 설계: 기호 스캔, OCR, 얼룩 응급처치 및 옷장 저장은 계정 없이 기기에서 실행됩니다.</string>
+    <string name="legal_privacy_play_p2">2. 선택적 클라우드 동기화: Google 또는 이메일로 로그인한 경우 옷장 스냅샷과 화면 설정이 사용자 ID 아래 격리된 LoomTag 데이터베이스(loom-tag)에 저장됩니다.</string>
+    <string name="legal_privacy_play_p3">3. 개인 Gemini 키: 입력한 개인 Gemini API 키는 기기 백업에서 제외되며 LoomTag 클라우드에 업로드되지 않습니다.</string>
+    <string name="legal_privacy_play_p4">4. 계정 및 데이터 삭제: 설정 -&gt; 계정 삭제를 통해 클라우드 백업 및 인증 계정을 언제든 영구 삭제할 수 있습니다.</string>
+    <string name="legal_terms_p1">1. 의류 관리 안내: LoomTag는 ISO 3758 / ASTM D5489 기호를 해독하고 정보 제공용 얼룩 처치법을 안내합니다. 낡은 라벨을 확인하고 섬세·염색·빈티지 원단은 보이지 않는 솔기에 먼저 테스트하세요.</string>
+    <string name="legal_terms_p2">2. 보증 없음: LoomTag는 Apache License 2.0으로 제공되며 의류 마모, 이염 또는 수축에 대한 책임 없이 있는 그대로 제공됩니다.</string>
+    <string name="legal_terms_p3">3. 구독 및 오픈소스: 핵심 스캔, 얼룩 처치 및 카드 15장은 무료입니다. Google Play의 Pro 업그레이드로 무제한 카드 및 고급 기능을 이용할 수 있습니다.</string>
+    <string name="legal_licenses_p1">• LoomTag 애플리케이션 — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDK — Google Play 약관</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque &amp; Figtree 폰트 — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">로그아웃할까요?</string>
+    <string name="settings_logout_body">로컬 옷장 카드와 설정은 이 기기에 안전하게 유지됩니다. 다시 로그인할 때까지 클라우드 동기화가 일시 중지됩니다.</string>
+    <string name="settings_delete_title_step1">클라우드 계정을 삭제할까요?</string>
+    <string name="settings_delete_title_step2">영구 삭제 확인</string>
+    <string name="settings_delete_body_step1">클라우드 계정(%1$s)이 영구 삭제되며 동기화된 모든 옷장 백업과 설정이 지워집니다. 기기 내 로컬 카드는 앱을 제거하기 전까지 남습니다.</string>
+    <string name="settings_delete_body_step2">최종 확인: 삭제된 클라우드 계정과 동기화된 백업은 복구할 수 없습니다.</string>
+    <string name="settings_deleting">삭제 중...</string>
+    <string name="settings_delete_forever">영구 삭제</string>
+    <string name="settings_reauth_title">로그인 확인</string>
+    <string name="settings_reauth_body">보안을 위해 클라우드 백업과 계정을 삭제하기 전에 %1$s 로그인을 확인해 주세요.</string>
+    <string name="settings_reauth_current_password">현재 비밀번호</string>
+    <string name="settings_cd_hide_password">비밀번호 숨기기</string>
+    <string name="settings_cd_show_password">비밀번호 보기</string>
+    <string name="settings_reauth_verify_google">Google로 확인</string>
+    <string name="settings_reauth_verify_delete">확인 및 삭제</string>
+    <string name="settings_clear_cache_title">내보내기 캐시를 비울까요?</string>
+    <string name="settings_clear_cache_body">캐시에서 임시 내보내기 파일을 제거합니다. 저장된 디지털 옷장과 설정에는 영향이 없습니다.</string>
+    <string name="settings_import_title">옷장 백업 가져오기</string>
+    <string name="settings_import_field_label">내보낸 JSON 백업 붙여넣기</string>
+    <string name="settings_banner_synced_restored">%1$d장 동기화 및 클라우드에서 %2$d장 복원됨.</string>
+    <string name="settings_banner_backup_updated">클라우드 백업 업데이트됨 (케어 카드 %1$d장).</string>
+    <string name="settings_banner_signed_out">로그아웃되었습니다. 로컬 옷장은 이 기기에 안전하게 보관됩니다.</string>
+    <string name="settings_banner_reauth_failed">로그인 확인에 실패했습니다.</string>
+    <string name="settings_chooser_export_backup">LoomTag 옷장 백업 내보내기</string>
+    <string name="settings_banner_backup_write_failed">백업 파일을 쓸 수 없습니다.</string>
+    <string name="settings_banner_no_share_app">백업이 캐시에 저장되었지만 공유 앱을 찾을 수 없습니다.</string>
+    <string name="settings_banner_backup_shared">옷장 JSON 백업용 공유 시트를 열었습니다.</string>
+    <string name="settings_banner_cache_cleared">임시 내보내기 캐시 비움 (~%1$d KB). 저장된 옷장은 유지됩니다.</string>
+    <string name="settings_banner_cache_already_clean">캐시가 이미 깨끗합니다. 저장된 옷장은 유지됩니다.</string>
+    <string name="settings_banner_account_deleted">계정 및 클라우드 백업이 영구 삭제되었습니다. 오프라인 모드로 전환됨.</string>
+    <string name="settings_banner_byok_removed">이 기기에서 개인 Gemini 키를 제거했습니다.</string>
+    <string name="settings_banner_byok_saved">이 기기에 개인 Gemini 키를 저장했습니다.</string>
+</resources>

@@ -1,5 +1,8 @@
 package io.appfactory.loomtag.domain.care
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
+
 /** Fibre families with laundering traits used by the load checker and stain triage. */
 enum class Fiber(
     val label: String,
@@ -48,6 +51,23 @@ enum class Fiber(
     ACRYLIC("Acrylic", listOf("acrylic", "acrylique", "acryl", "acrílico", "acrilico", "pan"), isSynthetic = true),
     ACETATE("Acetate", listOf("acetate", "acetat", "acetato", "triacetate"), isSynthetic = true, heatSensitive = true),
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                COTTON -> R.string.fiber_cotton
+                LINEN -> R.string.fiber_linen
+                VISCOSE -> R.string.fiber_viscose
+                WOOL -> R.string.fiber_wool
+                CASHMERE -> R.string.fiber_cashmere
+                SILK -> R.string.fiber_silk
+                POLYESTER -> R.string.fiber_polyester
+                POLYAMIDE -> R.string.fiber_polyamide
+                ELASTANE -> R.string.fiber_elastane
+                ACRYLIC -> R.string.fiber_acrylic
+                ACETATE -> R.string.fiber_acetate
+            }
 
     companion object {
         fun fromToken(token: String): Fiber? {

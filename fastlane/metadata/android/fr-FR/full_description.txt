@@ -1,0 +1,26 @@
+LoomTag est un scanner hors ligne de symboles d'entretien du linge, lecteur d'étiquettes textiles et guide chimique de détachage conçu pour la rapidité, la lisibilité tactile et la confidentialité totale. Pointez votre caméra vers une étiquette, importez une photo ou collez le texte d'entretien d'une boutique en ligne pour décoder les symboles ISO 3758 / ASTM D5489, suivre des étapes sûres par textile et organiser votre garde-robe sans compte, publicité ni traceur.
+
+POURQUOI LOOMTAG ?
+- Fonctionne 100 % hors ligne : Le prétraitement caméra, la segmentation des symboles et le triage des taches s'exécutent entièrement sur votre appareil.
+- Clarté tactile d'étiquette tissée : Chaque icône décodée s'affiche comme un écusson cousu avec des instructions claires pour lavage, blanchiment, sèche-linge, séchage naturel, repassage et nettoyage à sec.
+- Valeur immédiate : S'ouvre directement sur le banc de scan avec un banc de démonstration interactif pour tester les flux tout de suite.
+
+FONCTIONNALITÉS GRATUITES
+- Caméra MacroX + contraste élevé + torche : Sauvez les étiquettes tissées délavées ou ombragées grâce au cadrage macro en temps réel, à la torche, à l'amélioration CLAHE, à l'import photo et au banc de démo.
+- Décodeur ISO 3758 / ASTM et molette de correction : Touchez n'importe quelle vignette pour affiner un symbole incertain d'un geste (lavage, javel, sèche-linge, séchage naturel, repassage, soin pro).
+- Glossaire consultable de symboles et fibres : Parcourez chaque symbole ISO 3758 / ASTM D5489 et fiche d'entretien textile.
+- Triage Tache × Textile + alertes minuteur : 11 protocoles de taches sur 6 familles de tissus avec substituts aux produits interdits, limites de température, alertes « À ne jamais faire » et notifications mains libres.
+- Garde-robe numérique : Enregistrez étiquettes de vêtements, notes et rappels de linge délicat localement sur l'appareil.
+- Widget Glance : Consultez votre résumé de lessive épinglé et lancez des protocoles SOS Taches en 1 toucher depuis l'écran d'accueil.
+- Analyseur de mélange de fibres : Extrayez les pourcentages multilingues de fibres et les avertissements spéciaux du texte d'étiquette.
+- Vérificateur intelligent de lessive : Détecte les conflits de température, d'essorage, de javel et de séchage, divise les piles incompatibles en sous-chargements sûrs et épingle le résumé au widget.
+- Conseiller taches complexes : Triage 100 % hors ligne pour fibres mixtes et finitions fragiles (dentelle, paillettes, cuir, perles, vintage).
+
+LOOMTAG PRO
+- Fiches illimitées dans la Garde-robe numérique + listes de rangement saisonnier + export/sauvegarde Markdown (.md) et JSON (.json).
+- Sauvegarde cloud avancée (Édition Play) : Synchronisation optionnelle Google et e-mail avec suppression de compte intégrée.
+
+CONFIDENTIALITÉ ET SAUVEGARDE OPTIONNELLE
+- Zéro publicité, zéro traceur et zéro inscription obligatoire.
+- L'édition FOSS open-source supprime totalement la permission INTERNET pour une confidentialité 100 % hors ligne.
+- L'édition Play propose une sauvegarde optionnelle Google et e-mail dans Firestore isolé avec suppression du compte dans l'application.

@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لوم تاغ</string>
+    <string name="widget_description">مشغّل سريع لحمولة الغسيل وإسعاف البقع</string>
+    <string name="shortcut_scan_short">مسح البطاقة</string>
+    <string name="shortcut_scan_long">مسح بطاقة العناية</string>
+    <string name="shortcut_stain_short">إسعاف البقع</string>
+    <string name="shortcut_stain_long">فتح دليل إسعاف البقع</string>
+    <string name="shortcut_load_short">فحص الغسيل</string>
+    <string name="shortcut_load_long">فحص حمولة الغسيل</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">مسح</string>
+    <string name="nav_stain">إسعاف البقع</string>
+    <string name="nav_wardrobe">الخزانة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">موافق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_done">تم</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_import">استيراد</string>
+    <string name="action_undo">تراجع</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">الخطط</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">اتباع النظام</string>
+    <string name="theme_light">كتان غير مبيّض</string>
+    <string name="theme_dark">دنيم نيلي</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">حمولة الغسيل وإسعاف البقع</string>
+    <string name="widget_no_load_planned">لا توجد حمولة مخططة بعد</string>
+    <string name="widget_delicates_pinned_format">%1$d قطعة حساسة مثبتة · %2$s</string>
+    <string name="widget_no_pinned_delicates">لا توجد قطع حساسة مثبتة بعد</string>
+    <string name="widget_action_scan">مسح</string>
+    <string name="widget_action_wine">عنب</string>
+    <string name="widget_action_grease">دهون</string>
+    <string name="widget_action_blood">دم</string>
+    <string name="notif_channel_name">مؤقت معالجة البقع</string>
+    <string name="notif_channel_desc">تذكيرات معالجة البقع خطوة بخطوة دون استخدام اليدين</string>
+    <string name="notif_action_finish">إنهاء</string>
+    <string name="notif_action_next_step">الخطوة التالية</string>
+    <string name="notif_step_header_format">%1$s على %2$s · الخطوة %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">الغسيل</string>
+    <string name="care_category_bleach">التبييض</string>
+    <string name="care_category_tumble_dry">التجفيف الآلي</string>
+    <string name="care_category_natural_dry">التجفيف الطبيعي</string>
+    <string name="care_category_iron">الكيّ</string>
+    <string name="care_category_dry_clean">عناية احترافية</string>
+    <string name="agitation_normal">دورة عادية</string>
+    <string name="agitation_permanent_press">دورة لطيفة / أقمشة صناعية</string>
+    <string name="agitation_delicate">دورة لطيفة جداً / صوف</string>
+    <string name="agitation_hand">غسيل يدوي فقط</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">غسيل آلي %1$d °م</string>
+    <string name="symbol_wash_title_gentle">غسيل آلي %1$d °م · لطيف</string>
+    <string name="symbol_wash_title_very_gentle">غسيل آلي %1$d °م · لطيف جداً</string>
+    <string name="symbol_wash_desc">غسيل آلي عند %1$d °م أو أقل. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">غسيل آلي عند %1$d °م أو أقل. %2$s. عصر مخفف وتحريك أقل.</string>
+    <string name="symbol_wash_hand_title">غسيل يدوي فقط</string>
+    <string name="symbol_wash_hand_desc">غسيل يدوي بماء فاتر حتى 40 °م. لا تعصر بقوة؛ اضغط بلطف.</string>
+    <string name="symbol_wash_no_title">يُمنع الغسيل</string>
+    <string name="symbol_wash_no_desc">غير قابل للغسيل بالماء. تنظيف احترافي أو موضعي فقط.</string>
+    <string name="symbol_bleach_any_title">يُسمح بأي مبيّض</string>
+    <string name="symbol_bleach_any_desc">يمكن استخدام مبيّض الكلور أو الأكسجين عند الحاجة.</string>
+    <string name="symbol_bleach_oxygen_title">مبيّض أكسجيني / خالٍ من الكلور فقط</string>
+    <string name="symbol_bleach_oxygen_desc">استخدم مبيّض الأكسجين فقط (بيروكسيد / بيركربونات). دون كلور.</string>
+    <string name="symbol_bleach_no_title">يُمنع التبييض</string>
+    <string name="symbol_bleach_no_desc">لا تستخدم مبيّض الكلور أو الأكسجين، بما في ذلك المنظفات المحتوية على مبيّض.</string>
+    <string name="symbol_tumble_high_title">تجفيف آلي، حرارة عادية</string>
+    <string name="symbol_tumble_high_desc">جفّف آلياً بدرجة حرارة عادية (أقصى عادم 80 °م).</string>
+    <string name="symbol_tumble_low_title">تجفيف آلي، حرارة منخفضة</string>
+    <string name="symbol_tumble_low_desc">جفّف آلياً على حرارة منخفضة / لطيفة فقط (أقصى عادم 60 °م).</string>
+    <string name="symbol_tumble_no_title">يُمنع التجفيف الآلي</string>
+    <string name="symbol_tumble_no_desc">سيؤدي التجفيف الآلي إلى انكماش القطعة أو تلفها. جفّفها بالهواء بدلاً من ذلك.</string>
+    <string name="symbol_dry_line_title">تجفيف معلق على الحبل</string>
+    <string name="symbol_dry_line_desc">علّق القطعة على حبل أو منشر لتجف.</string>
+    <string name="symbol_dry_drip_title">تجفيف بالتقطير</string>
+    <string name="symbol_dry_drip_desc">علّقها مبللة دون عصر أو تجفيف بالدوران.</string>
+    <string name="symbol_dry_flat_title">تجفيف مسطّح</string>
+    <string name="symbol_dry_flat_desc">افردها بشكل مسطّح فوق منشفة للحفاظ على الشكل — مناسب للتريكو والصوف.</string>
+    <string name="symbol_dry_shade_title">تجفيف في الظل</string>
+    <string name="symbol_dry_shade_desc">جفّف بعيداً عن أشعة الشمس المباشرة لمنع بهتان اللون والاصفرار.</string>
+    <string name="symbol_iron_high_title">كيّ بحرارة عالية (200 °م)</string>
+    <string name="symbol_iron_high_desc">اكوِ حتى 200 °م — إعداد القطن والكتان.</string>
+    <string name="symbol_iron_medium_title">كيّ بحرارة متوسطة (150 °م)</string>
+    <string name="symbol_iron_medium_desc">اكوِ حتى 150 °م — إعداد الصوف والبوليستر والحرير.</string>
+    <string name="symbol_iron_low_title">كيّ بحرارة منخفضة (110 °م)</string>
+    <string name="symbol_iron_low_desc">اكوِ حتى 110 °م دون بخار — إعداد الأكريليك والنايلون والأسيتات.</string>
+    <string name="symbol_iron_no_title">يُمنع الكيّ</string>
+    <string name="symbol_iron_no_desc">ستُذيب الحرارة الألياف أو تُلمّعها. لا تكوِ ولا تستخدم البخار.</string>
+    <string name="symbol_dryclean_p_title">تنظيف جاف (P)</string>
+    <string name="symbol_dryclean_p_desc">تنظيف جاف احترافي بمذيبات البيركلوروإيثيلين أو الهيدروكربون.</string>
+    <string name="symbol_dryclean_f_title">تنظيف جاف (F)</string>
+    <string name="symbol_dryclean_f_desc">تنظيف جاف احترافي بمذيبات الهيدروكربون فقط — معالجة لطيفة.</string>
+    <string name="symbol_wetclean_w_title">تنظيف رطب احترافي (W)</string>
+    <string name="symbol_wetclean_w_desc">تنظيف رطب احترافي بعمليات مائية مضبوطة.</string>
+    <string name="symbol_dryclean_no_title">يُمنع التنظيف الجاف</string>
+    <string name="symbol_dryclean_no_desc">المذيبات تتلف هذه القطعة — دون تنظيف جاف احترافي.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">قطن</string>
+    <string name="fiber_linen">كتان</string>
+    <string name="fiber_viscose">فيسكوز</string>
+    <string name="fiber_wool">صوف</string>
+    <string name="fiber_cashmere">كشمير</string>
+    <string name="fiber_silk">حرير</string>
+    <string name="fiber_polyester">بوليستر</string>
+    <string name="fiber_polyamide">بولي أميد</string>
+    <string name="fiber_elastane">إيلاستين</string>
+    <string name="fiber_acrylic">أكريليك</string>
+    <string name="fiber_acetate">أسيتات</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">غسيل عادي 40–60 °م (95 °م للأبيض السادة؛ 30 °م للغامق أو الدنيم).</string>
+    <string name="fabric_guide_cotton_detergent">منظف حيوي/إنزيمي قياسي؛ المبيّض الأكسجيني آمن للأبيض والألوان الثابتة.</string>
+    <string name="fabric_guide_cotton_dry_iron">تجفيف معلق أو آلي منخفض إلى عادي؛ كيّ رطب بحرارة عالية (حتى 200 °م).</string>
+    <string name="fabric_guide_linen_cycle">غسيل لطيف 40 °م (حتى 60 °م لغير المصبوغ)؛ تجنّب تكديس الغسالة لتقليل التجعد.</string>
+    <string name="fabric_guide_linen_detergent">منظف سائل لطيف؛ تجنّب مبيّض الكلور الذي يُضعف ألياف الكتان.</string>
+    <string name="fabric_guide_linen_dry_iron">تجفيف معلق أو مسطّح في الظل؛ كيّ رطب بحرارة عالية (200 °م) مع البخار.</string>
+    <string name="fabric_guide_viscose_cycle">دورة لطيفة 30 °م بعصر منخفض؛ تفقد ألياف السليلوز متانتها عند البلل.</string>
+    <string name="fabric_guide_viscose_detergent">منظف سائل لطيف؛ دون مبيّض كلور وتجنّب التحريك العنيف.</string>
+    <string name="fabric_guide_viscose_dry_iron">يُمنع التجفيف الآلي؛ أعد التشكيل وهي رطبة وجفّف مسطّحاً أو على شماعة عريضة؛ اكوِ من الداخل بحرارة دافئة.</string>
+    <string name="fabric_guide_wool_cycle">دورة صوف باردة 30 °م لطيفة جداً أو غسيل يدوي؛ التغيرات السريعة بالحرارة تسبب التلبّد.</string>
+    <string name="fabric_guide_wool_detergent">منظف صوف متعادل الحموضة (pH) فقط — لا تستخدم منظفاً إنزيمياً أو مبيّضاً أبداً.</string>
+    <string name="fabric_guide_wool_dry_iron">لفّها بمنشفة للضغط وإخراج الماء، ثم جفّف مسطّحاً؛ بخّر بلطف أو اكوِ عبر قماشة رطبة.</string>
+    <string name="fabric_guide_cashmere_cycle">غسيل يدوي بارد (بحد أقصى 30 °م) أو برنامج صوف معتمد دون عصر أو لوي.</string>
+    <string name="fabric_guide_cashmere_detergent">غسول كشمير/صوف متعادل الحموضة فقط؛ دون إنزيمات أو مبيضات ضوئية أو منعم أقمشة.</string>
+    <string name="fabric_guide_cashmere_dry_iron">اضغط برفق داخل منشفة وجفّف مسطّحاً بعيداً عن المدافئ؛ لا تعلّقها مبللة أبداً.</string>
+    <string name="fabric_guide_silk_cycle">غسيل يدوي بارد (بحد أقصى 30 °م) أو دورة لطيفة داخل كيس شبكي؛ لا تنقع لأكثر من 5 دقائق.</string>
+    <string name="fabric_guide_silk_detergent">شامبو حرير متعادل الحموضة؛ لا تستخدم منظفاً إنزيمياً أو نقع الخل أو المبيّض أبداً.</string>
+    <string name="fabric_guide_silk_dry_iron">جفّف مسطّحاً في الظل بعيداً عن الشمس؛ اكوِ جافاً أو شبه رطب على حرارة منخفضة/متوسطة من الداخل.</string>
+    <string name="fabric_guide_polyester_cycle">دورة أقمشة صناعية 30–40 °م؛ أخرج القطعة فوراً لتفادي ثبات التجاعيد.</string>
+    <string name="fabric_guide_polyester_detergent">منظف سائل قياسي؛ تجنّب منعم الأقمشة على الملابس الرياضية والتقنية.</string>
+    <string name="fabric_guide_polyester_dry_iron">تجفيف آلي بحرارة منخفضة أو معلق؛ كيّ متوسط/منخفض (بحد أقصى 150 °م) عند الحاجة.</string>
+    <string name="fabric_guide_polyamide_cycle">غسيل لطيف 30–40 °م؛ اغسل داخل كيس شبكي عند احتمال التمزق أو التنسيل.</string>
+    <string name="fabric_guide_polyamide_detergent">منظف سائل لطيف؛ تجنّب مبيّض الكلور الذي يسبب اصفرار النايلون.</string>
+    <string name="fabric_guide_polyamide_dry_iron">تجفيف بالهواء أو آلي بحرارة منخفضة فقط؛ كيّ بارد (بحد أقصى 110 °م) دون بخار.</string>
+    <string name="fabric_guide_elastane_cycle">غسيل لطيف بارد 30 °م؛ الحرارة العالية تُتلف المرونة بشكل دائم.</string>
+    <string name="fabric_guide_elastane_detergent">منظف لطيف؛ تجنّب مبيّض الكلور ومنعمات الأقمشة تماماً.</string>
+    <string name="fabric_guide_elastane_dry_iron">تجفيف بالهواء في الظل؛ لا تجفّف آلياً بحرارة ولا تكوِ المناطق المطاطية.</string>
+    <string name="fabric_guide_acrylic_cycle">غسيل لطيف 30–40 °م مقلوباً لتقليل الوبر؛ عصر قصير بسرعة منخفضة.</string>
+    <string name="fabric_guide_acrylic_detergent">منظف لطيف؛ مبيّض أكسجيني فقط إذا سمح الملصق.</string>
+    <string name="fabric_guide_acrylic_dry_iron">تجفيف مسطّح أو آلي منخفض؛ يُمنع الحر العالي — الأكريليك يلين ويلمع بسهولة.</string>
+    <string name="fabric_guide_acetate_cycle">يُفضّل التنظيف الجاف (F/P)، أو غسيل يدوي بارد دون عصر أو فتل إذا سمح الملصق.</string>
+    <string name="fabric_guide_acetate_detergent">غسول متعادل لطيف فقط؛ تجنّب الأسيتون والكحول والقلويات القوية تماماً.</string>
+    <string name="fabric_guide_acetate_dry_iron">يُمنع التجفيف الآلي؛ جفّف مسطّحاً في الظل واكوِ بحرارة منخفضة (110 °م) مع قماشة عازلة.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">نبيذ / عصير عنب داكن</string>
+    <string name="stain_coffee_tea">قهوة وشاي</string>
+    <string name="stain_blood">دم</string>
+    <string name="stain_grease">دهون وزيوت</string>
+    <string name="stain_ink">حبر</string>
+    <string name="stain_grass">عشب</string>
+    <string name="stain_chocolate">شوكولاتة</string>
+    <string name="stain_makeup">مستحضرات تجميل</string>
+    <string name="stain_sweat">عرق ومزيل عرق</string>
+    <string name="stain_mud">طين</string>
+    <string name="stain_tomato">صلصة طماطم</string>
+
+    <string name="fabric_cotton">قطن ودنيم</string>
+    <string name="fabric_linen">كتان</string>
+    <string name="fabric_synthetic">بوليستر ونايلون</string>
+    <string name="fabric_viscose">فيسكوز ورايون</string>
+    <string name="fabric_wool">صوف وكشمير</string>
+    <string name="fabric_silk">حرير</string>
+
+    <string name="trim_vintage">عتيق / هش</string>
+    <string name="trim_metallic">زخارف معدنية / إكسسوارات</string>
+    <string name="trim_acetate">بطانة أسيتات</string>
+    <string name="trim_beaded">مطرز بالخرز / الترتر</string>
+    <string name="trim_raw_indigo">دنيم نيلي خام</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">يومي 40°م</string>
+    <string name="cycle_whites_60">أبيض 60°م</string>
+    <string name="cycle_darks_cold">غامق بارد</string>
+    <string name="cycle_delicates">حساس</string>
+    <string name="cycle_wool_hand">صوف / يدوي</string>
+    <string name="cycle_dry_clean_only">تنظيف جاف</string>
+
+    <string name="seasonal_clean_before_store">اغسل أو نظّف جافاً قبل التخزين</string>
+    <string name="seasonal_treat_stains">افحص وعالج بقع العرق أو الطعام الخفية</string>
+    <string name="seasonal_dry_completely">جفّف تماماً (دون أي رطوبة)</string>
+    <string name="seasonal_breathable_storage">خزّن في كيس قطني مهوى / خشب الأرز</string>
+    <string name="seasonal_no_wire_hangers">تجنّب الشماعات السلكية للتريكو</string>
+
+    <string name="demo_merino_title">كنزة صوف ميرينو</string>
+    <string name="demo_merino_subtitle" formatted="false">100% صوف · غسيل يدوي بارد · تجفيف مسطّح</string>
+    <string name="demo_denim_title">دنيم سيلفيدج خام</string>
+    <string name="demo_denim_subtitle" formatted="false">98% قطن، 2% إيلاستين · غسيل بارد لطيف · تجفيف معلق</string>
+    <string name="demo_linen_title">قميص كتان أوكسفورد</string>
+    <string name="demo_linen_subtitle" formatted="false">62% كتان، 38% فيسكوز · 40 °م لطيف · تجفيف بالظل</string>
+    <string name="demo_silk_title">سترة حرير مهيكلة</string>
+    <string name="demo_silk_subtitle" formatted="false">70% حرير، 30% أسيتات · تنظيف جاف (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: غير محدد</string>
+    <string name="badge_adjust_cd">تعديل رمز %1$s</string>
+    <string name="badge_tap_to_assign">اضغط للتعيين</string>
+    <string name="slot_source_glyph">رمز</string>
+    <string name="slot_source_text">نص</string>
+    <string name="slot_source_fused">مطابق</string>
+    <string name="slot_source_manual">معدّل</string>
+    <string name="tumbler_title_format">تعديل رمز %1$s</string>
+    <string name="tumbler_subtitle">اضغط على أي مربع لاختيار رمز ISO الدقيق للبطاقات الباهتة أو المطوية.</string>
+    <string name="tumbler_clear_slot">مسح الخانة</string>
+    <string name="tumbler_lock_symbol">تثبيت الرمز</string>
+    <string name="tumbler_empty_title">لا يوجد رمز معيّن لهذه الخانة</string>
+    <string name="tumbler_empty_desc">امسح هذه الخانة إذا كانت بطاقة الملابس لا تتضمن خطوة العناية هذه.</string>
+    <string name="text_preview_header">ملصق عناية نصي</string>
+    <string name="text_preview_fallback">تم فك شيفرة نص بطاقة العناية</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">مختبر لوم تاغ</string>
+    <string name="scan_header_subtitle_format">%1$s · محلل عناية دون إنترنت</string>
+    <string name="scan_engine_vision_bench">منصة الرؤية اللمسية</string>
+    <string name="scan_engine_care_bench">منصة بطاقة العناية</string>
+    <string name="scan_engine_text_decoder">محلل نصوص العناية</string>
+    <string name="scan_cd_save_card">حفظ بطاقة العناية</string>
+    <string name="scan_btn_save_wardrobe">حفظ بطاقة العناية في الخزانة (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">معاينة كاميرا بطاقة العناية المباشرة</string>
+    <string name="scan_cd_label_preview">معاينة بطاقة العناية عالية التباين</string>
+    <string name="scan_clarity_format">وضوح البطاقة: %1$d ← %2$d</string>
+    <string name="scan_text_decoder_active">محلل البطاقة النصية نشط</string>
+    <string name="scan_cd_clahe_on">تعزيز التباين العالي قيد التشغيل</string>
+    <string name="scan_cd_clahe_off">تعزيز التباين العالي متوقف</string>
+    <string name="scan_cd_torch_on">فلاش الكاميرا قيد التشغيل</string>
+    <string name="scan_cd_torch_off">فلاش الكاميرا متوقف</string>
+    <string name="scan_cd_resume_scan">استئناف المسح المباشر</string>
+    <string name="scan_cd_freeze_frame">تجميد الإطار</string>
+    <string name="scan_btn_demo_bench">منصة تجريبية</string>
+    <string name="scan_btn_macro_camera">كاميرا ماكرو</string>
+    <string name="scan_btn_photo">صورة</string>
+    <string name="scan_btn_tag_text">نص البطاقة</string>
+    <string name="scan_verdict_caution_format">تنبيه: %1$s</string>
+    <string name="scan_verdict_decoded_format">تم تحليل %1$d رمز عناية · اضغط أي مربع للتعديل</string>
+    <string name="scan_verdict_ready">جاهز للتحليل: وجّه الكاميرا لبطاقة العناية أو اختر صورة أو الصق النص.</string>
+    <string name="scan_pro_fiber_title">محلل البطاقات المتعددة ومزيج الألياف</string>
+    <string name="scan_pro_fiber_summary" formatted="false">استخراج نسب الألياف (مثل 62% فيسكوز / 38% كتان) والتحذيرات المخفية.</string>
+    <string name="scan_fiber_section_title">مزيج الألياف وتحذيرات البطاقة (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">امسح أو الصق نص عناية بنسب مئوية (مثل 80% صوف، 20% نايلون) لتحليل المزيج.</string>
+    <string name="scan_paste_dialog_title">تحليل نص بطاقة العناية</string>
+    <string name="scan_paste_field_label">الصق نص البطاقة المطبوع</string>
+    <string name="scan_paste_btn_decode">تحليل</string>
+    <string name="scan_save_dialog_title">حفظ بطاقة العناية</string>
+    <string name="scan_save_default_category">كنزة</string>
+    <string name="scan_save_field_name">اسم القطعة</string>
+    <string name="scan_save_field_category">الفئة (قميص، تريكو، معطف)</string>
+    <string name="scan_save_pin_delicate">تثبيت تنبيه القطعة الحساسة بالويدجت</string>
+    <string name="scan_save_btn_save">حفظ البطاقة</string>
+    <string name="scan_err_decode_image">تعذّر فك ترميز صورة بطاقة العناية المحددة.</string>
+    <string name="scan_err_read_pixels">تعذّر قراءة وحدات البكسل من الصورة المحددة.</string>
+    <string name="scan_err_image_too_large">الصورة كبيرة جداً للتحليل.</string>
+    <string name="scan_err_analyze_image">تعذّر تحليل الصورة المحددة.</string>
+    <string name="scan_banner_decoded_cues">تم تحليل %1$d إشارة عناية من النص.</string>
+    <string name="scan_banner_saved_card">تم حفظ \"%1$s\" في الخزانة الرقمية.</string>
+    <string name="scan_banner_free_limit">تم بلوغ الحد المجاني للخزانة (15 بطاقة). قم بالترقية إلى Pro في الإعدادات لبطاقات غير محدودة.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">مختبر البقع والرموز</string>
+    <string name="stain_subtitle">معالجة كيميائية للبقع × الأقمشة ومرجع ISO 3758</string>
+    <string name="stain_tab_triage">إسعاف البقع</string>
+    <string name="stain_tab_glossary">دليل الرموز</string>
+    <string name="stain_glossary_empty_format">لا توجد رموز عناية أو أقمشة تطابق \"%1$s\".</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">نقع %1$d د</string>
+    <string name="stain_btn_active_notif">نشط في الإشعارات</string>
+    <string name="stain_btn_pin_alert">تثبيت تنبيه الخطوة</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °ف (%2$d °م)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °م</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · حد أقصى %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. نوع البقعة</string>
+    <string name="stain_selector_fabric_heading">2. نوع القماش</string>
+    <string name="stain_silk_warning">تحذير حرير حساس + زيت/صبغة: فكّر في التنظيف الجاف قبل المعالجة المنزلية.</string>
+    <string name="stain_pro_complex_title">مستشار البقع المعقدة والقطع العتيقة</string>
+    <string name="stain_pro_complex_summary">تداخل بقع متعددة، ألياف مختلطة، زخارف هشة وذكاء Gemini الشخصي الاختياري.</string>
+    <string name="stain_complex_title">مستشار القطع المعقدة والعتيقة (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">بقعة واحدة</string>
+    <string name="stain_complex_blend_format">المزيج: %1$s</string>
+    <string name="stain_complex_no_second_fiber">بلا ليف ثانٍ</string>
+    <string name="stain_complex_btn_run">تشغيل خطة الكيمياء دون إنترنت</string>
+    <string name="stain_complex_asking_gemini">جارٍ سؤال Gemini...</string>
+    <string name="stain_complex_btn_ask_gemini">اسأل Gemini الشخصي</string>
+    <string name="stain_glossary_search_label">ابحث عن رموز أو °م أو أقمشة</string>
+    <string name="stain_err_gemini_format">تعذّر الاتصال بـ Gemini: %1$s</string>
+    <string name="stain_err_request_failed">فشل الطلب</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">الخزانة الرقمية</string>
+    <string name="wardrobe_subtitle_pro">%1$d بطاقة · Pro غير محدود</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d بطاقات مجانية</string>
+    <string name="wardrobe_tab_closet">بطاقات الخزانة</string>
+    <string name="wardrobe_tab_load_check">فاحص الحمولة</string>
+    <string name="wardrobe_delete_title">إزالة القطعة؟</string>
+    <string name="wardrobe_delete_body">إزالة \"%1$s\" من خزانتك الرقمية؟</string>
+    <string name="wardrobe_filter_empty">لا توجد قطع ملابس تطابق بحثك أو مرشح الدورة الحالي.</string>
+    <string name="wardrobe_pro_export_title">خزانة غير محدودة + تصدير</string>
+    <string name="wardrobe_pro_export_summary">افتح بطاقات العناية غير المحدودة وقوائم التخزين الموسمي وأوراق عناية Markdown.</string>
+    <string name="wardrobe_empty_title">لا توجد قطع محفوظة بعد</string>
+    <string name="wardrobe_empty_subtitle">احفظ بطاقات العناية المحللة هنا أو حمّل 4 قطع نموذجية لتجربة فاحص الحمولة.</string>
+    <string name="wardrobe_btn_scan_tag">مسح بطاقة</string>
+    <string name="wardrobe_btn_load_samples">تحميل 4 عينات</string>
+    <string name="wardrobe_search_label">ابحث عن قطعة أو ليف</string>
+    <string name="wardrobe_btn_export_backup">تصدير نسخة احتياطية</string>
+    <string name="wardrobe_btn_import_backup">استيراد نسخة احتياطية</string>
+    <string name="wardrobe_btn_care_sheet">ورقة العناية</string>
+    <string name="wardrobe_cd_unpin_format">إلغاء تثبيت %1$s من الويدجت</string>
+    <string name="wardrobe_cd_pin_format">تثبيت %1$s في الويدجت</string>
+    <string name="wardrobe_cd_remove_format">إزالة %1$s</string>
+    <string name="wardrobe_no_symbols">لم تُحلل رموز عناية</string>
+    <string name="wardrobe_seasonal_checklist_format">قائمة التخزين الموسمي (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">فاحص حمولة الغسيل الذكي</string>
+    <string name="wardrobe_pro_load_summary">اختر 2–6 قطع لاكتشاف تعارضات انكماش الصوف/الحرارة أو بهتان الألوان قبل الغسيل.</string>
+    <string name="wardrobe_load_select_heading">اختر القطع في الكومة (%1$d)</string>
+    <string name="wardrobe_btn_select_all">تحديد الكل</string>
+    <string name="wardrobe_load_min_hint">اختر قطعتين على الأقل أعلاه لفحص التوافق.</string>
+    <string name="wardrobe_load_suggested_split">التقسيم المقترح:</string>
+    <string name="wardrobe_btn_pin_load">تثبيت ملخص الحمولة بالويدجت</string>
+    <string name="wardrobe_import_title">استيراد نسخة احتياطية</string>
+    <string name="wardrobe_import_field_label">الصق نص النسخة الاحتياطية</string>
+    <string name="wardrobe_banner_pinned_widget">تم تثبيت خطة الحمولة على ويدجت الشاشة الرئيسية.</string>
+    <string name="wardrobe_banner_removed_format">تمت إزالة \"%1$s\".</string>
+    <string name="wardrobe_banner_restored_format">تمت استعادة \"%1$s\".</string>
+    <string name="wardrobe_banner_seeded">تمت إضافة 4 بطاقات خزانة نموذجية.</string>
+    <string name="wardrobe_chooser_care_sheet">تصدير ورقة عناية الخزانة</string>
+    <string name="wardrobe_chooser_backup">تصدير نسخة خزانة احتياطية</string>
+    <string name="wardrobe_err_write_export">تعذّرت كتابة ملف التصدير (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">لم يتم العثور على تطبيق مشاركة متوافق لـ %1$s.</string>
+    <string name="wardrobe_import_partial">تم استيراد %1$d من %2$d بطاقة (الحد المجاني %3$d).</string>
+    <string name="wardrobe_import_success">تم استيراد %1$d بطاقة عناية بالملابس.</string>
+    <string name="wardrobe_import_limit">تم بلوغ الحد المجاني (%1$d بطاقة). افتح Pro لبطاقات غير محدودة.</string>
+    <string name="wardrobe_import_empty">لم يتم العثور على بطاقات عناية صالحة في نص النسخة الاحتياطية.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_period">شهرياً</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_period">سنوياً</string>
+    <string name="plan_yearly_badge" formatted="false">وفّر 44%</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_period">فتح لمرة واحدة</string>
+    <string name="plan_lifetime_badge">أفضل قيمة</string>
+    <string name="plans_top_title">الخطط وميزات Pro</string>
+    <string name="plans_hero_pro_title">LoomTag Pro مفعّل</string>
+    <string name="plans_hero_free_title">خطة LoomTag المجانية</string>
+    <string name="plans_hero_pro_subtitle">بطاقات الخزانة غير المحدودة، فاحص توافق الحمولة، ومستشار البقع العتيقة مفتوحة.</string>
+    <string name="plans_hero_free_subtitle">كل ماسح أساسي وبروتوكول بقع و15 بطاقة خزانة مجانية للأبد. قم بالترقية متى شئت.</string>
+    <string name="plans_comparison_title">مقارنة المجاني مقابل Pro</string>
+    <string name="plans_avail_free_pro">مجاني و Pro</string>
+    <string name="plans_avail_cards">15 مجاناً · غير محدود Pro</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">كاميرا ماكرو + تعزيز التباين العالي + فلاش</string>
+    <string name="plans_feature_2">محلل رموز ISO 3758 والقرص الدوّار</string>
+    <string name="plans_feature_3">معالجة البقع × القماش + تنبيهات مؤقت النقع</string>
+    <string name="plans_feature_4">ويدجت الشاشة الرئيسية وهدف المشاركة</string>
+    <string name="plans_feature_5">بطاقات عناية الخزانة الرقمية</string>
+    <string name="plans_feature_6">محلل مزيج الألياف متعدد اللغات والتحذيرات</string>
+    <string name="plans_feature_7">فاحص وتقسيم توافق الحمولة الذكي</string>
+    <string name="plans_feature_8">قوائم التخزين الموسمي وورقة العناية</string>
+    <string name="plans_feature_9">مستشار البقع المعقدة والزخارف العتيقة</string>
+    <string name="plans_choose_title">اختر خطتك</string>
+    <string name="plans_switch_preview">تبديل المعاينة النشطة (%1$s)</string>
+    <string name="plans_unlock_pro">افتح LoomTag Pro (%1$s)</string>
+    <string name="plans_btn_restore">استعادة المشتريات</string>
+    <string name="plans_btn_manage">إدارة الاشتراك</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">البريد الإلكتروني وكلمة المرور</string>
+    <string name="auth_method_local">ملف شخصي محلي</string>
+    <string name="auth_hero_cloud_title">نسخ سحابي اختياري</string>
+    <string name="auth_hero_offline_title">الخصوصية دون إنترنت أولاً</string>
+    <string name="auth_hero_cloud_subtitle">انسخ بطاقات العناية والتفضيلات احتياطياً عبر الأجهزة. المسح الأساسي لا يتطلب تسجيل دخول أبداً.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">إصدار مفتوح المصدر: بلا اتصال بالإنترنت، بلا متتبعات، وتخزين Room محلي 100%.</string>
+    <string name="auth_btn_continue_offline_later">المتابعة دون إنترنت (ليس الآن)</string>
+    <string name="auth_top_title">الحساب</string>
+    <string name="auth_btn_skip">تخطي</string>
+    <string name="auth_google_card_title">مزامنة سحابية بلمسة واحدة</string>
+    <string name="auth_google_desc_live">سجّل الدخول باستخدام Google لنسخ خزانتك احتياطياً بتشفير سحابي.</string>
+    <string name="auth_google_desc_preview">الخدمات السحابية في وضع المعاينة المحلية بهذا البناء — جرّب تسجيل الدخول في أي وقت.</string>
+    <string name="auth_btn_continue_google">المتابعة باستخدام Google</string>
+    <string name="auth_tab_sign_in">تسجيل الدخول</string>
+    <string name="auth_tab_create_account">إنشاء حساب</string>
+    <string name="auth_field_display_name">الاسم الظاهر (اختياري)</string>
+    <string name="auth_field_email">عنوان البريد الإلكتروني</string>
+    <string name="auth_field_password_create">كلمة المرور (6+ أحرف)</string>
+    <string name="auth_field_password">كلمة المرور</string>
+    <string name="auth_btn_forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="auth_foss_card_title" formatted="false">إصدار FOSS محلي 100%</string>
+    <string name="auth_foss_card_desc">يزيل هذا الإصدار مفتوح المصدر أذونات الشبكة وحزم السحابة بالكامل. استخدم النسخ الاحتياطي JSON في الخزانة أو الإعدادات لنقل البطاقات بين الأجهزة.</string>
+    <string name="auth_foss_field_label">تسمية الخزانة المحلية (اختياري)</string>
+    <string name="auth_foss_btn_save">حفظ التسمية</string>
+    <string name="auth_foss_btn_continue">المتابعة دون إنترنت</string>
+    <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_desc">أدخل بريد حسابك وسنرسل رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_reset_btn_send">إرسال رابط التعيين</string>
+    <string name="auth_err_invalid_email">أدخل عنوان بريد إلكتروني صحيحاً.</string>
+    <string name="auth_err_empty_password">أدخل كلمة المرور الخاصة بك.</string>
+    <string name="auth_err_short_password">اختر كلمة مرور من 6 أحرف على الأقل.</string>
+    <string name="auth_err_reset_email">أدخل عنوان بريدك الإلكتروني لإعادة تعيين كلمة المرور.</string>
+    <string name="auth_info_reset_sent">تم إرسال رابط إعادة تعيين كلمة المرور إلى %1$s (راجع البريد الوارد أو الرسائل غير المرغوب فيها).</string>
+    <string name="auth_err_google_failed">تعذّر إكمال تسجيل الدخول عبر Google.</string>
+    <string name="auth_err_auth_failed">تعذّر إكمال المصادقة.</string>
+    <string name="auth_err_reset_failed">تعذّر إرسال بريد إعادة تعيين كلمة المرور.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle_format">التوزيع: %1$s</string>
+    <string name="settings_account_cloud_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_local_title">ملف محلي دون إنترنت</string>
+    <string name="settings_account_cloud_desc">سجّل الدخول اختيارياً بـ Google أو البريد لنسخ بطاقات خزانتك وتفضيلات الغسيل احتياطياً.</string>
+    <string name="settings_account_foss_desc">بناء مفتوح المصدر: دون إنترنت تماماً بلا متتبعات أو وصول للشبكة. تسمية خزانة محلية اختيارية.</string>
+    <string name="settings_btn_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_btn_set_local_label">تعيين تسمية الخزانة المحلية</string>
+    <string name="settings_signed_in_via">تم تسجيل الدخول عبر %1$s</string>
+    <string name="settings_syncing">جارٍ المزامنة...</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_subtitle">صبغة خلفية اختيارية (Android 12+)؛ إيقافها يحفظ طابع الكتان والدنيم النيلي.</string>
+    <string name="settings_haptics_title">اهتزاز نقر القرص الدوّار</string>
+    <string name="settings_haptics_subtitle">نقرات لمسية دقيقة عند تثبيت رموز العناية في قرص التصحيح.</string>
+    <string name="settings_clahe_title">تعزيز التباين العالي للبطاقات</string>
+    <string name="settings_clahe_subtitle">تحسين البطاقات المنسوجة الباهتة أو منخفضة التباين تلقائياً أثناء المسح.</string>
+    <string name="settings_fahrenheit_title">عرض درجات الحرارة بالفهرنهايت (°F)</string>
+    <string name="settings_fahrenheit_subtitle">عرض تحويلات فهرنهايت الأمريكية إلى جانب حدود مئوية ISO.</string>
+    <string name="settings_sub_title">الاشتراك والخطة</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag المجاني</string>
+    <string name="settings_sub_pro_desc">بطاقات خزانة غير محدودة (%1$d محفوظة)، فاحص الحمولة، محلل الألياف، ومستشار البقع العتيقة.</string>
+    <string name="settings_sub_free_desc">الأدوات المجانية نشطة (%1$d / 15 بطاقة خزانة). قارن الخطط أو افتح ميزات Pro.</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة ومقارنة الميزات</string>
+    <string name="settings_byok_title">مفتاح Gemini API الشخصي (اختياري)</string>
+    <string name="settings_byok_subtitle">يُحفظ حصرياً على هذا الجهاز ولا يُزامن أبداً مع النسخ السحابية.</string>
+    <string name="settings_byok_field_label">مفتاح Gemini API</string>
+    <string name="settings_cd_hide_api_key">إخفاء مفتاح API</string>
+    <string name="settings_cd_show_api_key">إظهار مفتاح API</string>
+    <string name="settings_byok_btn_save">حفظ محلياً</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_data_privacy_desc" formatted="false">رؤية رموز العناية الأساسية، كيمياء البقع، وتخزين الخزانة تعمل 100% على الجهاز دون إعلانات.</string>
+    <string name="settings_btn_clear_cache">مسح الذاكرة المؤقتة</string>
+    <string name="settings_btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_btn_terms">شروط الخدمة</string>
+    <string name="settings_about_title">حول التطبيق والمجتمع</string>
+    <string name="settings_btn_rate_app">تقييم التطبيق</string>
+    <string name="settings_btn_share_app">مشاركة لوم تاغ</string>
+    <string name="settings_btn_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">التراخيص</string>
+    <string name="settings_dev_title">المطوّر والمعاينة</string>
+    <string name="settings_dev_cd_collapse">طيّ المطوّر والمعاينة</string>
+    <string name="settings_dev_cd_expand">توسيع المطوّر والمعاينة</string>
+    <string name="settings_dev_pro_active">معاينة Pro نشطة</string>
+    <string name="settings_dev_free_active">المستوى المجاني نشط</string>
+    <string name="settings_dev_subtitle">بدّل بين الميزات المجانية و Pro للاختبار</string>
+    <string name="share_app_text">تعرّف على لوم تاغ — ماسح بطاقات عناية الغسيل ومختبر كيمياء البقع دون إنترنت: %1$s</string>
+    <string name="share_app_chooser">مشاركة لوم تاغ</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_licenses_title">التراخيص مفتوحة المصدر</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. ضمان FOSS دون إنترنت 100%: يزيل بناء LoomTag مفتوح المصدر إذن INTERNET في Android بالكامل. لا تغادر جهازك أي إطارات كاميرا أو بطاقات عناية أو قياسات تتبع.</string>
+    <string name="legal_privacy_foss_p2">2. تخزين محلي فقط: تُحفظ بطاقات خزانتك وحالة مؤقت البقع وتفضيلاتك محلياً في Android Room و DataStore.</string>
+    <string name="legal_privacy_foss_p3">3. صفر إعلانات ومتتبعات: لا يحتوي LoomTag على أي حزم تحليلات أو شبكات إعلانية أو تتبع لطرف ثالث.</string>
+    <string name="legal_privacy_foss_p4">4. تحكم المستخدم بالبيانات: صدّر خزانتك أو استوردها بصيغة JSON في أي وقت، أو امسح ذاكرة التصدير المؤقتة من الإعدادات.</string>
+    <string name="legal_privacy_play_p1">1. تصميم دون إنترنت أولاً: يعمل مسح رموز العناية و OCR ومعالجة كيمياء البقع وتخزين الخزانة محلياً على جهازك دون الحاجة لحساب.</string>
+    <string name="legal_privacy_play_p2">2. مزامنة سحابية اختيارية: إذا اخترت تسجيل الدخول بـ Google أو البريد وكلمة المرور، تُحفظ لقطة خزانتك وتفضيلات العرض بخصوصية تحت معرفك في قاعدة بيانات LoomTag المعزولة (loom-tag).</string>
+    <string name="legal_privacy_play_p3">3. مفتاح Gemini الشخصي: إذا أدخلت مفتاح Gemini API شخصياً، يظل مشفراً/مستثنى من النسخ على جهازك ولا يُرفع أبداً إلى سحابة LoomTag.</string>
+    <string name="legal_privacy_play_p4">4. حذف الحساب والبيانات: يمكنك حذف نسخك السحابية وحساب المصادقة نهائياً في أي وقت عبر الإعدادات -&gt; حذف الحساب.</string>
+    <string name="legal_terms_p1">1. إرشادات العناية بالملابس: يحلل LoomTag رموز العناية ISO 3758 / ASTM D5489 ويوفر معالجة بقع قائمة على الكيمياء للإرشاد المعلوماتي. تحقّق دائماً من البطاقات الباهتة واختبر موضعاً مخفياً على الأقمشة الحساسة أو المصبوغة أو العتيقة قبل المعالجة الكاملة.</string>
+    <string name="legal_terms_p2">2. دون ضمان: LoomTag مرخص بموجب Apache License 2.0 ويُقدّم كما هو دون مسؤولية عن تلف الملابس أو تداخل الألوان أو الانكماش.</string>
+    <string name="legal_terms_p3">3. الاشتراكات والمصدر المفتوح: المسح الأساسي وإسعاف البقع وحتى 15 بطاقة خزانة مجانية. ترقيات Pro الاختيارية على Google Play تفتح بطاقات غير محدودة ومخططات متقدمة.</string>
+    <string name="legal_licenses_p1">• تطبيق LoomTag — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android و tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition و Firebase SDKs — شروط Google Play</string>
+    <string name="legal_licenses_p4">• خطا Bricolage Grotesque و Figtree — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">تسجيل الخروج؟</string>
+    <string name="settings_logout_body">تبقى بطاقات خزانتك المحلية وتفضيلاتك آمنة على هذا الجهاز. ستتوقف المزامنة السحابية حتى تعود لتسجيل الدخول.</string>
+    <string name="settings_delete_title_step1">حذف الحساب السحابي؟</string>
+    <string name="settings_delete_title_step2">تأكيد الحذف النهائي</string>
+    <string name="settings_delete_body_step1">سيؤدي هذا إلى حذف حسابك السحابي (%1$s) نهائياً ومحو جميع نسخ الخزانة السحابية والتفضيلات المتزامنة. تبقى البطاقات المحلية على الجهاز ما لم يُزل التطبيق.</string>
+    <string name="settings_delete_body_step2">تأكيد نهائي: لا يمكن استرجاع حسابك السحابي ونسخك المتزامنة بعد الحذف.</string>
+    <string name="settings_deleting">جارٍ الحذف...</string>
+    <string name="settings_delete_forever">حذف نهائي</string>
+    <string name="settings_reauth_title">تحقق من تسجيل دخولك</string>
+    <string name="settings_reauth_body">لأمانك، يرجى التحقق من تسجيل دخول %1$s قبل حذف النسخ السحابية والحساب.</string>
+    <string name="settings_reauth_current_password">كلمة المرور الحالية</string>
+    <string name="settings_cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="settings_cd_show_password">إظهار كلمة المرور</string>
+    <string name="settings_reauth_verify_google">التحقق عبر Google</string>
+    <string name="settings_reauth_verify_delete">تحقق واحذف</string>
+    <string name="settings_clear_cache_title">مسح ذاكرة التصدير المؤقتة؟</string>
+    <string name="settings_clear_cache_body">يزيل ملفات التصدير المؤقتة من الذاكرة المؤقتة. لا تتأثر خزانتك الرقمية المحفوظة وتفضيلاتك.</string>
+    <string name="settings_import_title">استيراد نسخة الخزانة الاحتياطية</string>
+    <string name="settings_import_field_label">الصق النسخة الاحتياطية JSON المصدّرة</string>
+    <string name="settings_banner_synced_restored">تمت مزامنة %1$d بطاقة واستعادة %2$d من السحابة.</string>
+    <string name="settings_banner_backup_updated">تم تحديث النسخة السحابية (%1$d بطاقة عناية).</string>
+    <string name="settings_banner_signed_out">تم تسجيل الخروج. تظل خزانتك المحلية آمنة على هذا الجهاز.</string>
+    <string name="settings_banner_reauth_failed">فشل التحقق من تسجيل الدخول.</string>
+    <string name="settings_chooser_export_backup">تصدير نسخة خزانة لوم تاغ الاحتياطية</string>
+    <string name="settings_banner_backup_write_failed">تعذّرت كتابة ملف النسخة الاحتياطية.</string>
+    <string name="settings_banner_no_share_app">تمت كتابة النسخة في الذاكرة المؤقتة، لكن لم يُعثر على تطبيق مشاركة.</string>
+    <string name="settings_banner_backup_shared">تم فتح قائمة المشاركة لنسخة الخزانة JSON.</string>
+    <string name="settings_banner_cache_cleared">تم مسح ذاكرة التصدير المؤقتة (~%1$d كيلوبايت). الخزانة المحفوظة سليمة.</string>
+    <string name="settings_banner_cache_already_clean">الذاكرة المؤقتة نظيفة بالفعل. الخزانة المحفوظة سليمة.</string>
+    <string name="settings_banner_account_deleted">تم حذف الحساب والنسخ السحابية نهائياً. تم الرجوع للوضع دون إنترنت.</string>
+    <string name="settings_banner_byok_removed">تمت إزالة مفتاح Gemini الشخصي من هذا الجهاز.</string>
+    <string name="settings_banner_byok_saved">تم حفظ مفتاح Gemini الشخصي على هذا الجهاز.</string>
+</resources>

@@ -8,4 +8,529 @@
     <string name="shortcut_stain_long">Open Stain SOS triage</string>
     <string name="shortcut_load_short">Load check</string>
     <string name="shortcut_load_long">Check wash load</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_stain">Stain SOS</string>
+    <string name="nav_wardrobe">Wardrobe</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_done">Done</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_import">Import</string>
+    <string name="action_undo">Undo</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">Plans</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Follow System</string>
+    <string name="theme_light">Unbleached Linen</string>
+    <string name="theme_dark">Indigo Denim</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">Wash Load &amp; Stain SOS</string>
+    <string name="widget_no_load_planned">No load planned yet</string>
+    <string name="widget_delicates_pinned_format">%1$d delicate pinned · %2$s</string>
+    <string name="widget_no_pinned_delicates">No pinned delicates yet</string>
+    <string name="widget_action_scan">Scan</string>
+    <string name="widget_action_wine">Wine</string>
+    <string name="widget_action_grease">Grease</string>
+    <string name="widget_action_blood">Blood</string>
+    <string name="notif_channel_name">Stain Triage Timer</string>
+    <string name="notif_channel_desc">Step-by-step hands-free stain treatment reminders</string>
+    <string name="notif_action_finish">Finish</string>
+    <string name="notif_action_next_step">Next step</string>
+    <string name="notif_step_header_format">%1$s on %2$s · Step %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">Wash</string>
+    <string name="care_category_bleach">Bleach</string>
+    <string name="care_category_tumble_dry">Tumble dry</string>
+    <string name="care_category_natural_dry">Natural dry</string>
+    <string name="care_category_iron">Iron</string>
+    <string name="care_category_dry_clean">Professional care</string>
+    <string name="agitation_normal">Normal cycle</string>
+    <string name="agitation_permanent_press">Gentle / synthetics cycle</string>
+    <string name="agitation_delicate">Very gentle / wool cycle</string>
+    <string name="agitation_hand">Hand wash only</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">Machine wash %1$d °C</string>
+    <string name="symbol_wash_title_gentle">Machine wash %1$d °C · gentle</string>
+    <string name="symbol_wash_title_very_gentle">Machine wash %1$d °C · very gentle</string>
+    <string name="symbol_wash_desc">Machine wash at or below %1$d °C. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">Machine wash at or below %1$d °C. %2$s. Reduced spin, lower agitation.</string>
+    <string name="symbol_wash_hand_title">Hand wash only</string>
+    <string name="symbol_wash_hand_desc">Hand wash in lukewarm water up to 40 °C. Do not wring; squeeze gently.</string>
+    <string name="symbol_wash_no_title">Do not wash</string>
+    <string name="symbol_wash_no_desc">Not water washable. Professional cleaning or spot clean only.</string>
+    <string name="symbol_bleach_any_title">Any bleach allowed</string>
+    <string name="symbol_bleach_any_desc">Chlorine or oxygen bleach may be used when needed.</string>
+    <string name="symbol_bleach_oxygen_title">Oxygen / non-chlorine bleach only</string>
+    <string name="symbol_bleach_oxygen_desc">Use only oxygen (peroxide / percarbonate) bleach. No chlorine.</string>
+    <string name="symbol_bleach_no_title">Do not bleach</string>
+    <string name="symbol_bleach_no_desc">No chlorine or oxygen bleach, including bleach-containing detergents.</string>
+    <string name="symbol_tumble_high_title">Tumble dry, normal heat</string>
+    <string name="symbol_tumble_high_desc">Tumble dry at normal temperature (max exhaust 80 °C).</string>
+    <string name="symbol_tumble_low_title">Tumble dry, low heat</string>
+    <string name="symbol_tumble_low_desc">Tumble dry on low / delicate heat only (max exhaust 60 °C).</string>
+    <string name="symbol_tumble_no_title">Do not tumble dry</string>
+    <string name="symbol_tumble_no_desc">Machine drying will shrink or damage this garment. Air dry instead.</string>
+    <string name="symbol_dry_line_title">Line dry</string>
+    <string name="symbol_dry_line_desc">Hang on a line or rack to dry.</string>
+    <string name="symbol_dry_drip_title">Drip dry</string>
+    <string name="symbol_dry_drip_desc">Hang soaking wet without wringing or spinning.</string>
+    <string name="symbol_dry_flat_title">Dry flat</string>
+    <string name="symbol_dry_flat_desc">Lay flat on a towel to keep shape — typical for knitwear and wool.</string>
+    <string name="symbol_dry_shade_title">Dry in shade</string>
+    <string name="symbol_dry_shade_desc">Dry away from direct sunlight to prevent fading and yellowing.</string>
+    <string name="symbol_iron_high_title">Iron, high heat (200 °C)</string>
+    <string name="symbol_iron_high_desc">Iron at up to 200 °C — cotton and linen setting.</string>
+    <string name="symbol_iron_medium_title">Iron, medium heat (150 °C)</string>
+    <string name="symbol_iron_medium_desc">Iron at up to 150 °C — wool, polyester and silk setting.</string>
+    <string name="symbol_iron_low_title">Iron, low heat (110 °C)</string>
+    <string name="symbol_iron_low_desc">Iron at up to 110 °C without steam — acrylic, nylon, acetate setting.</string>
+    <string name="symbol_iron_no_title">Do not iron</string>
+    <string name="symbol_iron_no_desc">Heat will melt or glaze the fibres. Do not iron or steam.</string>
+    <string name="symbol_dryclean_p_title">Dry clean (P)</string>
+    <string name="symbol_dryclean_p_desc">Professional dry cleaning in perchloroethylene or hydrocarbon solvents.</string>
+    <string name="symbol_dryclean_f_title">Dry clean (F)</string>
+    <string name="symbol_dryclean_f_desc">Professional dry cleaning in hydrocarbon solvents only — gentle process.</string>
+    <string name="symbol_wetclean_w_title">Professional wet clean (W)</string>
+    <string name="symbol_wetclean_w_desc">Professional wet cleaning with controlled water processes.</string>
+    <string name="symbol_dryclean_no_title">Do not dry clean</string>
+    <string name="symbol_dryclean_no_desc">Solvents will damage this garment — no professional dry cleaning.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">Cotton</string>
+    <string name="fiber_linen">Linen</string>
+    <string name="fiber_viscose">Viscose</string>
+    <string name="fiber_wool">Wool</string>
+    <string name="fiber_cashmere">Cashmere</string>
+    <string name="fiber_silk">Silk</string>
+    <string name="fiber_polyester">Polyester</string>
+    <string name="fiber_polyamide">Polyamide</string>
+    <string name="fiber_elastane">Elastane</string>
+    <string name="fiber_acrylic">Acrylic</string>
+    <string name="fiber_acetate">Acetate</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">Normal 40–60 °C wash (95 °C for plain whites; 30 °C for darks or denim).</string>
+    <string name="fabric_guide_cotton_detergent">Standard bio/enzyme detergent; oxygen bleach safe for whites and colourfast items.</string>
+    <string name="fabric_guide_cotton_dry_iron">Line dry or low-to-normal tumble dry; iron damp on high (up to 200 °C).</string>
+    <string name="fabric_guide_linen_cycle">Gentle 40 °C wash (up to 60 °C for undyed); avoid overloading to limit creasing.</string>
+    <string name="fabric_guide_linen_detergent">Mild liquid detergent; avoid chlorine bleach which weakens flax fibres.</string>
+    <string name="fabric_guide_linen_dry_iron">Line or flat dry in shade; iron damp at high heat (200 °C) with steam.</string>
+    <string name="fabric_guide_viscose_cycle">Gentle 30 °C cycle with low spin; cellulose fibres lose strength when soaked.</string>
+    <string name="fabric_guide_viscose_detergent">Mild liquid detergent; no chlorine bleach and skip heavy agitation.</string>
+    <string name="fabric_guide_viscose_dry_iron">Do not tumble dry; reshape damp and dry flat or on a wide hanger; warm iron inside out.</string>
+    <string name="fabric_guide_wool_cycle">Cold 30 °C wool/very-gentle cycle or hand wash; rapid temp changes cause felting.</string>
+    <string name="fabric_guide_wool_detergent">pH-neutral wool detergent only — never enzyme (bio) detergent or bleach.</string>
+    <string name="fabric_guide_wool_dry_iron">Roll in a towel to press water out, dry flat; steam lightly or press with damp cloth.</string>
+    <string name="fabric_guide_cashmere_cycle">Hand wash cool (max 30 °C) or certified wool programme with zero wringing.</string>
+    <string name="fabric_guide_cashmere_detergent">pH-neutral cashmere/wool wash only; zero enzymes, brighteners, or fabric softener.</string>
+    <string name="fabric_guide_cashmere_dry_iron">Press gently in a towel and dry flat away from radiators; never hang wet.</string>
+    <string name="fabric_guide_silk_cycle">Cool hand wash (max 30 °C) or mesh-bag delicate cycle; soak no longer than 5 minutes.</string>
+    <string name="fabric_guide_silk_detergent">pH-neutral silk shampoo; never enzyme detergent, vinegar soaks, or bleach.</string>
+    <string name="fabric_guide_silk_dry_iron">Dry flat in shade out of direct sun; iron dry or barely damp on low/medium inside out.</string>
+    <string name="fabric_guide_polyester_cycle">Permanent press / synthetics 30–40 °C; remove promptly to avoid set-in creases.</string>
+    <string name="fabric_guide_polyester_detergent">Standard liquid detergent; skip fabric softener on technical or athletic knits.</string>
+    <string name="fabric_guide_polyester_dry_iron">Low-heat tumble or line dry; medium/low iron (max 150 °C) if needed.</string>
+    <string name="fabric_guide_polyamide_cycle">Gentle 30–40 °C wash; wash inside a mesh bag if snagging is a risk.</string>
+    <string name="fabric_guide_polyamide_detergent">Mild liquid detergent; avoid chlorine bleach which yellows nylon.</string>
+    <string name="fabric_guide_polyamide_dry_iron">Air dry or low tumble dry only; cool iron (max 110 °C) without steam.</string>
+    <string name="fabric_guide_elastane_cycle">Cold 30 °C gentle wash; high heat permanently breaks elastic recovery.</string>
+    <string name="fabric_guide_elastane_detergent">Mild detergent; strictly avoid chlorine bleach and fabric softeners.</string>
+    <string name="fabric_guide_elastane_dry_iron">Air dry in shade; never tumble dry hot and do not iron stretch zones.</string>
+    <string name="fabric_guide_acrylic_cycle">Gentle 30–40 °C wash inside out to reduce pilling; short low-speed spin.</string>
+    <string name="fabric_guide_acrylic_detergent">Mild detergent; oxygen bleach only if label permits.</string>
+    <string name="fabric_guide_acrylic_dry_iron">Dry flat or low tumble; never high heat — acrylic softens and glazes easily.</string>
+    <string name="fabric_guide_acetate_cycle">Dry clean (F/P) preferred, or cool hand wash without twisting when label allows.</string>
+    <string name="fabric_guide_acetate_detergent">Mild neutral wash only; strictly avoid acetone, alcohol, and strong alkalis.</string>
+    <string name="fabric_guide_acetate_dry_iron">Never tumble dry; dry flat in shade and press on low (110 °C) using a press cloth.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">Red wine</string>
+    <string name="stain_coffee_tea">Coffee &amp; tea</string>
+    <string name="stain_blood">Blood</string>
+    <string name="stain_grease">Grease &amp; oil</string>
+    <string name="stain_ink">Ink</string>
+    <string name="stain_grass">Grass</string>
+    <string name="stain_chocolate">Chocolate</string>
+    <string name="stain_makeup">Makeup</string>
+    <string name="stain_sweat">Sweat &amp; deodorant</string>
+    <string name="stain_mud">Mud</string>
+    <string name="stain_tomato">Tomato sauce</string>
+
+    <string name="fabric_cotton">Cotton &amp; denim</string>
+    <string name="fabric_linen">Linen</string>
+    <string name="fabric_synthetic">Polyester &amp; nylon</string>
+    <string name="fabric_viscose">Viscose &amp; rayon</string>
+    <string name="fabric_wool">Wool &amp; cashmere</string>
+    <string name="fabric_silk">Silk</string>
+
+    <string name="trim_vintage">Vintage / fragile</string>
+    <string name="trim_metallic">Metallic trim / hardware</string>
+    <string name="trim_acetate">Acetate lining</string>
+    <string name="trim_beaded">Beaded / sequined</string>
+    <string name="trim_raw_indigo">Raw indigo denim</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">Everyday 40°C</string>
+    <string name="cycle_whites_60">Whites 60°C</string>
+    <string name="cycle_darks_cold">Darks Cold</string>
+    <string name="cycle_delicates">Delicates</string>
+    <string name="cycle_wool_hand">Wool / Hand</string>
+    <string name="cycle_dry_clean_only">Dry Clean</string>
+
+    <string name="seasonal_clean_before_store">Wash or dry-clean before storing</string>
+    <string name="seasonal_treat_stains">Check &amp; treat hidden sweat/food stains</string>
+    <string name="seasonal_dry_completely">Dry completely (zero dampness)</string>
+    <string name="seasonal_breathable_storage">Store in breathable cotton bag / cedar</string>
+    <string name="seasonal_no_wire_hangers">Avoid wire hangers on knitwear</string>
+
+    <string name="demo_merino_title">Merino Wool Sweater</string>
+    <string name="demo_merino_subtitle" formatted="false">100% Wool · Cold hand wash · Dry flat</string>
+    <string name="demo_denim_title">Raw Selvedge Denim</string>
+    <string name="demo_denim_subtitle" formatted="false">98% Cotton, 2% Elastane · Cold gentle · Line dry</string>
+    <string name="demo_linen_title">Crisp Linen Oxford</string>
+    <string name="demo_linen_subtitle" formatted="false">62% Linen, 38% Viscose · 40 °C gentle · Shade dry</string>
+    <string name="demo_silk_title">Structured Silk Blazer</string>
+    <string name="demo_silk_subtitle" formatted="false">70% Silk, 30% Acetate · Dry clean (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: Not assigned</string>
+    <string name="badge_adjust_cd">Adjust %1$s symbol</string>
+    <string name="badge_tap_to_assign">Tap to assign</string>
+    <string name="slot_source_glyph">Icon</string>
+    <string name="slot_source_text">Text</string>
+    <string name="slot_source_fused">Matched</string>
+    <string name="slot_source_manual">Edited</string>
+    <string name="tumbler_title_format">Adjust %1$s Symbol</string>
+    <string name="tumbler_subtitle">Tap a tumbler tile to snap the exact ISO symbol for worn or folded tags.</string>
+    <string name="tumbler_clear_slot">Clear Slot</string>
+    <string name="tumbler_lock_symbol">Lock Symbol</string>
+    <string name="tumbler_empty_title">No symbol assigned to this slot</string>
+    <string name="tumbler_empty_desc">Clear this slot if the garment label omits this care step.</string>
+    <string name="text_preview_header">TEXT CARE LABEL</string>
+    <string name="text_preview_fallback">Care label text decoded</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Lab</string>
+    <string name="scan_header_subtitle_format">%1$s · Offline Care Decoder</string>
+    <string name="scan_engine_vision_bench">Tactile Vision Bench</string>
+    <string name="scan_engine_care_bench">Care Label Bench</string>
+    <string name="scan_engine_text_decoder">Care Text Decoder</string>
+    <string name="scan_cd_save_card">Save care card</string>
+    <string name="scan_btn_save_wardrobe">Save Care Card to Wardrobe (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">Live care-tag camera viewfinder</string>
+    <string name="scan_cd_label_preview">High-contrast care label preview</string>
+    <string name="scan_clarity_format">Tag clarity: %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">Text label decoder active</string>
+    <string name="scan_cd_clahe_on">High-contrast boost on</string>
+    <string name="scan_cd_clahe_off">High-contrast boost off</string>
+    <string name="scan_cd_torch_on">Camera torch on</string>
+    <string name="scan_cd_torch_off">Camera torch off</string>
+    <string name="scan_cd_resume_scan">Resume live scan</string>
+    <string name="scan_cd_freeze_frame">Freeze frame</string>
+    <string name="scan_btn_demo_bench">Demo Bench</string>
+    <string name="scan_btn_macro_camera">Macro Camera</string>
+    <string name="scan_btn_photo">Photo</string>
+    <string name="scan_btn_tag_text">Tag Text</string>
+    <string name="scan_verdict_caution_format">Caution: %1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d care symbol(s) decoded · Tap any tile to adjust</string>
+    <string name="scan_verdict_ready">Ready to decode: point at a care tag, pick a photo, or paste label text.</string>
+    <string name="scan_pro_fiber_title">Multi-Tag &amp; Fiber-Blend Parser</string>
+    <string name="scan_pro_fiber_summary" formatted="false">Extract fiber percentages (e.g. 62% Viscose / 38% Linen) &amp; hidden warnings.</string>
+    <string name="scan_fiber_section_title">Fiber Blend &amp; Tag Warnings (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">Scan or paste care text with percentages (e.g. 80% Wool, 20% Nylon) to parse blend.</string>
+    <string name="scan_paste_dialog_title">Decode Care Tag Text</string>
+    <string name="scan_paste_field_label">Paste printed label text</string>
+    <string name="scan_paste_btn_decode">Decode</string>
+    <string name="scan_save_dialog_title">Save Care Card</string>
+    <string name="scan_save_default_category">Sweater</string>
+    <string name="scan_save_field_name">Garment Name</string>
+    <string name="scan_save_field_category">Category (Top, Knit, Coat)</string>
+    <string name="scan_save_pin_delicate">Pin delicate alert to Widget</string>
+    <string name="scan_save_btn_save">Save Card</string>
+    <string name="scan_err_decode_image">Could not decode selected care-tag image.</string>
+    <string name="scan_err_read_pixels">Could not read pixels from selected image.</string>
+    <string name="scan_err_image_too_large">Image too large to analyze.</string>
+    <string name="scan_err_analyze_image">Unable to analyze selected image.</string>
+    <string name="scan_banner_decoded_cues">Decoded %1$d care cue(s) from text.</string>
+    <string name="scan_banner_saved_card">Saved \"%1$s\" to Digital Wardrobe.</string>
+    <string name="scan_banner_free_limit">Free wardrobe limit (15 cards) reached. Upgrade to Pro in Settings for unlimited cards.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">Stain &amp; Symbol Lab</string>
+    <string name="stain_subtitle">Stain × Fabric chemistry triage &amp; ISO 3758 reference</string>
+    <string name="stain_tab_triage">Stain SOS</string>
+    <string name="stain_tab_glossary">Symbol Glossary</string>
+    <string name="stain_glossary_empty_format">No care symbols or fabrics match \"%1$s\".</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$dm soak</string>
+    <string name="stain_btn_active_notif">Active in Notification</string>
+    <string name="stain_btn_pin_alert">Pin Step Alert</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · Max %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. Stain Type</string>
+    <string name="stain_selector_fabric_heading">2. Fabric Type</string>
+    <string name="stain_silk_warning">Delicate silk + oil/dye warning: consider dry-cleaning before home treatment.</string>
+    <string name="stain_pro_complex_title">Complex Stain &amp; Vintage Advisor</string>
+    <string name="stain_pro_complex_summary">Multi-stain collisions, mixed fibers, fragile trims &amp; optional personal Gemini AI.</string>
+    <string name="stain_complex_title">Complex &amp; Vintage Garment Advisor (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">Single Stain</string>
+    <string name="stain_complex_blend_format">Blend: %1$s</string>
+    <string name="stain_complex_no_second_fiber">No 2nd Fiber</string>
+    <string name="stain_complex_btn_run">Run Offline Chemistry Plan</string>
+    <string name="stain_complex_asking_gemini">Asking Gemini...</string>
+    <string name="stain_complex_btn_ask_gemini">Ask Personal Gemini</string>
+    <string name="stain_glossary_search_label">Search symbols, °C, or fabrics</string>
+    <string name="stain_err_gemini_format">Could not reach Gemini: %1$s</string>
+    <string name="stain_err_request_failed">Request failed</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">Digital Wardrobe</string>
+    <string name="wardrobe_subtitle_pro">%1$d cards · Pro Unlimited</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d free cards</string>
+    <string name="wardrobe_tab_closet">Closet Cards</string>
+    <string name="wardrobe_tab_load_check">Load Checker</string>
+    <string name="wardrobe_delete_title">Remove Garment?</string>
+    <string name="wardrobe_delete_body">Remove \"%1$s\" from your Digital Wardrobe?</string>
+    <string name="wardrobe_filter_empty">No garments match your current search or cycle filter.</string>
+    <string name="wardrobe_pro_export_title">Unlimited Closet + Export</string>
+    <string name="wardrobe_pro_export_summary">Unlock unlimited care cards, seasonal checklists, and Markdown care sheets.</string>
+    <string name="wardrobe_empty_title">No garments saved yet</string>
+    <string name="wardrobe_empty_subtitle">Save decoded care labels here or load 4 sample garments to test the Load Checker.</string>
+    <string name="wardrobe_btn_scan_tag">Scan Tag</string>
+    <string name="wardrobe_btn_load_samples">Load 4 Samples</string>
+    <string name="wardrobe_search_label">Search garment or fiber</string>
+    <string name="wardrobe_btn_export_backup">Export Backup</string>
+    <string name="wardrobe_btn_import_backup">Import Backup</string>
+    <string name="wardrobe_btn_care_sheet">Care Sheet</string>
+    <string name="wardrobe_cd_unpin_format">Unpin %1$s from widget</string>
+    <string name="wardrobe_cd_pin_format">Pin %1$s to widget</string>
+    <string name="wardrobe_cd_remove_format">Remove %1$s</string>
+    <string name="wardrobe_no_symbols">No care symbols decoded</string>
+    <string name="wardrobe_seasonal_checklist_format">Seasonal Storage Checklist (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">Smart Laundry Load Checker</string>
+    <string name="wardrobe_pro_load_summary">Select 2-6 garments to catch wool/heat shrink or bleed conflicts before washing.</string>
+    <string name="wardrobe_load_select_heading">Select garments in pile (%1$d)</string>
+    <string name="wardrobe_btn_select_all">Select All</string>
+    <string name="wardrobe_load_min_hint">Select at least 2 garments above to check compatibility.</string>
+    <string name="wardrobe_load_suggested_split">Suggested Split:</string>
+    <string name="wardrobe_btn_pin_load">Pin Load Summary to Widget</string>
+    <string name="wardrobe_import_title">Import Backup</string>
+    <string name="wardrobe_import_field_label">Paste backup text</string>
+    <string name="wardrobe_banner_pinned_widget">Pinned load plan to Home Widget.</string>
+    <string name="wardrobe_banner_removed_format">Removed \"%1$s\".</string>
+    <string name="wardrobe_banner_restored_format">Restored \"%1$s\".</string>
+    <string name="wardrobe_banner_seeded">Added 4 sample wardrobe cards.</string>
+    <string name="wardrobe_chooser_care_sheet">Export Wardrobe Care Sheet</string>
+    <string name="wardrobe_chooser_backup">Export Wardrobe Backup</string>
+    <string name="wardrobe_err_write_export">Could not write export file (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">No compatible share target found for %1$s.</string>
+    <string name="wardrobe_import_partial">Imported %1$d of %2$d cards (Free limit %3$d).</string>
+    <string name="wardrobe_import_success">Imported %1$d garment care card(s).</string>
+    <string name="wardrobe_import_limit">Free limit (%1$d cards) reached. Unlock Pro for unlimited.</string>
+    <string name="wardrobe_import_empty">No valid garment care cards found in backup text.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_monthly_period">per month</string>
+    <string name="plan_yearly_title">Yearly</string>
+    <string name="plan_yearly_period">per year</string>
+    <string name="plan_yearly_badge" formatted="false">Save 44%</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_lifetime_period">one-time unlock</string>
+    <string name="plan_lifetime_badge">Best Value</string>
+    <string name="plans_top_title">Plans &amp; Pro Features</string>
+    <string name="plans_hero_pro_title">LoomTag Pro Active</string>
+    <string name="plans_hero_free_title">LoomTag Free Plan</string>
+    <string name="plans_hero_pro_subtitle">Unlimited wardrobe cards, load compatibility checker, and vintage stain advisor unlocked.</string>
+    <string name="plans_hero_free_subtitle">Every core scanner, stain protocol, and 15 wardrobe cards are free forever. Upgrade anytime.</string>
+    <string name="plans_comparison_title">Free vs Pro Comparison</string>
+    <string name="plans_avail_free_pro">Free &amp; Pro</string>
+    <string name="plans_avail_cards">15 Free · Unlimited Pro</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">Macro Camera + High-Contrast Boost + Torch</string>
+    <string name="plans_feature_2">ISO 3758 Symbol Decoder &amp; Tumbler Dial</string>
+    <string name="plans_feature_3">Stain × Fabric Triage + Sink Timer Alerts</string>
+    <string name="plans_feature_4">Home Screen Widget &amp; Share Target</string>
+    <string name="plans_feature_5">Digital Wardrobe Care Cards</string>
+    <string name="plans_feature_6">Multilingual Fiber-Blend &amp; Warning Parser</string>
+    <string name="plans_feature_7">Smart Load Compatibility Checker &amp; Split</string>
+    <string name="plans_feature_8">Seasonal Storage Checklists &amp; Care Sheet</string>
+    <string name="plans_feature_9">Complex Stain &amp; Vintage Trim Advisor</string>
+    <string name="plans_choose_title">Choose Your Plan</string>
+    <string name="plans_switch_preview">Switch Active Preview (%1$s)</string>
+    <string name="plans_unlock_pro">Unlock LoomTag Pro (%1$s)</string>
+    <string name="plans_btn_restore">Restore Purchases</string>
+    <string name="plans_btn_manage">Manage Subscription</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">Email &amp; Password</string>
+    <string name="auth_method_local">Local Profile</string>
+    <string name="auth_hero_cloud_title">Optional Cloud Backup</string>
+    <string name="auth_hero_offline_title">Offline-First Privacy</string>
+    <string name="auth_hero_cloud_subtitle">Back up garment care cards &amp; preferences across devices. Core scanning never requires sign-in.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">Open-source build: zero internet access, zero trackers, and 100% local Room storage.</string>
+    <string name="auth_btn_continue_offline_later">Continue Offline (Not Now)</string>
+    <string name="auth_top_title">Account</string>
+    <string name="auth_btn_skip">Skip</string>
+    <string name="auth_google_card_title">1-Tap Cloud Sync</string>
+    <string name="auth_google_desc_live">Sign in with Google for encrypted cloud wardrobe backup.</string>
+    <string name="auth_google_desc_preview">Cloud services are in local preview mode on this build — test sign-in anytime.</string>
+    <string name="auth_btn_continue_google">Continue with Google</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_create_account">Create Account</string>
+    <string name="auth_field_display_name">Display Name (Optional)</string>
+    <string name="auth_field_email">Email Address</string>
+    <string name="auth_field_password_create">Password (6+ chars)</string>
+    <string name="auth_field_password">Password</string>
+    <string name="auth_btn_forgot_password">Forgot Password?</string>
+    <string name="auth_foss_card_title" formatted="false">100% Local FOSS Edition</string>
+    <string name="auth_foss_card_desc">This open-source edition removes network permissions and cloud SDKs completely. Use JSON Backup in Wardrobe or Settings to move your care cards between devices.</string>
+    <string name="auth_foss_field_label">Local Closet Label (Optional)</string>
+    <string name="auth_foss_btn_save">Save Label</string>
+    <string name="auth_foss_btn_continue">Continue Offline</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_desc">Enter your account email and we will send a password reset link.</string>
+    <string name="auth_reset_btn_send">Send Reset Link</string>
+    <string name="auth_err_invalid_email">Enter a valid email address.</string>
+    <string name="auth_err_empty_password">Enter your password.</string>
+    <string name="auth_err_short_password">Choose a password with at least 6 characters.</string>
+    <string name="auth_err_reset_email">Enter your email address to reset your password.</string>
+    <string name="auth_info_reset_sent">Password reset link sent to %1$s (check inbox or spam).</string>
+    <string name="auth_err_google_failed">Google Sign-In could not complete.</string>
+    <string name="auth_err_auth_failed">Authentication could not complete.</string>
+    <string name="auth_err_reset_failed">Could not send password reset email.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle_format">Distribution: %1$s</string>
+    <string name="settings_account_cloud_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_local_title">Local Offline Profile</string>
+    <string name="settings_account_cloud_desc">Sign in optionally with Google or email to back up your wardrobe care cards &amp; laundry preferences.</string>
+    <string name="settings_account_foss_desc">Open-source build: offline-only with zero trackers or network access. Optional local closet label.</string>
+    <string name="settings_btn_sign_in_create">Sign In / Create Account</string>
+    <string name="settings_btn_set_local_label">Set Local Closet Label</string>
+    <string name="settings_signed_in_via">Signed in via %1$s</string>
+    <string name="settings_syncing">Syncing...</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_prefs_title">App Preferences</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Optional wallpaper tint (Android 12+); off keeps Linen &amp; Indigo Denim signature.</string>
+    <string name="settings_haptics_title">Tumbler-Click Haptics</string>
+    <string name="settings_haptics_subtitle">Crisp mechanical clicks when snapping care symbols in the correction dial.</string>
+    <string name="settings_clahe_title">High-Contrast Label Boost</string>
+    <string name="settings_clahe_subtitle">Enhance faded or low-contrast woven labels automatically during scanning.</string>
+    <string name="settings_fahrenheit_title">Show Temperatures in Fahrenheit (°F)</string>
+    <string name="settings_fahrenheit_subtitle">Display US Fahrenheit conversions alongside ISO Celsius limits.</string>
+    <string name="settings_sub_title">Subscription &amp; Plan</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag Free</string>
+    <string name="settings_sub_pro_desc">Unlimited wardrobe cards (%1$d saved), Load Checker, fiber parser, &amp; vintage stain advisor.</string>
+    <string name="settings_sub_free_desc">Free tools active (%1$d / 15 wardrobe cards). Compare plans or unlock Pro features.</string>
+    <string name="settings_btn_manage_plan">Manage Plan &amp; Compare Features</string>
+    <string name="settings_byok_title">Personal Gemini API Key (Optional)</string>
+    <string name="settings_byok_subtitle">Stored strictly on this device and never synced to cloud backups.</string>
+    <string name="settings_byok_field_label">Gemini API Key</string>
+    <string name="settings_cd_hide_api_key">Hide API key</string>
+    <string name="settings_cd_show_api_key">Show API key</string>
+    <string name="settings_byok_btn_save">Save Locally</string>
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_data_privacy_desc" formatted="false">Core care-symbol vision, stain chemistry, and wardrobe storage run 100% on-device with zero ads.</string>
+    <string name="settings_btn_clear_cache">Clear Cache</string>
+    <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_btn_terms">Terms of Service</string>
+    <string name="settings_about_title">About &amp; Community</string>
+    <string name="settings_btn_rate_app">Rate App</string>
+    <string name="settings_btn_share_app">Share LoomTag</string>
+    <string name="settings_btn_send_feedback">Send Feedback</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Licenses</string>
+    <string name="settings_dev_title">Developer &amp; Preview</string>
+    <string name="settings_dev_cd_collapse">Collapse Developer &amp; Preview</string>
+    <string name="settings_dev_cd_expand">Expand Developer &amp; Preview</string>
+    <string name="settings_dev_pro_active">Pro Preview Active</string>
+    <string name="settings_dev_free_active">Free Tier Active</string>
+    <string name="settings_dev_subtitle">Switch between Free &amp; Pro features for testing</string>
+    <string name="share_app_text">Check out LoomTag — offline laundry care label scanner &amp; stain chemistry lab: %1$s</string>
+    <string name="share_app_chooser">Share LoomTag</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_licenses_title">Open-Source Licenses</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. 100% Offline FOSS Guarantee: The open-source LoomTag build removes the Android INTERNET permission completely. No camera frames, care tags, wardrobe cards, or telemetry ever leave your device.</string>
+    <string name="legal_privacy_foss_p2">2. Local Storage Only: Your wardrobe care cards, stain timer state, and preferences are stored locally in Android Room and DataStore.</string>
+    <string name="legal_privacy_foss_p3">3. Zero Ads &amp; Trackers: LoomTag contains zero analytics SDKs, zero ad networks, and zero third-party tracking.</string>
+    <string name="legal_privacy_foss_p4">4. User Data Control: Export or import your wardrobe as JSON anytime, or clear temporary cache from Settings.</string>
+    <string name="legal_privacy_play_p1">1. Offline-First Design: Care-symbol scanning, OCR, stain chemistry triage, and wardrobe storage run locally on your device without requiring an account.</string>
+    <string name="legal_privacy_play_p2">2. Optional Cloud Sync: If you opt in to Google Sign-In or Email &amp; Password, your wardrobe snapshot and display preferences are stored privately under your user ID in LoomTag\'s isolated database (loom-tag).</string>
+    <string name="legal_privacy_play_p3">3. Personal Gemini Key: If you enter a personal Gemini API key, it remains encrypted/excluded from backups on your device and is never uploaded to LoomTag cloud storage.</string>
+    <string name="legal_privacy_play_p4">4. Account &amp; Data Deletion: You can permanently delete your cloud backups and authentication account anytime via Settings -&gt; Delete Account.</string>
+    <string name="legal_terms_p1">1. Garment Care Guidance: LoomTag decodes ISO 3758 / ASTM D5489 care symbols and provides chemistry-based stain triage for informational guidance. Always verify worn tags and spot-test delicate, dyed, or vintage fabrics in an inconspicuous seam before full treatment.</string>
+    <string name="legal_terms_p2">2. No Warranty: LoomTag is licensed under Apache License 2.0 and provided as-is without liability for garment wear, dye transfer, or shrinkage.</string>
+    <string name="legal_terms_p3">3. Subscriptions &amp; Open Source: Core scanning, stain triage, and up to 15 wardrobe cards are free. Optional Pro upgrades on Google Play unlock unlimited cards and advanced planners.</string>
+    <string name="legal_licenses_p1">• LoomTag Application — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDKs — Google Play Terms</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque &amp; Figtree Fonts — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">Log Out?</string>
+    <string name="settings_logout_body">Your local wardrobe cards and preferences stay safe on this device. Cloud sync will pause until you sign back in.</string>
+    <string name="settings_delete_title_step1">Delete Cloud Account?</string>
+    <string name="settings_delete_title_step2">Confirm Permanent Deletion</string>
+    <string name="settings_delete_body_step1">This will permanently delete your cloud account (%1$s) and erase all synced cloud wardrobe backups and synced preferences. On-device local cards remain unless uninstalled.</string>
+    <string name="settings_delete_body_step2">Final confirmation: your cloud account and synced backups cannot be recovered once deleted.</string>
+    <string name="settings_deleting">Deleting...</string>
+    <string name="settings_delete_forever">Delete Forever</string>
+    <string name="settings_reauth_title">Verify Your Sign-In</string>
+    <string name="settings_reauth_body">For your security, please verify your %1$s sign-in before we delete your cloud backups and account.</string>
+    <string name="settings_reauth_current_password">Current Password</string>
+    <string name="settings_cd_hide_password">Hide password</string>
+    <string name="settings_cd_show_password">Show password</string>
+    <string name="settings_reauth_verify_google">Verify with Google</string>
+    <string name="settings_reauth_verify_delete">Verify &amp; Delete</string>
+    <string name="settings_clear_cache_title">Clear Export Cache?</string>
+    <string name="settings_clear_cache_body">Removes temporary exported files from cache. Your saved Digital Wardrobe and preferences are not affected.</string>
+    <string name="settings_import_title">Import Wardrobe Backup</string>
+    <string name="settings_import_field_label">Paste exported JSON backup</string>
+    <string name="settings_banner_synced_restored">Synced %1$d cards and restored %2$d from cloud.</string>
+    <string name="settings_banner_backup_updated">Cloud backup updated (%1$d care cards).</string>
+    <string name="settings_banner_signed_out">Signed out. Your local wardrobe stays safe on this device.</string>
+    <string name="settings_banner_reauth_failed">Sign-in verification failed.</string>
+    <string name="settings_chooser_export_backup">Export LoomTag Wardrobe Backup</string>
+    <string name="settings_banner_backup_write_failed">Could not write backup file.</string>
+    <string name="settings_banner_no_share_app">Backup written to cache, but no share app was found.</string>
+    <string name="settings_banner_backup_shared">Opened share sheet for wardrobe JSON backup.</string>
+    <string name="settings_banner_cache_cleared">Cleared temporary export cache (~%1$d KB). Saved wardrobe intact.</string>
+    <string name="settings_banner_cache_already_clean">Cache is already clean. Saved wardrobe intact.</string>
+    <string name="settings_banner_account_deleted">Account &amp; cloud backups permanently deleted. Returned to offline mode.</string>
+    <string name="settings_banner_byok_removed">Removed personal Gemini key from this device.</string>
+    <string name="settings_banner_byok_saved">Saved personal Gemini key on this device.</string>
 </resources>

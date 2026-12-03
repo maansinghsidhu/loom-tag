@@ -8,6 +8,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.loomtag.AppContainer
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.care.LoadCompatibilityEngine
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
@@ -18,6 +19,7 @@ import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.LoomTagWidgetUpdater
 import io.appfactory.loomtag.platform.ShareExportHelper
+import io.appfactory.loomtag.ui.components.LocalizedText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -40,6 +42,7 @@ data class WardrobeUiState(
     val expandedSeasonalId: Long? = null,
     val lastDeletedGarment: GarmentCard? = null,
     val statusBanner: String? = null,
+    val statusBannerText: LocalizedText? = null,
 )
 
 sealed interface WardrobeAction {
@@ -141,7 +144,8 @@ class WardrobeViewModel(
                 localState.update { state ->
                     state.copy(expandedSeasonalId = if (state.expandedSeasonalId == action.id) null else action.id)
                 }
-            WardrobeAction.ClearBanner -> localState.update { it.copy(statusBanner = null, lastDeletedGarment = null) }
+            WardrobeAction.ClearBanner ->
+                localState.update { it.copy(statusBanner = null, statusBannerText = null, lastDeletedGarment = null) }
         }
     }
 
@@ -149,7 +153,13 @@ class WardrobeViewModel(
         viewModelScope.launch {
             container.preferencesRepository.setPlannedLoadSummary(summary)
             LoomTagWidgetUpdater.refreshAll(context.applicationContext)
-            localState.update { it.copy(statusBanner = "Pinned load plan to Home Widget.", lastDeletedGarment = null) }
+            localState.update {
+                it.copy(
+                    statusBanner = "Pinned load plan to Home Widget.",
+                    statusBannerText = LocalizedText(R.string.wardrobe_banner_pinned_widget),
+                    lastDeletedGarment = null,
+                )
+            }
         }
     }
 
@@ -172,6 +182,7 @@ class WardrobeViewModel(
                 it.copy(
                     lastDeletedGarment = card.copy(id = 0L),
                     statusBanner = "Removed \"${card.name}\".",
+                    statusBannerText = LocalizedText(R.string.wardrobe_banner_removed_format, listOf(card.name)),
                 )
             }
         }
@@ -181,14 +192,26 @@ class WardrobeViewModel(
         val card = localState.value.lastDeletedGarment ?: return
         viewModelScope.launch {
             container.wardrobeRepository.save(card, container.entitlementRepository.tier.value)
-            localState.update { it.copy(lastDeletedGarment = null, statusBanner = "Restored \"${card.name}\".") }
+            localState.update {
+                it.copy(
+                    lastDeletedGarment = null,
+                    statusBanner = "Restored \"${card.name}\".",
+                    statusBannerText = LocalizedText(R.string.wardrobe_banner_restored_format, listOf(card.name)),
+                )
+            }
         }
     }
 
     fun seedSampleWardrobe() {
         viewModelScope.launch {
             container.wardrobeRepository.seedStarterPile()
-            localState.update { it.copy(statusBanner = "Added 4 sample wardrobe cards.", lastDeletedGarment = null) }
+            localState.update {
+                it.copy(
+                    statusBanner = "Added 4 sample wardrobe cards.",
+                    statusBannerText = LocalizedText(R.string.wardrobe_banner_seeded),
+                    lastDeletedGarment = null,
+                )
+            }
         }
     }
 
@@ -200,8 +223,10 @@ class WardrobeViewModel(
                 fileName = "loomtag-wardrobe-care.md",
                 content = md,
                 mimeType = "text/markdown",
-                chooserTitle = "Export Wardrobe Care Sheet",
-            )?.let { msg -> localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) } }
+                chooserTitle = context.getString(R.string.wardrobe_chooser_care_sheet),
+            )?.let { (msg, text) ->
+                localState.update { it.copy(statusBanner = msg, statusBannerText = text, lastDeletedGarment = null) }
+            }
         }
     }
 
@@ -213,8 +238,10 @@ class WardrobeViewModel(
                 fileName = "loomtag-wardrobe-backup.json",
                 content = json,
                 mimeType = "application/json",
-                chooserTitle = "Export Wardrobe Backup",
-            )?.let { msg -> localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) } }
+                chooserTitle = context.getString(R.string.wardrobe_chooser_backup),
+            )?.let { (msg, text) ->
+                localState.update { it.copy(statusBanner = msg, statusBannerText = text, lastDeletedGarment = null) }
+            }
         }
     }
 
@@ -223,16 +250,25 @@ class WardrobeViewModel(
             val tier = container.entitlementRepository.tier.value
             val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
             val imported = container.wardrobeRepository.importJson(rawJson, tier)
-            val msg =
+            val (msg, text) =
                 when {
                     imported > 0 && imported < parsedCount ->
-                        "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})."
-                    imported > 0 -> "Imported $imported garment care card(s)."
+                        "Imported $imported of $parsedCount cards (Free limit ${WardrobeRepository.FREE_LIMIT})." to
+                            LocalizedText(
+                                R.string.wardrobe_import_partial,
+                                listOf(imported, parsedCount, WardrobeRepository.FREE_LIMIT),
+                            )
+                    imported > 0 ->
+                        "Imported $imported garment care card(s)." to
+                            LocalizedText(R.string.wardrobe_import_success, listOf(imported))
                     parsedCount > 0 ->
-                        "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited."
-                    else -> "No valid garment care cards found in backup text."
+                        "Free limit (${WardrobeRepository.FREE_LIMIT} cards) reached. Unlock Pro for unlimited." to
+                            LocalizedText(R.string.wardrobe_import_limit, listOf(WardrobeRepository.FREE_LIMIT))
+                    else ->
+                        "No valid garment care cards found in backup text." to
+                            LocalizedText(R.string.wardrobe_import_empty)
                 }
-            localState.update { it.copy(statusBanner = msg, lastDeletedGarment = null) }
+            localState.update { it.copy(statusBanner = msg, statusBannerText = text, lastDeletedGarment = null) }
         }
     }
 
@@ -267,12 +303,16 @@ private suspend fun exportAndShare(
     content: String,
     mimeType: String,
     chooserTitle: String,
-): String? {
+): Pair<String, LocalizedText>? {
     val file = ShareExportHelper.writeCacheFile(context, fileName, content).getOrNull()
     val launched = file != null && ShareExportHelper.launchFileShare(context, file, mimeType, chooserTitle)
     return when {
-        file == null -> "Could not write export file ($fileName)."
-        !launched -> "No compatible share target found for $fileName."
+        file == null ->
+            "Could not write export file ($fileName)." to
+                LocalizedText(R.string.wardrobe_err_write_export, listOf(fileName))
+        !launched ->
+            "No compatible share target found for $fileName." to
+                LocalizedText(R.string.wardrobe_err_no_share_target, listOf(fileName))
         else -> null
     }
 }

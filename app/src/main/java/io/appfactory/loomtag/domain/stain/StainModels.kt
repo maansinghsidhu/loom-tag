@@ -1,5 +1,8 @@
 package io.appfactory.loomtag.domain.stain
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
+
 /** Stain chemistry class drives agent choice and treatment order. */
 enum class StainClass(val label: String, val priority: Int) {
     PROTEIN("Protein", 0),
@@ -26,6 +29,24 @@ enum class StainType(
     SWEAT("Sweat & deodorant", "💧", StainClass.PROTEIN),
     MUD("Mud", "🟤", StainClass.PARTICULATE),
     TOMATO("Tomato sauce", "🍅", StainClass.TANNIN, StainClass.OIL),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                RED_WINE -> R.string.stain_red_wine
+                COFFEE_TEA -> R.string.stain_coffee_tea
+                BLOOD -> R.string.stain_blood
+                GREASE -> R.string.stain_grease
+                INK -> R.string.stain_ink
+                GRASS -> R.string.stain_grass
+                CHOCOLATE -> R.string.stain_chocolate
+                MAKEUP -> R.string.stain_makeup
+                SWEAT -> R.string.stain_sweat
+                MUD -> R.string.stain_mud
+                TOMATO -> R.string.stain_tomato
+            }
 }
 
 enum class FabricType(
@@ -41,6 +62,19 @@ enum class FabricType(
     VISCOSE("Viscose & rayon", 30, isDelicate = true),
     WOOL("Wool & cashmere", 30, isProtein = true, isDelicate = true),
     SILK("Silk", 30, isProtein = true, isDelicate = true),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                COTTON -> R.string.fabric_cotton
+                LINEN -> R.string.fabric_linen
+                SYNTHETIC -> R.string.fabric_synthetic
+                VISCOSE -> R.string.fabric_viscose
+                WOOL -> R.string.fabric_wool
+                SILK -> R.string.fabric_silk
+            }
 }
 
 enum class CleaningAgent(val label: String) {

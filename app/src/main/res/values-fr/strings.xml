@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoomTag</string>
+    <string name="widget_description">Lanceur rapide Charge de lavage &amp; SOS Taches</string>
+    <string name="shortcut_scan_short">Scanner</string>
+    <string name="shortcut_scan_long">Scanner une étiquette</string>
+    <string name="shortcut_stain_short">SOS Taches</string>
+    <string name="shortcut_stain_long">Ouvrir le guide SOS Taches</string>
+    <string name="shortcut_load_short">Vérif. linge</string>
+    <string name="shortcut_load_long">Vérifier la charge de lavage</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Scanner</string>
+    <string name="nav_stain">SOS Taches</string>
+    <string name="nav_wardrobe">Garde-robe</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_remove">Supprimer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_import">Importer</string>
+    <string name="action_undo">Annuler</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">Offres</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Suivre le système</string>
+    <string name="theme_light">Lin écru</string>
+    <string name="theme_dark">Denim indigo</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Langue du système</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">Charge de lavage &amp; SOS Taches</string>
+    <string name="widget_no_load_planned">Aucune machine prévue</string>
+    <string name="widget_delicates_pinned_format">%1$d délicat épinglé · %2$s</string>
+    <string name="widget_no_pinned_delicates">Aucun délicat épinglé</string>
+    <string name="widget_action_scan">Scanner</string>
+    <string name="widget_action_wine">Vin</string>
+    <string name="widget_action_grease">Graisse</string>
+    <string name="widget_action_blood">Sang</string>
+    <string name="notif_channel_name">Minuteur détachage</string>
+    <string name="notif_channel_desc">Rappels étape par étape pour traiter les taches mains libres</string>
+    <string name="notif_action_finish">Terminer</string>
+    <string name="notif_action_next_step">Étape suivante</string>
+    <string name="notif_step_header_format">%1$s sur %2$s · Étape %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s : %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">Lavage</string>
+    <string name="care_category_bleach">Blanchiment</string>
+    <string name="care_category_tumble_dry">Sèche-linge</string>
+    <string name="care_category_natural_dry">Séchage naturel</string>
+    <string name="care_category_iron">Repassage</string>
+    <string name="care_category_dry_clean">Entretien pro</string>
+    <string name="agitation_normal">Cycle normal</string>
+    <string name="agitation_permanent_press">Cycle doux / synthétiques</string>
+    <string name="agitation_delicate">Cycle très doux / laine</string>
+    <string name="agitation_hand">Lavage à la main uniquement</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">Lavage machine %1$d °C</string>
+    <string name="symbol_wash_title_gentle">Lavage machine %1$d °C · doux</string>
+    <string name="symbol_wash_title_very_gentle">Lavage machine %1$d °C · très doux</string>
+    <string name="symbol_wash_desc">Lavage en machine à %1$d °C max. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">Lavage en machine à %1$d °C max. %2$s. Essorage réduit, agitation douce.</string>
+    <string name="symbol_wash_hand_title">Lavage à la main uniquement</string>
+    <string name="symbol_wash_hand_desc">Laver à la main à l\'eau tiède (40 °C max). Ne pas tordre ; presser doucement.</string>
+    <string name="symbol_wash_no_title">Ne pas laver</string>
+    <string name="symbol_wash_no_desc">Non lavable à l\'eau. Nettoyage professionnel ou local uniquement.</string>
+    <string name="symbol_bleach_any_title">Tout blanchiment autorisé</string>
+    <string name="symbol_bleach_any_desc">Chlore ou blanchiment oxygéné utilisables si nécessaire.</string>
+    <string name="symbol_bleach_oxygen_title">Blanchiment oxygéné / sans chlore uniquement</string>
+    <string name="symbol_bleach_oxygen_desc">Utiliser uniquement un agent oxygéné (peroxyde / percarbonate). Sans chlore.</string>
+    <string name="symbol_bleach_no_title">Ne pas blanchir</string>
+    <string name="symbol_bleach_no_desc">Aucun agent chloré ni oxygéné, y compris lessives avec azurants chlorés.</string>
+    <string name="symbol_tumble_high_title">Sèche-linge, température normale</string>
+    <string name="symbol_tumble_high_desc">Séchage en tambour à température normale (80 °C max).</string>
+    <string name="symbol_tumble_low_title">Sèche-linge, basse température</string>
+    <string name="symbol_tumble_low_desc">Séchage en tambour à basse température / délicat uniquement (60 °C max).</string>
+    <string name="symbol_tumble_no_title">Pas de sèche-linge</string>
+    <string name="symbol_tumble_no_desc">Le sèche-linge risque de rétrécir ou d\'abîmer le vêtement. Sécher à l\'air.</string>
+    <string name="symbol_dry_line_title">Séchage sur fil</string>
+    <string name="symbol_dry_line_desc">Suspendre sur un fil ou un étendoir pour sécher.</string>
+    <string name="symbol_dry_drip_title">Séchage par égouttage</string>
+    <string name="symbol_dry_drip_desc">Suspendre mouillé sans tordre ni essorer.</string>
+    <string name="symbol_dry_flat_title">Séchage à plat</string>
+    <string name="symbol_dry_flat_desc">Étaler à plat sur une serviette pour garder la forme — idéal mailles et laine.</string>
+    <string name="symbol_dry_shade_title">Sécher à l\'ombre</string>
+    <string name="symbol_dry_shade_desc">Sécher à l\'abri du soleil direct pour éviter décoloration et jaunissement.</string>
+    <string name="symbol_iron_high_title">Repassage fer chaud (200 °C)</string>
+    <string name="symbol_iron_high_desc">Repasser jusqu\'à 200 °C — réglage coton et lin.</string>
+    <string name="symbol_iron_medium_title">Repassage fer moyen (150 °C)</string>
+    <string name="symbol_iron_medium_desc">Repasser jusqu\'à 150 °C — réglage laine, polyester et soie.</string>
+    <string name="symbol_iron_low_title">Repassage fer doux (110 °C)</string>
+    <string name="symbol_iron_low_desc">Repasser jusqu\'à 110 °C sans vapeur — acrylique, nylon, acétate.</string>
+    <string name="symbol_iron_no_title">Ne pas repasser</string>
+    <string name="symbol_iron_no_desc">La chaleur fera fondre ou lustrer les fibres. Pas de fer ni de vapeur.</string>
+    <string name="symbol_dryclean_p_title">Nettoyage à sec (P)</string>
+    <string name="symbol_dryclean_p_desc">Nettoyage à sec professionnel au perchloroéthylène ou hydrocarbures.</string>
+    <string name="symbol_dryclean_f_title">Nettoyage à sec (F)</string>
+    <string name="symbol_dryclean_f_desc">Nettoyage à sec professionnel aux hydrocarbures uniquement — cycle doux.</string>
+    <string name="symbol_wetclean_w_title">Nettoyage à l\'eau professionnel (W)</string>
+    <string name="symbol_wetclean_w_desc">Nettoyage professionnel à l\'eau avec procédé contrôlé.</string>
+    <string name="symbol_dryclean_no_title">Ne pas nettoyer à sec</string>
+    <string name="symbol_dryclean_no_desc">Les solvants abîmeraient ce vêtement — pas de nettoyage à sec.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">Coton</string>
+    <string name="fiber_linen">Lin</string>
+    <string name="fiber_viscose">Viscose</string>
+    <string name="fiber_wool">Laine</string>
+    <string name="fiber_cashmere">Cachemire</string>
+    <string name="fiber_silk">Soie</string>
+    <string name="fiber_polyester">Polyester</string>
+    <string name="fiber_polyamide">Polyamide</string>
+    <string name="fiber_elastane">Élasthanne</string>
+    <string name="fiber_acrylic">Acrylique</string>
+    <string name="fiber_acetate">Acétate</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">Lavage normal 40–60 °C (95 °C blanc uni ; 30 °C foncés ou denim).</string>
+    <string name="fabric_guide_cotton_detergent">Lessive standard aux enzymes ; blanchiment oxygéné sûr pour blancs et couleurs grand teint.</string>
+    <string name="fabric_guide_cotton_dry_iron">Séchage fil ou sèche-linge doux-normal ; repasser humide à chaud (200 °C max).</string>
+    <string name="fabric_guide_linen_cycle">Lavage doux 40 °C (60 °C écru) ; éviter de surcharger pour limiter les plis.</string>
+    <string name="fabric_guide_linen_detergent">Lessive liquide douce ; éviter l\'eau de Javel qui fragilise le lin.</string>
+    <string name="fabric_guide_linen_dry_iron">Sécher sur fil ou à plat à l\'ombre ; repasser humide à chaud (200 °C) avec vapeur.</string>
+    <string name="fabric_guide_viscose_cycle">Cycle doux 30 °C essorage faible ; la cellulose perd sa tenue une fois mouillée.</string>
+    <string name="fabric_guide_viscose_detergent">Lessive liquide douce ; sans chlore et sans brassage vigoureux.</string>
+    <string name="fabric_guide_viscose_dry_iron">Pas de sèche-linge ; remettre en forme humide, sécher à plat ou cintre large ; fer tiède sur l\'envers.</string>
+    <string name="fabric_guide_wool_cycle">Cycle froid 30 °C laine/très doux ou main ; les écarts thermiques feutrent la laine.</string>
+    <string name="fabric_guide_wool_detergent">Lessive neutre spéciale laine uniquement — jamais d\'enzymes ni de Javel.</string>
+    <string name="fabric_guide_wool_dry_iron">Éponger dans une serviette, sécher à plat ; vapeur légère ou pattemouille humide.</string>
+    <string name="fabric_guide_cashmere_cycle">Lavage main froid (30 °C max) ou programme laine certifié sans essorage forcé.</string>
+    <string name="fabric_guide_cashmere_detergent">Lessive neutre cachemire/laine ; zéro enzyme, azurant ou adoucissant.</string>
+    <string name="fabric_guide_cashmere_dry_iron">Presser doucement dans une serviette et sécher à plat loin des radiateurs.</string>
+    <string name="fabric_guide_silk_cycle">Lavage main frais (30 °C max) ou filet délicat ; trempage 5 minutes max.</string>
+    <string name="fabric_guide_silk_detergent">Shampoing neutre pour soie ; jamais d\'enzymes, de vinaigre ni de Javel.</string>
+    <string name="fabric_guide_silk_dry_iron">Sécher à plat à l\'ombre ; repasser sec ou à peine humide fer doux/moyen sur l\'envers.</string>
+    <string name="fabric_guide_polyester_cycle">Synthétiques / infroissable 30–40 °C ; sortir rapidement pour éviter les faux plis.</string>
+    <string name="fabric_guide_polyester_detergent">Lessive liquide standard ; éviter l\'adoucissant sur textiles techniques ou sport.</string>
+    <string name="fabric_guide_polyester_dry_iron">Sèche-linge doux ou fil ; fer moyen/doux (150 °C max) si besoin.</string>
+    <string name="fabric_guide_polyamide_cycle">Lavage doux 30–40 °C ; utiliser un filet pour éviter les accrocs.</string>
+    <string name="fabric_guide_polyamide_detergent">Lessive liquide douce ; éviter le chlore qui jaunit le nylon.</string>
+    <string name="fabric_guide_polyamide_dry_iron">Séchage à l\'air ou tambour doux ; fer froid (110 °C max) sans vapeur.</string>
+    <string name="fabric_guide_elastane_cycle">Lavage doux froid 30 °C ; la forte chaleur détruit l\'élasticité.</string>
+    <string name="fabric_guide_elastane_detergent">Lessive douce ; proscrire chlore et adoucissants.</string>
+    <string name="fabric_guide_elastane_dry_iron">Sécher à l\'ombre ; jamais de sèche-linge chaud ni de fer sur zones extensibles.</string>
+    <string name="fabric_guide_acrylic_cycle">Lavage doux 30–40 °C sur l\'envers contre le boulochage ; essorage court.</string>
+    <string name="fabric_guide_acrylic_detergent">Lessive douce ; oxygéné uniquement si l\'étiquette l\'autorise.</string>
+    <string name="fabric_guide_acrylic_dry_iron">Sécher à plat ou tambour doux ; jamais forte chaleur — l\'acrylique ramollit et lustre.</string>
+    <string name="fabric_guide_acetate_cycle">Nettoyage à sec (F/P) conseillé, ou lavage main froid sans tordre si autorisé.</string>
+    <string name="fabric_guide_acetate_detergent">Lavage neutre doux ; proscrire acétone, alcool et bases fortes.</string>
+    <string name="fabric_guide_acetate_dry_iron">Jamais de sèche-linge ; sécher à plat à l\'ombre et repasser doux (110 °C) sous pattemouille.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">Vin rouge</string>
+    <string name="stain_coffee_tea">Café et thé</string>
+    <string name="stain_blood">Sang</string>
+    <string name="stain_grease">Graisse et huile</string>
+    <string name="stain_ink">Encre</string>
+    <string name="stain_grass">Herbe</string>
+    <string name="stain_chocolate">Chocolat</string>
+    <string name="stain_makeup">Maquillage</string>
+    <string name="stain_sweat">Sueur et déodorant</string>
+    <string name="stain_mud">Boue</string>
+    <string name="stain_tomato">Sauce tomate</string>
+
+    <string name="fabric_cotton">Coton et denim</string>
+    <string name="fabric_linen">Lin</string>
+    <string name="fabric_synthetic">Polyester et nylon</string>
+    <string name="fabric_viscose">Viscose et rayonne</string>
+    <string name="fabric_wool">Laine et cachemire</string>
+    <string name="fabric_silk">Soie</string>
+
+    <string name="trim_vintage">Vintage / fragile</string>
+    <string name="trim_metallic">Garniture métallique</string>
+    <string name="trim_acetate">Doublure acétate</string>
+    <string name="trim_beaded">Perles / paillettes</string>
+    <string name="trim_raw_indigo">Denim indigo brut</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">Quotidien 40°C</string>
+    <string name="cycle_whites_60">Blancs 60°C</string>
+    <string name="cycle_darks_cold">Foncés Froid</string>
+    <string name="cycle_delicates">Délicats</string>
+    <string name="cycle_wool_hand">Laine / Main</string>
+    <string name="cycle_dry_clean_only">À sec</string>
+
+    <string name="seasonal_clean_before_store">Laver ou nettoyer à sec avant rangement</string>
+    <string name="seasonal_treat_stains">Vérifier et traiter les taches invisibles (sueur/aliments)</string>
+    <string name="seasonal_dry_completely">Sécher complètement (zéro humidité)</string>
+    <string name="seasonal_breathable_storage">Ranger en housse coton respirante / cèdre</string>
+    <string name="seasonal_no_wire_hangers">Éviter les cintres métalliques sur les mailles</string>
+
+    <string name="demo_merino_title">Pull en laine mérinos</string>
+    <string name="demo_merino_subtitle" formatted="false">100% Laine · Lavage main froid · À plat</string>
+    <string name="demo_denim_title">Denim Selvedge Brut</string>
+    <string name="demo_denim_subtitle" formatted="false">98% Coton, 2% Élasthanne · Froid doux · Sur fil</string>
+    <string name="demo_linen_title">Chemise Oxford en lin</string>
+    <string name="demo_linen_subtitle" formatted="false">62% Lin, 38% Viscose · 40 °C doux · Ombre</string>
+    <string name="demo_silk_title">Blazer structuré en soie</string>
+    <string name="demo_silk_subtitle" formatted="false">70% Soie, 30% Acétate · Nettoyage à sec (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s : %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s : Non défini</string>
+    <string name="badge_adjust_cd">Ajuster le symbole %1$s</string>
+    <string name="badge_tap_to_assign">Toucher pour définir</string>
+    <string name="slot_source_glyph">Icône</string>
+    <string name="slot_source_text">Texte</string>
+    <string name="slot_source_fused">Croisé</string>
+    <string name="slot_source_manual">Édité</string>
+    <string name="tumbler_title_format">Ajuster le symbole : %1$s</string>
+    <string name="tumbler_subtitle">Touchez une vignette pour fixer le symbole ISO exact sur les étiquettes usées ou pliées.</string>
+    <string name="tumbler_clear_slot">Vider l\'emplacement</string>
+    <string name="tumbler_lock_symbol">Verrouiller</string>
+    <string name="tumbler_empty_title">Aucun symbole assigné</string>
+    <string name="tumbler_empty_desc">Videz cet emplacement si l\'étiquette omet cette étape.</string>
+    <string name="text_preview_header">ÉTIQUETTE TEXTE</string>
+    <string name="text_preview_fallback">Texte d\'étiquette décodé</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Lab</string>
+    <string name="scan_header_subtitle_format">%1$s · Décodeur hors ligne</string>
+    <string name="scan_engine_vision_bench">Banc Vision Tactile</string>
+    <string name="scan_engine_care_bench">Banc d\'Étiquettes</string>
+    <string name="scan_engine_text_decoder">Décodeur de Texte</string>
+    <string name="scan_cd_save_card">Enregistrer la fiche</string>
+    <string name="scan_btn_save_wardrobe">Ajouter à la Garde-robe (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">Viseur caméra en direct</string>
+    <string name="scan_cd_label_preview">Aperçu d\'étiquette haute netteté</string>
+    <string name="scan_clarity_format">Netteté : %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">Décodeur de texte actif</string>
+    <string name="scan_cd_clahe_on">Contraste renforcé activé</string>
+    <string name="scan_cd_clahe_off">Contraste renforcé désactivé</string>
+    <string name="scan_cd_torch_on">Torche activée</string>
+    <string name="scan_cd_torch_off">Torche désactivée</string>
+    <string name="scan_cd_resume_scan">Reprendre le scan en direct</string>
+    <string name="scan_cd_freeze_frame">Figer l\'image</string>
+    <string name="scan_btn_demo_bench">Banc Démo</string>
+    <string name="scan_btn_macro_camera">Caméra Macro</string>
+    <string name="scan_btn_photo">Photo</string>
+    <string name="scan_btn_tag_text">Texte</string>
+    <string name="scan_verdict_caution_format">Attention : %1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d symbole(s) décodé(s) · Touchez pour ajuster</string>
+    <string name="scan_verdict_ready">Prêt : visez une étiquette, importez une photo ou collez un texte.</string>
+    <string name="scan_pro_fiber_title">Analyseur de Fibres &amp; Alertes</string>
+    <string name="scan_pro_fiber_summary" formatted="false">Extrait les taux de fibres (ex. 62% Viscose / 38% Lin) et alertes cachées.</string>
+    <string name="scan_fiber_section_title">Fibres &amp; Alertes d\'étiquette (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">Scannez ou collez un texte avec pourcentages (ex. 80% Laine, 20% Nylon).</string>
+    <string name="scan_paste_dialog_title">Décoder le texte</string>
+    <string name="scan_paste_field_label">Collez le texte de l\'étiquette</string>
+    <string name="scan_paste_btn_decode">Décoder</string>
+    <string name="scan_save_dialog_title">Enregistrer la fiche</string>
+    <string name="scan_save_default_category">Pull</string>
+    <string name="scan_save_field_name">Nom du vêtement</string>
+    <string name="scan_save_field_category">Catégorie (Haut, Maille, Manteau)</string>
+    <string name="scan_save_pin_delicate">Épingler alerte délicat au Widget</string>
+    <string name="scan_save_btn_save">Enregistrer</string>
+    <string name="scan_err_decode_image">Impossible de décoder l\'image sélectionnée.</string>
+    <string name="scan_err_read_pixels">Impossible de lire les pixels de l\'image.</string>
+    <string name="scan_err_image_too_large">Image trop volumineuse pour l\'analyse.</string>
+    <string name="scan_err_analyze_image">Impossible d\'analyser l\'image sélectionnée.</string>
+    <string name="scan_banner_decoded_cues">%1$d indice(s) décodé(s) depuis le texte.</string>
+    <string name="scan_banner_saved_card">« %1$s » ajouté à la Garde-robe.</string>
+    <string name="scan_banner_free_limit">Limite gratuite (15 fiches) atteinte. Passez Pro dans Paramètres pour l\'illimité.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">Labo Taches &amp; Symboles</string>
+    <string name="stain_subtitle">Chimie Tache × Textile &amp; guide ISO 3758</string>
+    <string name="stain_tab_triage">SOS Taches</string>
+    <string name="stain_tab_glossary">Glossaire ISO</string>
+    <string name="stain_glossary_empty_format">Aucun symbole ou textile ne correspond à « %1$s ».</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$dm trempage</string>
+    <string name="stain_btn_active_notif">Actif en notification</string>
+    <string name="stain_btn_pin_alert">Épingler cette étape</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · Max %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. Type de tache</string>
+    <string name="stain_selector_fabric_heading">2. Type de textile</string>
+    <string name="stain_silk_warning">Alerte soie délicate + huile/colorant : envisagez un pressing avant un traitement maison.</string>
+    <string name="stain_pro_complex_title">Conseiller Taches Complexes &amp; Vintage</string>
+    <string name="stain_pro_complex_summary">Taches combinées, fibres mixtes, garnitures fragiles et Gemini personnel optionnel.</string>
+    <string name="stain_complex_title">Conseiller Complexe &amp; Vintage (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">Tache simple</string>
+    <string name="stain_complex_blend_format">Mélange : %1$s</string>
+    <string name="stain_complex_no_second_fiber">Pas de 2e fibre</string>
+    <string name="stain_complex_btn_run">Lancer le plan chimique hors ligne</string>
+    <string name="stain_complex_asking_gemini">Consultation Gemini...</string>
+    <string name="stain_complex_btn_ask_gemini">Demander à Gemini</string>
+    <string name="stain_glossary_search_label">Rechercher symboles, °C ou tissus</string>
+    <string name="stain_err_gemini_format">Impossible de joindre Gemini : %1$s</string>
+    <string name="stain_err_request_failed">Échec de la requête</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">Garde-robe Numérique</string>
+    <string name="wardrobe_subtitle_pro">%1$d fiches · Pro Illimité</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d fiches gratuites</string>
+    <string name="wardrobe_tab_closet">Fiches</string>
+    <string name="wardrobe_tab_load_check">Machines</string>
+    <string name="wardrobe_delete_title">Supprimer le vêtement ?</string>
+    <string name="wardrobe_delete_body">Retirer « %1$s » de votre Garde-robe ?</string>
+    <string name="wardrobe_filter_empty">Aucun vêtement ne correspond à votre recherche ou filtre.</string>
+    <string name="wardrobe_pro_export_title">Garde-robe Illimitée + Export</string>
+    <string name="wardrobe_pro_export_summary">Débloquez fiches illimitées, listes saisonnières et fiches d\'entretien Markdown.</string>
+    <string name="wardrobe_empty_title">Aucun vêtement enregistré</string>
+    <string name="wardrobe_empty_subtitle">Enregistrez des étiquettes ou chargez 4 exemples pour tester le vérificateur de machine.</string>
+    <string name="wardrobe_btn_scan_tag">Scanner</string>
+    <string name="wardrobe_btn_load_samples">4 exemples</string>
+    <string name="wardrobe_search_label">Chercher vêtement ou fibre</string>
+    <string name="wardrobe_btn_export_backup">Exporter</string>
+    <string name="wardrobe_btn_import_backup">Importer</string>
+    <string name="wardrobe_btn_care_sheet">Fiche soin</string>
+    <string name="wardrobe_cd_unpin_format">Détacher %1$s du widget</string>
+    <string name="wardrobe_cd_pin_format">Épingler %1$s au widget</string>
+    <string name="wardrobe_cd_remove_format">Supprimer %1$s</string>
+    <string name="wardrobe_no_symbols">Aucun symbole décodé</string>
+    <string name="wardrobe_seasonal_checklist_format">Liste rangement saisonnier (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">Vérificateur Intelligent de Machine</string>
+    <string name="wardrobe_pro_load_summary">Sélectionnez 2-6 pièces pour éviter rétrécissements ou dégorgements avant lavage.</string>
+    <string name="wardrobe_load_select_heading">Sélectionner le linge (%1$d)</string>
+    <string name="wardrobe_btn_select_all">Tout choisir</string>
+    <string name="wardrobe_load_min_hint">Sélectionnez au moins 2 pièces ci-dessus pour vérifier la compatibilité.</string>
+    <string name="wardrobe_load_suggested_split">Tri suggéré :</string>
+    <string name="wardrobe_btn_pin_load">Épingler le résumé au Widget</string>
+    <string name="wardrobe_import_title">Importer une sauvegarde</string>
+    <string name="wardrobe_import_field_label">Coller le texte de sauvegarde</string>
+    <string name="wardrobe_banner_pinned_widget">Programme épinglé au Widget.</string>
+    <string name="wardrobe_banner_removed_format">« %1$s » retiré.</string>
+    <string name="wardrobe_banner_restored_format">« %1$s » restauré.</string>
+    <string name="wardrobe_banner_seeded">4 fiches exemples ajoutées.</string>
+    <string name="wardrobe_chooser_care_sheet">Exporter la fiche d\'entretien</string>
+    <string name="wardrobe_chooser_backup">Exporter la sauvegarde</string>
+    <string name="wardrobe_err_write_export">Échec d\'écriture du fichier (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">Aucune application de partage trouvée pour %1$s.</string>
+    <string name="wardrobe_import_partial">%1$d sur %2$d fiches importées (limite gratuite %3$d).</string>
+    <string name="wardrobe_import_success">%1$d fiche(s) importée(s).</string>
+    <string name="wardrobe_import_limit">Limite gratuite (%1$d fiches) atteinte. Passez Pro.</string>
+    <string name="wardrobe_import_empty">Aucune fiche valide trouvée dans le texte.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">Mensuel</string>
+    <string name="plan_monthly_period">par mois</string>
+    <string name="plan_yearly_title">Annuel</string>
+    <string name="plan_yearly_period">par an</string>
+    <string name="plan_yearly_badge" formatted="false">-44%</string>
+    <string name="plan_lifetime_title">À vie</string>
+    <string name="plan_lifetime_period">achat unique</string>
+    <string name="plan_lifetime_badge">Meilleure offre</string>
+    <string name="plans_top_title">Offres &amp; Fonctions Pro</string>
+    <string name="plans_hero_pro_title">LoomTag Pro Actif</string>
+    <string name="plans_hero_free_title">Offre Gratuite LoomTag</string>
+    <string name="plans_hero_pro_subtitle">Fiches illimitées, vérificateur de compatibilité et conseiller vintage débloqués.</string>
+    <string name="plans_hero_free_subtitle">Scanner de base, protocoles taches et 15 fiches gratuits à vie. Évoluez à tout moment.</string>
+    <string name="plans_comparison_title">Comparatif Gratuit vs Pro</string>
+    <string name="plans_avail_free_pro">Gratuit &amp; Pro</string>
+    <string name="plans_avail_cards">15 Gratuit · Illimité Pro</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">Caméra Macro + Contraste + Torche</string>
+    <string name="plans_feature_2">Décodeur ISO 3758 &amp; Sélecteur Tactile</string>
+    <string name="plans_feature_3">Tri Tache × Textile + Alertes Trempage</string>
+    <string name="plans_feature_4">Widget Accueil &amp; Partage Android</string>
+    <string name="plans_feature_5">Fiches Garde-robe Numérique</string>
+    <string name="plans_feature_6">Analyseur Multilingue Fibres &amp; Alertes</string>
+    <string name="plans_feature_7">Vérificateur Intelligent de Linge &amp; Tri</string>
+    <string name="plans_feature_8">Listes Saisonnières &amp; Fiche Markdown</string>
+    <string name="plans_feature_9">Conseiller Taches Complexes &amp; Vintage</string>
+    <string name="plans_choose_title">Choisissez votre offre</string>
+    <string name="plans_switch_preview">Changer l\'aperçu (%1$s)</string>
+    <string name="plans_unlock_pro">Débloquer LoomTag Pro (%1$s)</string>
+    <string name="plans_btn_restore">Restaurer les achats</string>
+    <string name="plans_btn_manage">Gérer l\'abonnement</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">E-mail &amp; mot de passe</string>
+    <string name="auth_method_local">Profil local</string>
+    <string name="auth_hero_cloud_title">Sauvegarde Cloud optionnelle</string>
+    <string name="auth_hero_offline_title">Confidentialité hors ligne</string>
+    <string name="auth_hero_cloud_subtitle">Sauvegardez fiches et préférences entre appareils. Aucun compte requis pour scanner.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">Version open-source : zéro accès internet, zéro traceur et stockage Room 100% local.</string>
+    <string name="auth_btn_continue_offline_later">Continuer hors ligne (Plus tard)</string>
+    <string name="auth_top_title">Compte</string>
+    <string name="auth_btn_skip">Passer</string>
+    <string name="auth_google_card_title">Synchro en 1 clic</string>
+    <string name="auth_google_desc_live">Connectez-vous avec Google pour la sauvegarde cloud chiffrée.</string>
+    <string name="auth_google_desc_preview">Services cloud en mode aperçu local — testez à tout moment.</string>
+    <string name="auth_btn_continue_google">Continuer avec Google</string>
+    <string name="auth_tab_sign_in">Connexion</string>
+    <string name="auth_tab_create_account">Créer un compte</string>
+    <string name="auth_field_display_name">Nom affiché (Optionnel)</string>
+    <string name="auth_field_email">Adresse e-mail</string>
+    <string name="auth_field_password_create">Mot de passe (6+ car.)</string>
+    <string name="auth_field_password">Mot de passe</string>
+    <string name="auth_btn_forgot_password">Mot de passe oublié ?</string>
+    <string name="auth_foss_card_title" formatted="false">Édition FOSS 100% Locale</string>
+    <string name="auth_foss_card_desc">Cette édition libre supprime permissions réseau et SDK cloud. Utilisez l\'export JSON dans Garde-robe ou Paramètres pour transférer vos fiches.</string>
+    <string name="auth_foss_field_label">Nom du dressing local (Optionnel)</string>
+    <string name="auth_foss_btn_save">Enregistrer</string>
+    <string name="auth_foss_btn_continue">Rester hors ligne</string>
+    <string name="auth_reset_title">Réinitialiser le mot de passe</string>
+    <string name="auth_reset_desc">Saisissez votre e-mail pour recevoir un lien de réinitialisation.</string>
+    <string name="auth_reset_btn_send">Envoyer le lien</string>
+    <string name="auth_err_invalid_email">Saisissez une adresse e-mail valide.</string>
+    <string name="auth_err_empty_password">Saisissez votre mot de passe.</string>
+    <string name="auth_err_short_password">Choisissez un mot de passe d\'au moins 6 caractères.</string>
+    <string name="auth_err_reset_email">Saisissez votre e-mail pour réinitialiser le mot de passe.</string>
+    <string name="auth_info_reset_sent">Lien envoyé à %1$s (vérifiez boîte de réception ou spams).</string>
+    <string name="auth_err_google_failed">La connexion Google a échoué.</string>
+    <string name="auth_err_auth_failed">L\'authentification a échoué.</string>
+    <string name="auth_err_reset_failed">Impossible d\'envoyer l\'e-mail de réinitialisation.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_subtitle_format">Distribution : %1$s</string>
+    <string name="settings_account_cloud_title">Compte &amp; Synchro Cloud</string>
+    <string name="settings_account_local_title">Profil local hors ligne</string>
+    <string name="settings_account_cloud_desc">Connectez-vous (optionnel) via Google ou e-mail pour sauvegarder vos fiches et préférences.</string>
+    <string name="settings_account_foss_desc">Version open-source : hors ligne, zéro traceur ni accès réseau. Nom local optionnel.</string>
+    <string name="settings_btn_sign_in_create">Se connecter / Créer un compte</string>
+    <string name="settings_btn_set_local_label">Définir le nom local</string>
+    <string name="settings_signed_in_via">Connecté via %1$s</string>
+    <string name="settings_syncing">Synchronisation...</string>
+    <string name="settings_btn_sync_now">Synchroniser</string>
+    <string name="settings_btn_log_out">Déconnexion</string>
+    <string name="settings_btn_delete_account">Supprimer le compte</string>
+    <string name="settings_prefs_title">Préférences</string>
+    <string name="settings_dynamic_color_title">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_subtitle">Teinte du fond d\'écran (Android 12+) ; désactivé garde Lin &amp; Denim.</string>
+    <string name="settings_haptics_title">Retour haptique du sélecteur</string>
+    <string name="settings_haptics_subtitle">Clics mécaniques nets lors du choix des symboles.</string>
+    <string name="settings_clahe_title">Contraste élevé automatique</string>
+    <string name="settings_clahe_subtitle">Améliore automatiquement les étiquettes délavées lors du scan.</string>
+    <string name="settings_fahrenheit_title">Afficher les températures en Fahrenheit (°F)</string>
+    <string name="settings_fahrenheit_subtitle">Affiche les équivalents °F à côté des limites ISO en Celsius.</string>
+    <string name="settings_sub_title">Abonnement &amp; Offre</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag Gratuit</string>
+    <string name="settings_sub_pro_desc">Fiches illimitées (%1$d enregistrées), Vérificateur, fibres et conseiller vintage.</string>
+    <string name="settings_sub_free_desc">Outils gratuits actifs (%1$d / 15 fiches). Comparez les offres ou débloquez Pro.</string>
+    <string name="settings_btn_manage_plan">Gérer l\'offre &amp; comparer</string>
+    <string name="settings_byok_title">Clé API Gemini personnelle (Optionnel)</string>
+    <string name="settings_byok_subtitle">Stockée uniquement sur cet appareil et jamais envoyée vers le cloud.</string>
+    <string name="settings_byok_field_label">Clé API Gemini</string>
+    <string name="settings_cd_hide_api_key">Masquer la clé API</string>
+    <string name="settings_cd_show_api_key">Afficher la clé API</string>
+    <string name="settings_byok_btn_save">Enregistrer localement</string>
+    <string name="settings_data_privacy_title">Données &amp; Confidentialité</string>
+    <string name="settings_data_privacy_desc" formatted="false">Vision des symboles, chimie des taches et garde-robe fonctionnent 100% sur l\'appareil sans pub.</string>
+    <string name="settings_btn_clear_cache">Vider le cache</string>
+    <string name="settings_btn_privacy_policy">Confidentialité</string>
+    <string name="settings_btn_terms">Conditions d\'utilisation</string>
+    <string name="settings_about_title">À propos &amp; Communauté</string>
+    <string name="settings_btn_rate_app">Noter l\'app</string>
+    <string name="settings_btn_share_app">Partager LoomTag</string>
+    <string name="settings_btn_send_feedback">Envoyer un avis</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Licences</string>
+    <string name="settings_dev_title">Développeur &amp; Aperçu</string>
+    <string name="settings_dev_cd_collapse">Réduire Développeur &amp; Aperçu</string>
+    <string name="settings_dev_cd_expand">Déplier Développeur &amp; Aperçu</string>
+    <string name="settings_dev_pro_active">Aperçu Pro actif</string>
+    <string name="settings_dev_free_active">Niveau gratuit actif</string>
+    <string name="settings_dev_subtitle">Basculer entre Gratuit et Pro pour tester</string>
+    <string name="share_app_text">Découvrez LoomTag — scanner hors ligne d\'étiquettes de linge et guide anti-taches : %1$s</string>
+    <string name="share_app_chooser">Partager LoomTag</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">Politique de confidentialité</string>
+    <string name="legal_terms_title">Conditions d\'utilisation</string>
+    <string name="legal_licenses_title">Licences open-source</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. Garantie FOSS 100% hors ligne : La version ouverte de LoomTag supprime totalement la permission INTERNET. Aucune image, étiquette, fiche ou télémétrie ne quitte l\'appareil.</string>
+    <string name="legal_privacy_foss_p2">2. Stockage local uniquement : Vos fiches, minuteurs de taches et préférences restent en local dans Room et DataStore.</string>
+    <string name="legal_privacy_foss_p3">3. Zéro pub et zéro traceur : LoomTag ne contient aucun SDK analytique, réseau pub ou suivi tiers.</string>
+    <string name="legal_privacy_foss_p4">4. Contrôle des données : Exportez ou importez votre garde-robe en JSON à tout moment, ou videz le cache depuis Paramètres.</string>
+    <string name="legal_privacy_play_p1">1. Conception hors ligne d\'abord : Scan des symboles, OCR, tri des taches et stockage fonctionnent en local sans compte.</string>
+    <string name="legal_privacy_play_p2">2. Synchro cloud optionnelle : Avec Google Sign-In ou E-mail, votre garde-robe et préférences sont stockées de façon privée dans la base isolée LoomTag (loom-tag).</string>
+    <string name="legal_privacy_play_p3">3. Clé Gemini personnelle : Toute clé saisie reste exclue des sauvegardes sur l\'appareil et n\'est jamais envoyée dans le cloud LoomTag.</string>
+    <string name="legal_privacy_play_p4">4. Suppression du compte : Supprimez définitivement vos sauvegardes cloud et votre compte via Paramètres -&gt; Supprimer le compte.</string>
+    <string name="legal_terms_p1">1. Conseils d\'entretien : LoomTag décode les symboles ISO 3758 / ASTM D5489 à titre informatif. Vérifiez les étiquettes usées et testez sur une couture cachée pour les tissus délicats, teints ou vintage.</string>
+    <string name="legal_terms_p2">2. Sans garantie : LoomTag est sous licence Apache 2.0 et fourni tel quel sans responsabilité pour l\'usure, le dégorgement ou le rétrécissement.</string>
+    <string name="legal_terms_p3">3. Abonnements &amp; Open Source : Scan de base, détachage et jusqu\'à 15 fiches sont gratuits. Pro sur Google Play débloque fiches illimitées et outils avancés.</string>
+    <string name="legal_licenses_p1">• Application LoomTag — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDKs — Conditions Google Play</string>
+    <string name="legal_licenses_p4">• Polices Bricolage Grotesque &amp; Figtree — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">Se déconnecter ?</string>
+    <string name="settings_logout_body">Vos fiches locales et préférences restent en sécurité sur cet appareil. La synchro cloud est mise en pause jusqu\'à votre prochaine connexion.</string>
+    <string name="settings_delete_title_step1">Supprimer le compte cloud ?</string>
+    <string name="settings_delete_title_step2">Confirmer la suppression définitive</string>
+    <string name="settings_delete_body_step1">Ceci supprimera définitivement votre compte cloud (%1$s) et effacera toutes les sauvegardes et préférences synchronisées. Les fiches locales restent sur l\'appareil.</string>
+    <string name="settings_delete_body_step2">Confirmation finale : votre compte cloud et vos sauvegardes synchronisées seront irrécupérables.</string>
+    <string name="settings_deleting">Suppression...</string>
+    <string name="settings_delete_forever">Supprimer définitivement</string>
+    <string name="settings_reauth_title">Vérifiez votre connexion</string>
+    <string name="settings_reauth_body">Pour votre sécurité, vérifiez votre connexion %1$s avant de supprimer vos sauvegardes cloud et votre compte.</string>
+    <string name="settings_reauth_current_password">Mot de passe actuel</string>
+    <string name="settings_cd_hide_password">Masquer le mot de passe</string>
+    <string name="settings_cd_show_password">Afficher le mot de passe</string>
+    <string name="settings_reauth_verify_google">Vérifier avec Google</string>
+    <string name="settings_reauth_verify_delete">Vérifier &amp; supprimer</string>
+    <string name="settings_clear_cache_title">Vider le cache d\'export ?</string>
+    <string name="settings_clear_cache_body">Supprime les fichiers d\'export temporaires du cache. Votre Garde-robe et vos préférences ne sont pas touchées.</string>
+    <string name="settings_import_title">Importer une sauvegarde</string>
+    <string name="settings_import_field_label">Coller la sauvegarde JSON exportée</string>
+    <string name="settings_banner_synced_restored">%1$d fiches synchronisées et %2$d restaurées du cloud.</string>
+    <string name="settings_banner_backup_updated">Sauvegarde cloud mise à jour (%1$d fiches).</string>
+    <string name="settings_banner_signed_out">Déconnecté. Votre garde-robe locale reste en sécurité ici.</string>
+    <string name="settings_banner_reauth_failed">La vérification de connexion a échoué.</string>
+    <string name="settings_chooser_export_backup">Exporter la sauvegarde LoomTag</string>
+    <string name="settings_banner_backup_write_failed">Impossible d\'écrire le fichier de sauvegarde.</string>
+    <string name="settings_banner_no_share_app">Sauvegarde en cache, mais aucune app de partage trouvée.</string>
+    <string name="settings_banner_backup_shared">Feuille de partage ouverte pour le JSON.</string>
+    <string name="settings_banner_cache_cleared">Cache temporaire vidé (~%1$d Ko). Garde-robe intacte.</string>
+    <string name="settings_banner_cache_already_clean">Le cache est déjà vide. Garde-robe intacte.</string>
+    <string name="settings_banner_account_deleted">Compte et sauvegardes cloud supprimés. Retour en mode hors ligne.</string>
+    <string name="settings_banner_byok_removed">Clé Gemini personnelle supprimée de cet appareil.</string>
+    <string name="settings_banner_byok_saved">Clé Gemini personnelle enregistrée sur cet appareil.</string>
+</resources>

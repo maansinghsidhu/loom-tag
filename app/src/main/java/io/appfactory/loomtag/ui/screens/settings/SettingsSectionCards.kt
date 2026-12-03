@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StarOutline
@@ -50,6 +51,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -59,6 +62,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import io.appfactory.loomtag.BuildConfig
+import io.appfactory.loomtag.R
+import io.appfactory.loomtag.platform.AppLocaleManager
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.DistributionInfo
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
@@ -89,7 +94,7 @@ internal fun SubscriptionSummaryCard(tier: AppTier, garmentCount: Int, onOpenSub
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "Subscription & Plan",
+                        text = stringResource(R.string.settings_sub_title),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.semantics { heading() },
                     )
@@ -104,7 +109,7 @@ internal fun SubscriptionSummaryCard(tier: AppTier, garmentCount: Int, onOpenSub
                     shape = MaterialTheme.shapes.extraSmall,
                 ) {
                     Text(
-                        text = if (isPro) "LoomTag Pro" else "LoomTag Free",
+                        text = stringResource(if (isPro) R.string.settings_tier_pro else R.string.settings_tier_free),
                         style = MaterialTheme.typography.labelMedium,
                         color =
                         if (isPro) {
@@ -118,12 +123,10 @@ internal fun SubscriptionSummaryCard(tier: AppTier, garmentCount: Int, onOpenSub
             }
             Text(
                 text =
-                if (isPro) {
-                    "Unlimited wardrobe cards ($garmentCount saved), Load Checker, fiber parser, " +
-                        "& vintage stain advisor."
-                } else {
-                    "Free tools active ($garmentCount / 15 wardrobe cards). Compare plans or unlock Pro features."
-                },
+                stringResource(
+                    if (isPro) R.string.settings_sub_pro_desc else R.string.settings_sub_free_desc,
+                    garmentCount,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -131,8 +134,56 @@ internal fun SubscriptionSummaryCard(tier: AppTier, garmentCount: Int, onOpenSub
                 onClick = onOpenSubscription,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Manage Plan & Compare Features")
+                Text(stringResource(R.string.settings_btn_manage_plan))
             }
+        }
+    }
+}
+
+@Composable
+internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }
@@ -150,19 +201,19 @@ internal fun ByokKeyCard(savedKey: String, onSaveKey: (String) -> Unit) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Personal Gemini API Key (Optional)",
+                text = stringResource(R.string.settings_byok_title),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                text = "Stored strictly on this device and never synced to cloud backups.",
+                text = stringResource(R.string.settings_byok_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedTextField(
                 value = keyInput,
                 onValueChange = { keyInput = it },
-                label = { Text("Gemini API Key") },
+                label = { Text(stringResource(R.string.settings_byok_field_label)) },
                 singleLine = true,
                 visualTransformation =
                 if (revealKey) VisualTransformation.None else PasswordVisualTransformation(),
@@ -171,7 +222,10 @@ internal fun ByokKeyCard(savedKey: String, onSaveKey: (String) -> Unit) {
                     IconButton(onClick = { revealKey = !revealKey }) {
                         Icon(
                             if (revealKey) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                            contentDescription = if (revealKey) "Hide API key" else "Show API key",
+                            contentDescription =
+                            stringResource(
+                                if (revealKey) R.string.settings_cd_hide_api_key else R.string.settings_cd_show_api_key,
+                            ),
                         )
                     }
                 },
@@ -179,7 +233,7 @@ internal fun ByokKeyCard(savedKey: String, onSaveKey: (String) -> Unit) {
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { onSaveKey(keyInput) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Save Locally")
+                    Text(stringResource(R.string.settings_byok_btn_save))
                 }
                 if (savedKey.isNotBlank()) {
                     OutlinedButton(
@@ -189,7 +243,7 @@ internal fun ByokKeyCard(savedKey: String, onSaveKey: (String) -> Unit) {
                         },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Clear")
+                        Text(stringResource(R.string.action_clear))
                     }
                 }
             }
@@ -214,13 +268,12 @@ internal fun DataAndPrivacyCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Data & Privacy",
+                text = stringResource(R.string.settings_data_privacy_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                text =
-                "Core care-symbol vision, stain chemistry, and wardrobe storage run 100% on-device with zero ads.",
+                text = stringResource(R.string.settings_data_privacy_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -231,17 +284,17 @@ internal fun DataAndPrivacyCard(
                 OutlinedButton(onClick = onExportBackup, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Export Backup")
+                    Text(stringResource(R.string.wardrobe_btn_export_backup))
                 }
                 OutlinedButton(onClick = onOpenImport, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Import Backup")
+                    Text(stringResource(R.string.wardrobe_btn_import_backup))
                 }
                 OutlinedButton(onClick = onClearCache, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.CleaningServices, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Clear Cache")
+                    Text(stringResource(R.string.settings_btn_clear_cache))
                 }
             }
             HorizontalDivider()
@@ -252,12 +305,12 @@ internal fun DataAndPrivacyCard(
                 TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Policy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.settings_btn_privacy_policy))
                 }
                 TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Gavel, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Terms of Service")
+                    Text(stringResource(R.string.settings_btn_terms))
                 }
             }
         }
@@ -275,7 +328,7 @@ internal fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "About & Community",
+                text = stringResource(R.string.settings_about_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
@@ -286,17 +339,17 @@ internal fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
                 OutlinedButton(onClick = { launchRateApp(context) }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Rate App")
+                    Text(stringResource(R.string.settings_btn_rate_app))
                 }
                 OutlinedButton(onClick = { launchShareApp(context) }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Share LoomTag")
+                    Text(stringResource(R.string.settings_btn_share_app))
                 }
                 OutlinedButton(onClick = { launchFeedback(context) }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Feedback, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Send Feedback")
+                    Text(stringResource(R.string.settings_btn_send_feedback))
                 }
             }
             HorizontalDivider()
@@ -306,13 +359,19 @@ internal fun AboutAndGrowthCard(context: Context, onOpenLicenses: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${DistributionInfo.CHANNEL}",
+                    text =
+                    stringResource(
+                        R.string.settings_version_format,
+                        BuildConfig.VERSION_NAME,
+                        BuildConfig.VERSION_CODE,
+                        DistributionInfo.CHANNEL,
+                    ),
                     style = TabularBodyStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = onOpenLicenses, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Licenses")
+                    Text(stringResource(R.string.settings_btn_licenses))
                 }
             }
         }
@@ -339,13 +398,16 @@ internal fun DeveloperPreviewSection(tier: AppTier, onTogglePro: (Boolean) -> Un
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Developer & Preview",
+                    text = stringResource(R.string.settings_dev_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse Developer & Preview" else "Expand Developer & Preview",
+                    contentDescription =
+                    stringResource(
+                        if (expanded) R.string.settings_dev_cd_collapse else R.string.settings_dev_cd_expand,
+                    ),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -362,11 +424,18 @@ internal fun DeveloperPreviewSection(tier: AppTier, onTogglePro: (Boolean) -> Un
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                         Text(
-                            text = if (tier == AppTier.PRO) "Pro Preview Active" else "Free Tier Active",
+                            text =
+                            stringResource(
+                                if (tier == AppTier.PRO) {
+                                    R.string.settings_dev_pro_active
+                                } else {
+                                    R.string.settings_dev_free_active
+                                },
+                            ),
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
-                            text = "Switch between Free & Pro features for testing",
+                            text = stringResource(R.string.settings_dev_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -399,11 +468,12 @@ private fun launchShareApp(context: Context) {
             type = "text/plain"
             putExtra(
                 Intent.EXTRA_TEXT,
-                "Check out LoomTag — offline laundry care label scanner & stain chemistry lab: " +
-                    "https://github.com/maansinghsidhu/loom-tag",
+                context.getString(R.string.share_app_text, "https://github.com/maansinghsidhu/loom-tag"),
             )
         }
-    runCatching { context.startActivity(Intent.createChooser(shareIntent, "Share LoomTag")) }
+    runCatching {
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.share_app_chooser)))
+    }
 }
 
 private fun launchFeedback(context: Context) {

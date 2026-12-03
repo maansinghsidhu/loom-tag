@@ -1,0 +1,6 @@
+Erste Veröffentlichung von LoomTag: Pflegeetiketten.
+- Offline-Pflegesymbol-Scanner & ISO 3758 / ASTM D5489 Decoder
+- Mehrsprachiger Faseranteil-Parser (Baumwolle, Leinen, Viskose, Wolle, Seide, Synthetik)
+- Chemiebasierte Flecken-SOS-Triage für 11 Flecken & 6 Stoffarten mit Timer-Aktionen
+- Waschladungs-Prüfer, Glance-Widget, Share-Target & App-Verknüpfungen
+- 100 % Offline-FOSS-Build ohne INTERNET-Berechtigung und ohne Tracker

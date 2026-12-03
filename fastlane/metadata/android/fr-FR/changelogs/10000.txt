@@ -1,0 +1,6 @@
+Première version de LoomTag : Étiquettes Lavage.
+- Scanner hors ligne de symboles de lavage et décodeur ISO 3758 / ASTM D5489
+- Analyseur multilingue de fibres (coton, lin, viscose, laine, soie, synthétiques)
+- Triage chimique SOS Taches sur 11 taches et 6 textiles avec actions de minuteur
+- Vérificateur de charge de lessive, widget Glance, cible de partage et raccourcis
+- Édition FOSS 100 % hors ligne sans permission INTERNET ni traceurs

@@ -1,0 +1,6 @@
+Prima versione di LoomTag: Etichette Lavaggio.
+- Scanner offline di simboli di lavaggio e decodificatore ISO 3758 / ASTM D5489
+- Analizzatore multilingua di fibre (cotone, lino, viscosa, lana, seta, sintetici)
+- Triage chimico SOS Macchie su 11 macchie e 6 tessuti con azioni timer in notifica
+- Controllo carico bucato, widget Glance, Share Target e scorciatoie app
+- Build FOSS 100% offline senza permesso INTERNET e senza traccianti

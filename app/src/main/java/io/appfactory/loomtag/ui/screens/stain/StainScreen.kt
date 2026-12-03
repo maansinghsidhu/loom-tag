@@ -54,12 +54,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareSymbol
 import io.appfactory.loomtag.domain.care.FabricGuideEntry
@@ -73,6 +75,11 @@ import io.appfactory.loomtag.ui.components.CareSymbolGlyph
 import io.appfactory.loomtag.ui.components.ProPreviewBanner
 import io.appfactory.loomtag.ui.components.RinseDrumSpinner
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
+import io.appfactory.loomtag.ui.components.localizedCycleAdvice
+import io.appfactory.loomtag.ui.components.localizedDescription
+import io.appfactory.loomtag.ui.components.localizedDetergentRule
+import io.appfactory.loomtag.ui.components.localizedDryIronAdvice
+import io.appfactory.loomtag.ui.components.localizedTitle
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 import io.appfactory.loomtag.ui.theme.TabularBodyStyle
 import kotlin.math.roundToInt
@@ -133,8 +140,8 @@ private fun StainScreenBody(
         ) {
             item {
                 WovenTwillHeader(
-                    title = "Stain & Symbol Lab",
-                    subtitle = "Stain × Fabric chemistry triage & ISO 3758 reference",
+                    title = stringResource(R.string.stain_title),
+                    subtitle = stringResource(R.string.stain_subtitle),
                 )
             }
             item {
@@ -197,7 +204,7 @@ private fun LazyListScope.glossaryItems(state: StainUiState, viewModel: StainVie
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    text = "No care symbols or fabrics match \"${state.glossaryQuery}\".",
+                    text = stringResource(R.string.stain_glossary_empty_format, state.glossaryQuery),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(16.dp),
                 )
@@ -222,7 +229,7 @@ private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Uni
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Stain SOS", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.stain_tab_triage), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         SegmentedButton(
             selected = activeTab == StainTab.GLOSSARY,
@@ -230,7 +237,7 @@ private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Uni
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Symbol Glossary", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.stain_tab_glossary), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -268,13 +275,13 @@ private fun StainStepCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${index + 1}. ${step.title}",
+                    text = stringResource(R.string.stain_step_title_format, index + 1, step.title),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
                 step.waitMinutes?.let { mins ->
                     Text(
-                        text = "${mins}m soak",
+                        text = stringResource(R.string.stain_soak_minutes_format, mins),
                         style = TabularBodyStyle,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -291,11 +298,15 @@ private fun StainStepCard(
                 OutlinedButton(onClick = onPinAlert, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (isActive) "Active in Notification" else "Pin Step Alert")
+                    Text(
+                        stringResource(
+                            if (isActive) R.string.stain_btn_active_notif else R.string.stain_btn_pin_alert,
+                        ),
+                    )
                 }
                 if (isActive) {
                     OutlinedButton(onClick = onStopTimer, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Done")
+                        Text(stringResource(R.string.action_done))
                     }
                 }
             }
@@ -318,9 +329,14 @@ private fun GlossarySymbolCard(symbol: CareSymbol) {
         ) {
             CareSymbolGlyph(symbol = symbol, size = 40.dp)
             Column(modifier = Modifier.weight(1f)) {
-                Text(symbol.title, style = MaterialTheme.typography.titleSmall)
+                Text(symbol.localizedTitle(), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    text = "${symbol.category.label} · ${symbol.description}",
+                    text =
+                    stringResource(
+                        R.string.stain_glossary_symbol_subtitle_format,
+                        stringResource(symbol.category.labelRes),
+                        symbol.localizedDescription(),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -334,9 +350,9 @@ private fun GlossaryFabricCard(guide: FabricGuideEntry, useFahrenheit: Boolean) 
     val tempLabel =
         if (useFahrenheit) {
             val f = ((guide.maxTempC * 9f / 5f) + 32f).roundToInt()
-            "$f °F (${guide.maxTempC} °C)"
+            stringResource(R.string.stain_glossary_temp_f_format, f, guide.maxTempC)
         } else {
-            "${guide.maxTempC} °C"
+            stringResource(R.string.stain_glossary_temp_c_format, guide.maxTempC)
         }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -345,10 +361,23 @@ private fun GlossaryFabricCard(guide: FabricGuideEntry, useFahrenheit: Boolean) 
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(text = "${guide.fiber.label} · Max $tempLabel", style = TabularBodyStyle)
-            Text(guide.cycleAdvice, style = MaterialTheme.typography.bodySmall)
             Text(
-                text = "${guide.detergentRule} · ${guide.dryIronAdvice}",
+                text =
+                stringResource(
+                    R.string.stain_glossary_fabric_header_format,
+                    stringResource(guide.fiber.labelRes),
+                    tempLabel,
+                ),
+                style = TabularBodyStyle,
+            )
+            Text(guide.localizedCycleAdvice(), style = MaterialTheme.typography.bodySmall)
+            Text(
+                text =
+                stringResource(
+                    R.string.stain_glossary_fabric_footer_format,
+                    guide.localizedDetergentRule(),
+                    guide.localizedDryIronAdvice(),
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -366,7 +395,7 @@ private fun StainFabricSelector(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "1. Stain Type",
+            text = stringResource(R.string.stain_selector_stain_heading),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -375,13 +404,13 @@ private fun StainFabricSelector(
                 FilterChip(
                     selected = stain == selectedStain,
                     onClick = { onSelectStain(stain) },
-                    label = { Text("${stain.emoji} ${stain.label}") },
+                    label = { Text("${stain.emoji} ${stringResource(stain.labelRes)}") },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
         }
         Text(
-            text = "2. Fabric Type",
+            text = stringResource(R.string.stain_selector_fabric_heading),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -390,7 +419,7 @@ private fun StainFabricSelector(
                 FilterChip(
                     selected = fabric == selectedFabric,
                     onClick = { onSelectFabric(fabric) },
-                    label = { Text(fabric.label) },
+                    label = { Text(stringResource(fabric.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -430,7 +459,7 @@ private fun ProtocolSummaryCard(state: StainUiState) {
             }
             if (state.protocol.seeProfessional) {
                 Text(
-                    text = "Delicate silk + oil/dye warning: consider dry-cleaning before home treatment.",
+                    text = stringResource(R.string.stain_silk_warning),
                     style = MaterialTheme.typography.labelLarge,
                     color = semantic.onIronRedContainer,
                 )
@@ -451,8 +480,8 @@ private fun ComplexStainAdvisorSection(
 ) {
     if (state.tier == AppTier.FREE) {
         ProPreviewBanner(
-            featureTitle = "Complex Stain & Vintage Advisor",
-            featureSummary = "Multi-stain collisions, mixed fibers, fragile trims & optional personal Gemini AI.",
+            featureTitle = stringResource(R.string.stain_pro_complex_title),
+            featureSummary = stringResource(R.string.stain_pro_complex_summary),
             onOpenSettings = onOpenPlans,
         )
         return
@@ -467,7 +496,7 @@ private fun ComplexStainAdvisorSection(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Outlined.Science, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(
-                    text = "Complex & Vintage Garment Advisor (Pro)",
+                    text = stringResource(R.string.stain_complex_title),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -500,7 +529,7 @@ private fun ComplexAdvisorControls(
             FilterChip(
                 selected = flag in state.selectedTrims,
                 onClick = { onToggleTrim(flag) },
-                label = { Text(flag.label) },
+                label = { Text(stringResource(flag.labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -513,7 +542,13 @@ private fun ComplexAdvisorControls(
             FilterChip(
                 selected = state.secondaryStain == sec,
                 onClick = { onSelectSecondaryStain(sec) },
-                label = { Text(sec?.let { "+ ${it.label}" } ?: "Single Stain") },
+                label = {
+                    Text(
+                        sec?.let {
+                            stringResource(R.string.stain_complex_add_stain_format, stringResource(it.labelRes))
+                        } ?: stringResource(R.string.stain_complex_single_stain),
+                    )
+                },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -521,7 +556,12 @@ private fun ComplexAdvisorControls(
             FilterChip(
                 selected = state.secondaryFiber == fib,
                 onClick = { onSelectSecondaryFiber(fib) },
-                label = { Text(fib?.let { "Blend: ${it.label}" } ?: "No 2nd Fiber") },
+                label = {
+                    Text(
+                        fib?.let { stringResource(R.string.stain_complex_blend_format, stringResource(it.labelRes)) }
+                            ?: stringResource(R.string.stain_complex_no_second_fiber),
+                    )
+                },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -531,7 +571,7 @@ private fun ComplexAdvisorControls(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Button(onClick = onRunAdvisor, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Run Offline Chemistry Plan")
+            Text(stringResource(R.string.stain_complex_btn_run))
         }
         if (state.supportsByokRemote && state.byokKeyPresent) {
             OutlinedButton(
@@ -539,7 +579,15 @@ private fun ComplexAdvisorControls(
                 enabled = !state.isAskingRemote,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(if (state.isAskingRemote) "Asking Gemini..." else "Ask Personal Gemini")
+                Text(
+                    stringResource(
+                        if (state.isAskingRemote) {
+                            R.string.stain_complex_asking_gemini
+                        } else {
+                            R.string.stain_complex_btn_ask_gemini
+                        },
+                    ),
+                )
             }
         }
     }
@@ -554,7 +602,15 @@ private fun ComplexAdvisorResults(state: StainUiState) {
             Text("! $it", style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
         }
     }
-    state.byokRemoteResult?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    val remoteText =
+        state.byokRemoteResult
+            ?: state.byokRemoteError?.let { err ->
+                stringResource(
+                    R.string.stain_err_gemini_format,
+                    err.ifBlank { stringResource(R.string.stain_err_request_failed) },
+                )
+            }
+    remoteText?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 }
 
 @Composable
@@ -569,7 +625,7 @@ private fun GlossarySearchHeader(
             value = query,
             onValueChange = onQueryChange,
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            label = { Text("Search symbols, °C, or fabrics") },
+            label = { Text(stringResource(R.string.stain_glossary_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -578,7 +634,7 @@ private fun GlossarySearchHeader(
                 FilterChip(
                     selected = selectedCategory == cat,
                     onClick = { onSelectCategory(cat) },
-                    label = { Text(cat.label) },
+                    label = { Text(stringResource(cat.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }

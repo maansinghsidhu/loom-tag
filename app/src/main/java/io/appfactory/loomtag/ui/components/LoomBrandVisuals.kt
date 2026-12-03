@@ -24,8 +24,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
 
 /**
@@ -154,7 +156,8 @@ private fun WovenTagCanvas(modifier: Modifier = Modifier) {
 @Composable
 fun LoomTagTextPreviewCard(ocrText: String, modifier: Modifier = Modifier) {
     val stitchColor = LoomTagTheme.semantic.stitchThread
-    val excerpt = ocrText.trim().replace(Regex("\\s+"), " ").ifBlank { "Care label text decoded" }
+    val fallbackText = stringResource(R.string.text_preview_fallback)
+    val excerpt = ocrText.trim().replace(Regex("\\s+"), " ").ifBlank { fallbackText }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.small,
@@ -170,7 +173,7 @@ fun LoomTagTextPreviewCard(ocrText: String, modifier: Modifier = Modifier) {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "TEXT CARE LABEL",
+                    text = stringResource(R.string.text_preview_header),
                     style = MaterialTheme.typography.labelSmall,
                     color = stitchColor,
                 )

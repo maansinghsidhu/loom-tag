@@ -49,11 +49,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.BillingPlan
 import io.appfactory.loomtag.platform.DistributionInfo
@@ -73,6 +75,7 @@ fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifie
     var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocType?>(null) }
 
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val resolvedStatus = state.statusText?.resolve() ?: state.statusMessage
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.widthIn(max = 680.dp).fillMaxSize().navigationBarsPadding(),
@@ -83,16 +86,17 @@ fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifie
             item {
                 val isPro = state.tier == AppTier.PRO
                 LoomWovenTagHero(
-                    title = if (isPro) "LoomTag Pro Active" else "LoomTag Free Plan",
+                    title =
+                    stringResource(
+                        if (isPro) R.string.plans_hero_pro_title else R.string.plans_hero_free_title,
+                    ),
                     subtitle =
-                    if (isPro) {
-                        "Unlimited wardrobe cards, load compatibility checker, and vintage stain advisor unlocked."
-                    } else {
-                        "Every core scanner, stain protocol, and 15 wardrobe cards are free forever. Upgrade anytime."
-                    },
+                    stringResource(
+                        if (isPro) R.string.plans_hero_pro_subtitle else R.string.plans_hero_free_subtitle,
+                    ),
                 )
             }
-            state.statusMessage?.let { msg ->
+            resolvedStatus?.let { msg ->
                 item {
                     Surface(
                         color = LoomTagTheme.semantic.safeMintContainer,
@@ -110,7 +114,7 @@ fun SubscriptionScreen(viewModel: SettingsViewModel, onBack: () -> Unit, modifie
                                 onClick = { viewModel.dispatch(SettingsAction.ClearStatus) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {
-                                Text("OK")
+                                Text(stringResource(R.string.action_ok))
                             }
                         }
                     }
@@ -149,10 +153,10 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Text(
-            text = "Plans & Pro Features",
+            text = stringResource(R.string.plans_top_title),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() },
         )
@@ -161,17 +165,20 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
 
 @Composable
 private fun FeatureComparisonCard() {
+    val freeAndPro = stringResource(R.string.plans_avail_free_pro)
+    val cardsAvail = stringResource(R.string.plans_avail_cards)
+    val proOnly = stringResource(R.string.plans_avail_pro)
     val rows =
         listOf(
-            "Macro Camera + High-Contrast Boost + Torch" to "Free & Pro",
-            "ISO 3758 Symbol Decoder & Tumbler Dial" to "Free & Pro",
-            "Stain × Fabric Triage + Sink Timer Alerts" to "Free & Pro",
-            "Home Screen Widget & Share Target" to "Free & Pro",
-            "Digital Wardrobe Care Cards" to "15 Free · Unlimited Pro",
-            "Multilingual Fiber-Blend & Warning Parser" to "Pro",
-            "Smart Load Compatibility Checker & Split" to "Pro",
-            "Seasonal Storage Checklists & Care Sheet" to "Pro",
-            "Complex Stain & Vintage Trim Advisor" to "Pro",
+            Triple(stringResource(R.string.plans_feature_1), freeAndPro, false),
+            Triple(stringResource(R.string.plans_feature_2), freeAndPro, false),
+            Triple(stringResource(R.string.plans_feature_3), freeAndPro, false),
+            Triple(stringResource(R.string.plans_feature_4), freeAndPro, false),
+            Triple(stringResource(R.string.plans_feature_5), cardsAvail, false),
+            Triple(stringResource(R.string.plans_feature_6), proOnly, true),
+            Triple(stringResource(R.string.plans_feature_7), proOnly, true),
+            Triple(stringResource(R.string.plans_feature_8), proOnly, true),
+            Triple(stringResource(R.string.plans_feature_9), proOnly, true),
         )
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -181,12 +188,12 @@ private fun FeatureComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Free vs Pro Comparison",
+                text = stringResource(R.string.plans_comparison_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
             HorizontalDivider()
-            rows.forEachIndexed { idx, (feature, availability) ->
+            rows.forEachIndexed { idx, (feature, availability, isProBadge) ->
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -209,7 +216,7 @@ private fun FeatureComparisonCard() {
                         text = availability,
                         style = TabularBodyStyle,
                         color =
-                        if (availability == "Pro") {
+                        if (isProBadge) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
@@ -233,7 +240,7 @@ private fun PlanSelectorSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Choose Your Plan",
+            text = stringResource(R.string.plans_choose_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
@@ -252,9 +259,9 @@ private fun PlanSelectorSection(
             Spacer(Modifier.width(8.dp))
             Text(
                 if (isProActive) {
-                    "Switch Active Preview (${selectedPlan.title})"
+                    stringResource(R.string.plans_switch_preview, stringResource(selectedPlan.titleRes))
                 } else {
-                    "Unlock LoomTag Pro (${selectedPlan.priceLabel})"
+                    stringResource(R.string.plans_unlock_pro, selectedPlan.priceLabel)
                 },
             )
         }
@@ -292,14 +299,14 @@ private fun BillingPlanRow(plan: BillingPlan, selected: Boolean, onSelect: () ->
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(plan.title, style = MaterialTheme.typography.titleMedium)
-                    plan.badge?.let { badge ->
+                    Text(stringResource(plan.titleRes), style = MaterialTheme.typography.titleMedium)
+                    plan.badgeRes?.let { badgeRes ->
                         Surface(
                             color = LoomTagTheme.semantic.safeMintContainer,
                             shape = MaterialTheme.shapes.extraSmall,
                         ) {
                             Text(
-                                text = badge,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = LoomTagTheme.semantic.onSafeMintContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
@@ -308,7 +315,7 @@ private fun BillingPlanRow(plan: BillingPlan, selected: Boolean, onSelect: () ->
                     }
                 }
                 Text(
-                    text = plan.periodLabel,
+                    text = stringResource(plan.periodLabelRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -334,13 +341,13 @@ private fun PlanUtilityActions(
             OutlinedButton(onClick = onRestorePurchases, modifier = Modifier.heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Restore, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Restore Purchases")
+                Text(stringResource(R.string.plans_btn_restore))
             }
             if (!DistributionInfo.IS_FOSS) {
                 OutlinedButton(onClick = onManagePlaySubscription, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Manage Subscription")
+                    Text(stringResource(R.string.plans_btn_manage))
                 }
             }
         }
@@ -349,10 +356,10 @@ private fun PlanUtilityActions(
             horizontalArrangement = Arrangement.Center,
         ) {
             TextButton(onClick = onOpenPrivacy, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Privacy Policy")
+                Text(stringResource(R.string.settings_btn_privacy_policy))
             }
             TextButton(onClick = onOpenTerms, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Terms of Service")
+                Text(stringResource(R.string.settings_btn_terms))
             }
         }
     }

@@ -1,5 +1,7 @@
 package io.appfactory.loomtag.domain.stain
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.Fiber
 
 enum class TrimFlag(val label: String) {
@@ -8,6 +10,18 @@ enum class TrimFlag(val label: String) {
     ACETATE_LINING("Acetate lining"),
     BEADED_SEQUINED("Beaded / sequined"),
     RAW_INDIGO("Raw indigo denim"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                VINTAGE -> R.string.trim_vintage
+                METALLIC_TRIM -> R.string.trim_metallic
+                ACETATE_LINING -> R.string.trim_acetate
+                BEADED_SEQUINED -> R.string.trim_beaded
+                RAW_INDIGO -> R.string.trim_raw_indigo
+            }
 }
 
 data class ComplexStainQuery(

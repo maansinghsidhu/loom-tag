@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">लूमटैग</string>
+    <string name="widget_description">वॉश लोड और स्टेन SOS त्वरित लॉन्चर</string>
+    <string name="shortcut_scan_short">टैग स्कैन</string>
+    <string name="shortcut_scan_long">केयर लेबल स्कैन करें</string>
+    <string name="shortcut_stain_short">स्टेन SOS</string>
+    <string name="shortcut_stain_long">स्टेन SOS ट्राइएज खोलें</string>
+    <string name="shortcut_load_short">लोड जांच</string>
+    <string name="shortcut_load_long">वॉश लोड जांचें</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">स्कैन</string>
+    <string name="nav_stain">स्टेन SOS</string>
+    <string name="nav_wardrobe">वार्डरोब</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">ठीक है</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_done">पूर्ण</string>
+    <string name="action_remove">हटाएं</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_import">आयात करें</string>
+    <string name="action_undo">पूर्ववत करें</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">प्लान</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">सिस्टम के अनुसार</string>
+    <string name="theme_light">अप्रक्षालित लिनन</string>
+    <string name="theme_dark">इंडिगो डेनिम</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">वॉश लोड और स्टेन SOS</string>
+    <string name="widget_no_load_planned">अभी कोई लोड योजनाबद्ध नहीं</string>
+    <string name="widget_delicates_pinned_format">%1$d नाज़ुक पिन · %2$s</string>
+    <string name="widget_no_pinned_delicates">अभी कोई नाज़ुक कपड़ा पिन नहीं</string>
+    <string name="widget_action_scan">स्कैन</string>
+    <string name="widget_action_wine">वाइन</string>
+    <string name="widget_action_grease">ग्रीस</string>
+    <string name="widget_action_blood">खून</string>
+    <string name="notif_channel_name">दाग़ ट्राइएज टाइमर</string>
+    <string name="notif_channel_desc">चरण-दर-चरण हैंड्स-फ़्री दाग़ उपचार रिमाइंडर</string>
+    <string name="notif_action_finish">समाप्त</string>
+    <string name="notif_action_next_step">अगला चरण</string>
+    <string name="notif_step_header_format">%2$s पर %1$s · चरण %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">धुलाई</string>
+    <string name="care_category_bleach">ब्लीच</string>
+    <string name="care_category_tumble_dry">टम्बल ड्राई</string>
+    <string name="care_category_natural_dry">प्राकृतिक सुखाई</string>
+    <string name="care_category_iron">इस्त्री</string>
+    <string name="care_category_dry_clean">पेशेवर देखभाल</string>
+    <string name="agitation_normal">सामान्य चक्र</string>
+    <string name="agitation_permanent_press">कोमल / सिंथेटिक्स चक्र</string>
+    <string name="agitation_delicate">अति कोमल / ऊनी चक्र</string>
+    <string name="agitation_hand">केवल हाथ से धोएं</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">मशीन धुलाई %1$d °C</string>
+    <string name="symbol_wash_title_gentle">मशीन धुलाई %1$d °C · कोमल</string>
+    <string name="symbol_wash_title_very_gentle">मशीन धुलाई %1$d °C · अति कोमल</string>
+    <string name="symbol_wash_desc">%1$d °C या उससे कम पर मशीन धुलाई। %2$s।</string>
+    <string name="symbol_wash_desc_reduced_spin">%1$d °C या उससे कम पर मशीन धुलाई। %2$s। कम स्पिन, हल्की गति।</string>
+    <string name="symbol_wash_hand_title">केवल हाथ से धोएं</string>
+    <string name="symbol_wash_hand_desc">40 °C तक गुनगुने पानी में हाथ से धोएं। निचोड़ें नहीं; हल्के से दबाएं।</string>
+    <string name="symbol_wash_no_title">धोएं नहीं</string>
+    <string name="symbol_wash_no_desc">पानी से धोने योग्य नहीं। केवल पेशेवर सफाई या स्पॉट क्लीन करें।</string>
+    <string name="symbol_bleach_any_title">कोई भी ब्लीच अनुमत</string>
+    <string name="symbol_bleach_any_desc">आवश्यकता होने पर क्लोरीन या ऑक्सीजन ब्लीच का उपयोग किया जा सकता है।</string>
+    <string name="symbol_bleach_oxygen_title">केवल ऑक्सीजन / गैर-क्लोरीन ब्लीच</string>
+    <string name="symbol_bleach_oxygen_desc">केवल ऑक्सीजन (पेरॉक्साइड / परकार्बोनेट) ब्लीच उपयोग करें। क्लोरीन नहीं।</string>
+    <string name="symbol_bleach_no_title">ब्लीच न करें</string>
+    <string name="symbol_bleach_no_desc">क्लोरीन या ऑक्सीजन ब्लीच न करें, ब्लीच युक्त डिटर्जेंट भी नहीं।</string>
+    <string name="symbol_tumble_high_title">टम्बल ड्राई, सामान्य ताप</string>
+    <string name="symbol_tumble_high_desc">सामान्य तापमान पर टम्बल ड्राई (अधिकतम निकास 80 °C)।</string>
+    <string name="symbol_tumble_low_title">टम्बल ड्राई, कम ताप</string>
+    <string name="symbol_tumble_low_desc">केवल कम / नाज़ुक ताप पर टम्बल ड्राई (अधिकतम निकास 60 °C)।</string>
+    <string name="symbol_tumble_no_title">टम्बल ड्राई न करें</string>
+    <string name="symbol_tumble_no_desc">मशीन से सुखाने से कपड़ा सिकुड़ेगा या खराब होगा। हवा में सुखाएं।</string>
+    <string name="symbol_dry_line_title">तार पर सुखाएं</string>
+    <string name="symbol_dry_line_desc">सुखाने के लिए रस्सी या रैक पर टांगें।</string>
+    <string name="symbol_dry_drip_title">बिना निचोड़े सुखाएं</string>
+    <string name="symbol_dry_drip_desc">निचोड़े या स्पिन किए बिना गीला ही टांगें।</string>
+    <string name="symbol_dry_flat_title">समतल सुखाएं</string>
+    <string name="symbol_dry_flat_desc">आकार बनाए रखने के लिए तौलिये पर समतल फैलाएं — निटवेयर और ऊन के लिए उपयुक्त।</string>
+    <string name="symbol_dry_shade_title">छांव में सुखाएं</string>
+    <string name="symbol_dry_shade_desc">रंग उड़ने और पीलेपन से बचाने के लिए सीधी धूप से दूर सुखाएं।</string>
+    <string name="symbol_iron_high_title">इस्त्री, उच्च ताप (200 °C)</string>
+    <string name="symbol_iron_high_desc">200 °C तक इस्त्री करें — सूती और लिनन सेटिंग।</string>
+    <string name="symbol_iron_medium_title">इस्त्री, मध्यम ताप (150 °C)</string>
+    <string name="symbol_iron_medium_desc">150 °C तक इस्त्री करें — ऊन, पॉलिएस्टर और रेशम सेटिंग।</string>
+    <string name="symbol_iron_low_title">इस्त्री, कम ताप (110 °C)</string>
+    <string name="symbol_iron_low_desc">बिना भाप के 110 °C तक इस्त्री करें — ऐक्रेलिक, नायलॉन, एसीटेट सेटिंग।</string>
+    <string name="symbol_iron_no_title">इस्त्री न करें</string>
+    <string name="symbol_iron_no_desc">गर्मी से रेशे पिघल सकते हैं या चमक आ सकती है। इस्त्री या स्टीम न करें।</string>
+    <string name="symbol_dryclean_p_title">ड्राई क्लीन (P)</string>
+    <string name="symbol_dryclean_p_desc">परक्लोरोएथिलीन या हाइड्रोकार्बन सॉल्वैंट्स में पेशेवर ड्राई क्लीनिंग।</string>
+    <string name="symbol_dryclean_f_title">ड्राई क्लीन (F)</string>
+    <string name="symbol_dryclean_f_desc">केवल हाइड्रोकार्बन सॉल्वैंट्स में पेशेवर ड्राई क्लीनिंग — कोमल प्रक्रिया।</string>
+    <string name="symbol_wetclean_w_title">पेशेवर वेट क्लीन (W)</string>
+    <string name="symbol_wetclean_w_desc">नियंत्रित जल प्रक्रियाओं के साथ पेशेवर वेट क्लीनिंग।</string>
+    <string name="symbol_dryclean_no_title">ड्राई क्लीन न करें</string>
+    <string name="symbol_dryclean_no_desc">सॉल्वैंट्स इस कपड़े को नुकसान पहुंचाएंगे — कोई पेशेवर ड्राई क्लीनिंग नहीं।</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">सूती (कॉटन)</string>
+    <string name="fiber_linen">लिनन</string>
+    <string name="fiber_viscose">विस्कोस</string>
+    <string name="fiber_wool">ऊन</string>
+    <string name="fiber_cashmere">कश्मीरी</string>
+    <string name="fiber_silk">रेशम (सिल्क)</string>
+    <string name="fiber_polyester">पॉलिएस्टर</string>
+    <string name="fiber_polyamide">पॉलियामाइड</string>
+    <string name="fiber_elastane">इलास्टेन</string>
+    <string name="fiber_acrylic">ऐक्रेलिक</string>
+    <string name="fiber_acetate">एसीटेट</string>
+    <string name="fiber_share_format">%1$d%% %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">सामान्य 40–60 °C धुलाई (सादे सफ़ेद के लिए 95 °C; गहरे रंग या डेनिम के लिए 30 °C)।</string>
+    <string name="fabric_guide_cotton_detergent">मानक बायो/एंजाइम डिटर्जेंट; सफ़ेद और पक्के रंग के कपड़ों के लिए ऑक्सीजन ब्लीच सुरक्षित।</string>
+    <string name="fabric_guide_cotton_dry_iron">तार पर सुखाएं या कम-से-सामान्य टम्बल ड्राई; नम होने पर उच्च ताप (200 °C तक) पर इस्त्री करें।</string>
+    <string name="fabric_guide_linen_cycle">कोमल 40 °C धुलाई (बिना रंगे कपड़ों के लिए 60 °C तक); सिलवटें कम रखने हेतु ओवरलोड न करें।</string>
+    <string name="fabric_guide_linen_detergent">हल्का लिक्विड डिटर्जेंट; क्लोरीन ब्लीच से बचें जो फ्लैक्स रेशों को कमज़ोर करता है।</string>
+    <string name="fabric_guide_linen_dry_iron">छांव में तार या समतल सुखाएं; नम होने पर भाप के साथ उच्च ताप (200 °C) पर इस्त्री करें।</string>
+    <string name="fabric_guide_viscose_cycle">कम स्पिन के साथ कोमल 30 °C चक्र; सेल्यूलोज़ रेशे भीगने पर मज़बूती खो देते हैं।</string>
+    <string name="fabric_guide_viscose_detergent">हल्का लिक्विड डिटर्जेंट; क्लोरीन ब्लीच नहीं और तेज़ मथने से बचें।</string>
+    <string name="fabric_guide_viscose_dry_iron">टम्बल ड्राई न करें; नम होने पर आकार दें और समतल या चौड़े हैंगर पर सुखाएं; उल्टा करके गुनगुनी इस्त्री करें।</string>
+    <string name="fabric_guide_wool_cycle">ठंडा 30 °C ऊनी/अति-कोमल चक्र या हाथ धुलाई; तापमान के तेज़ बदलाव से फेल्टिंग होती है।</string>
+    <string name="fabric_guide_wool_detergent">केवल pH-न्यूट्रल ऊनी डिटर्जेंट — कभी भी एंजाइम (बायो) डिटर्जेंट या ब्लीच नहीं।</string>
+    <string name="fabric_guide_wool_dry_iron">पानी निकालने के लिए तौलिये में लपेटकर दबाएं, समतल सुखाएं; हल्का स्टीम या नम कपड़े से दबाएं।</string>
+    <string name="fabric_guide_cashmere_cycle">ठंडे पानी (अधिकतम 30 °C) में हाथ से धोएं या बिना निचोड़े प्रमाणित ऊन प्रोग्राम चुनें।</string>
+    <string name="fabric_guide_cashmere_detergent">केवल pH-न्यूट्रल कश्मीरी/ऊन वॉश; कोई एंजाइम, ब्राइटनर या फ़ैब्रिक सॉफ्टनर नहीं।</string>
+    <string name="fabric_guide_cashmere_dry_iron">तौलिये में धीरे से दबाएं और रेडिएटर से दूर समतल सुखाएं; गीला कभी न टांगें।</string>
+    <string name="fabric_guide_silk_cycle">ठंडे पानी (अधिकतम 30 °C) में हाथ से धोएं या मेश-बैग नाज़ुक चक्र; 5 मिनट से अधिक न भिगोएं।</string>
+    <string name="fabric_guide_silk_detergent">pH-न्यूट्रल सिल्क शैम्पू; कभी भी एंजाइम डिटर्जेंट, सिरके का घोल या ब्लीच नहीं।</string>
+    <string name="fabric_guide_silk_dry_iron">सीधी धूप से दूर छांव में समतल सुखाएं; उल्टा करके कम/मध्यम ताप पर सूखा या हल्का नम इस्त्री करें।</string>
+    <string name="fabric_guide_polyester_cycle">परमानेंट प्रेस / सिंथेटिक्स 30–40 °C; पक्की सिलवटों से बचने के लिए तुरंत निकालें।</string>
+    <string name="fabric_guide_polyester_detergent">मानक लिक्विड डिटर्जेंट; तकनीकी या स्पोर्ट्स कपड़ों पर फ़ैब्रिक सॉफ्टनर न डालें।</string>
+    <string name="fabric_guide_polyester_dry_iron">कम ताप टम्बल या तार पर सुखाएं; आवश्यकता होने पर मध्यम/कम इस्त्री (अधिकतम 150 °C)।</string>
+    <string name="fabric_guide_polyamide_cycle">कोमल 30–40 °C धुलाई; उलझने का डर हो तो मेश बैग के अंदर धोएं।</string>
+    <string name="fabric_guide_polyamide_detergent">हल्का लिक्विड डिटर्जेंट; क्लोरीन ब्लीच से बचें जो नायलॉन को पीला करता है।</string>
+    <string name="fabric_guide_polyamide_dry_iron">हवा में या केवल कम ताप टम्बल ड्राई; बिना भाप के ठंडी इस्त्री (अधिकतम 110 °C)।</string>
+    <string name="fabric_guide_elastane_cycle">ठंडी 30 °C कोमल धुलाई; अधिक गर्मी लोचदार खिंचाव को स्थायी रूप से नष्ट कर देती है।</string>
+    <string name="fabric_guide_elastane_detergent">हल्का डिटर्जेंट; क्लोरीन ब्लीच और फ़ैब्रिक सॉफ्टनर से सख्ती से बचें।</string>
+    <string name="fabric_guide_elastane_dry_iron">छांव में हवा में सुखाएं; कभी गर्म टम्बल ड्राई न करें और स्ट्रेच हिस्सों पर इस्त्री न करें।</string>
+    <string name="fabric_guide_acrylic_cycle">रोएं कम रखने हेतु उल्टा करके कोमल 30–40 °C धुलाई; छोटा धीमा स्पिन।</string>
+    <string name="fabric_guide_acrylic_detergent">हल्का डिटर्जेंट; लेबल अनुमति दे तभी ऑक्सीजन ब्लीच।</string>
+    <string name="fabric_guide_acrylic_dry_iron">समतल या कम टम्बल सुखाएं; कभी उच्च ताप नहीं — ऐक्रेलिक आसानी से नरम व चमकदार हो जाता है।</string>
+    <string name="fabric_guide_acetate_cycle">ड्राई क्लीन (F/P) बेहतर है, या लेबल अनुमति दे तो बिना मरोड़े ठंडे पानी में हाथ धुलाई।</string>
+    <string name="fabric_guide_acetate_detergent">केवल हल्का न्यूट्रल वॉश; एसीटोन, अल्कोहल और तेज़ क्षार से सख्ती से बचें।</string>
+    <string name="fabric_guide_acetate_dry_iron">कभी टम्बल ड्राई न करें; छांव में समतल सुखाएं और प्रेस क्लॉथ से कम ताप (110 °C) पर इस्त्री करें।</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">रेड वाइन</string>
+    <string name="stain_coffee_tea">कॉफ़ी और चाय</string>
+    <string name="stain_blood">खून</string>
+    <string name="stain_grease">ग्रीस और तेल</string>
+    <string name="stain_ink">स्याही</string>
+    <string name="stain_grass">घास</string>
+    <string name="stain_chocolate">चॉकलेट</string>
+    <string name="stain_makeup">मेकअप</string>
+    <string name="stain_sweat">पसीना और डियोड्रेंट</string>
+    <string name="stain_mud">कीचड़</string>
+    <string name="stain_tomato">टमाटर सॉस</string>
+
+    <string name="fabric_cotton">सूती और डेनिम</string>
+    <string name="fabric_linen">लिनन</string>
+    <string name="fabric_synthetic">पॉलिएस्टर और नायलॉन</string>
+    <string name="fabric_viscose">विस्कोस और रेयॉन</string>
+    <string name="fabric_wool">ऊन और कश्मीरी</string>
+    <string name="fabric_silk">रेशम</string>
+
+    <string name="trim_vintage">विंटेज / नाज़ुक</string>
+    <string name="trim_metallic">धात्विक ट्रिम / हार्डवेयर</string>
+    <string name="trim_acetate">एसीटेट लाइनिंग</string>
+    <string name="trim_beaded">मोती / सीक्विन जड़ित</string>
+    <string name="trim_raw_indigo">रॉ इंडिगो डेनिम</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">दैनिक 40°C</string>
+    <string name="cycle_whites_60">सफ़ेद 60°C</string>
+    <string name="cycle_darks_cold">गहरे रंग ठंडा</string>
+    <string name="cycle_delicates">नाज़ुक कपड़े</string>
+    <string name="cycle_wool_hand">ऊन / हाथ</string>
+    <string name="cycle_dry_clean_only">ड्राई क्लीन</string>
+
+    <string name="seasonal_clean_before_store">रखने से पहले धोएं या ड्राई-क्लीन करें</string>
+    <string name="seasonal_treat_stains">पसीने/खाने के छिपे दाग़ जांचें व उपचार करें</string>
+    <string name="seasonal_dry_completely">पूरी तरह सुखाएं (बिल्कुल नमी न रहे)</string>
+    <string name="seasonal_breathable_storage">हवादार कॉटन बैग / देवदार के साथ रखें</string>
+    <string name="seasonal_no_wire_hangers">निटवेयर पर तार वाले हैंगर से बचें</string>
+
+    <string name="demo_merino_title">मेरिनो ऊन स्वेटर</string>
+    <string name="demo_merino_subtitle" formatted="false">100% ऊन · ठंडी हाथ धुलाई · समतल सुखाएं</string>
+    <string name="demo_denim_title">रॉ सेल्वेज डेनिम</string>
+    <string name="demo_denim_subtitle" formatted="false">98% सूती, 2% इलास्टेन · ठंडी कोमल · तार पर सुखाएं</string>
+    <string name="demo_linen_title">क्रिस्प लिनन ऑक्सफ़ोर्ड</string>
+    <string name="demo_linen_subtitle" formatted="false">62% लिनन, 38% विस्कोस · 40 °C कोमल · छांव में सुखाएं</string>
+    <string name="demo_silk_title">स्ट्रक्चर्ड सिल्क ब्लेज़र</string>
+    <string name="demo_silk_subtitle" formatted="false">70% रेशम, 30% एसीटेट · ड्राई क्लीन (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s। %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: निर्दिष्ट नहीं</string>
+    <string name="badge_adjust_cd">%1$s प्रतीक समायोजित करें</string>
+    <string name="badge_tap_to_assign">निर्दिष्ट करने के लिए टैप करें</string>
+    <string name="slot_source_glyph">आइकन</string>
+    <string name="slot_source_text">टेक्स्ट</string>
+    <string name="slot_source_fused">मिलान</string>
+    <string name="slot_source_manual">संपादित</string>
+    <string name="tumbler_title_format">%1$s प्रतीक समायोजित करें</string>
+    <string name="tumbler_subtitle">घिसे या मुड़े टैग के लिए सटीक ISO प्रतीक चुनने हेतु टम्बलर टाइल पर टैप करें।</string>
+    <string name="tumbler_clear_slot">स्लॉट साफ़ करें</string>
+    <string name="tumbler_lock_symbol">प्रतीक लॉक करें</string>
+    <string name="tumbler_empty_title">इस स्लॉट में कोई प्रतीक नहीं है</string>
+    <string name="tumbler_empty_desc">यदि कपड़ों के लेबल में यह देखभाल चरण नहीं है तो स्लॉट साफ़ करें।</string>
+    <string name="text_preview_header">टेक्स्ट केयर लेबल</string>
+    <string name="text_preview_fallback">केयर लेबल टेक्स्ट डिकोड किया गया</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">लूमटैग लैब</string>
+    <string name="scan_header_subtitle_format">%1$s · ऑफ़लाइन केयर डिकोडर</string>
+    <string name="scan_engine_vision_bench">टैक्टाइल विज़न बेंच</string>
+    <string name="scan_engine_care_bench">केयर लेबल बेंच</string>
+    <string name="scan_engine_text_decoder">केयर टेक्स्ट डिकोडर</string>
+    <string name="scan_cd_save_card">केयर कार्ड सहेजें</string>
+    <string name="scan_btn_save_wardrobe">वार्डरोब में केयर कार्ड सहेजें (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">लाइव केयर-टैग कैमरा व्यूफ़ाइंडर</string>
+    <string name="scan_cd_label_preview">उच्च-कंट्रास्ट केयर लेबल पूर्वावलोकन</string>
+    <string name="scan_clarity_format">टैग स्पष्टता: %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">टेक्स्ट लेबल डिकोडर सक्रिय</string>
+    <string name="scan_cd_clahe_on">उच्च-कंट्रास्ट बूस्ट चालू</string>
+    <string name="scan_cd_clahe_off">उच्च-कंट्रास्ट बूस्ट बंद</string>
+    <string name="scan_cd_torch_on">कैमरा टॉर्च चालू</string>
+    <string name="scan_cd_torch_off">कैमरा टॉर्च बंद</string>
+    <string name="scan_cd_resume_scan">लाइव स्कैन फिर शुरू करें</string>
+    <string name="scan_cd_freeze_frame">फ़्रेम फ़्रीज़ करें</string>
+    <string name="scan_btn_demo_bench">डेमो बेंच</string>
+    <string name="scan_btn_macro_camera">मैक्रो कैमरा</string>
+    <string name="scan_btn_photo">फ़ोटो</string>
+    <string name="scan_btn_tag_text">टैग टेक्स्ट</string>
+    <string name="scan_verdict_caution_format">सावधानी: %1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d केयर प्रतीक डिकोड हुए · बदलने के लिए किसी भी टाइल पर टैप करें</string>
+    <string name="scan_verdict_ready">डिकोड के लिए तैयार: केयर टैग की ओर दिखाएं, फ़ोटो चुनें या लेबल टेक्स्ट पेस्ट करें।</string>
+    <string name="scan_pro_fiber_title">मल्टी-टैग और फ़ाइबर-ब्लेंड पार्सर</string>
+    <string name="scan_pro_fiber_summary" formatted="false">रेशों का प्रतिशत (जैसे 62% विस्कोस / 38% लिनन) और छिपी चेतावनियां निकालें।</string>
+    <string name="scan_fiber_section_title">फ़ाइबर ब्लेंड और टैग चेतावनियां (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">मिश्रण पार्स करने के लिए प्रतिशत (जैसे 80% ऊन, 20% नायलॉन) वाला केयर टेक्स्ट स्कैन या पेस्ट करें।</string>
+    <string name="scan_paste_dialog_title">केयर टैग टेक्स्ट डिकोड करें</string>
+    <string name="scan_paste_field_label">मुद्रित लेबल टेक्स्ट पेस्ट करें</string>
+    <string name="scan_paste_btn_decode">डिकोड करें</string>
+    <string name="scan_save_dialog_title">केयर कार्ड सहेजें</string>
+    <string name="scan_save_default_category">स्वेटर</string>
+    <string name="scan_save_field_name">कपड़े का नाम</string>
+    <string name="scan_save_field_category">श्रेणी (टॉप, निट, कोट)</string>
+    <string name="scan_save_pin_delicate">नाज़ुक चेतावनी विजेट पर पिन करें</string>
+    <string name="scan_save_btn_save">कार्ड सहेजें</string>
+    <string name="scan_err_decode_image">चयनित केयर-टैग छवि डिकोड नहीं हो सकी।</string>
+    <string name="scan_err_read_pixels">चयनित छवि से पिक्सेल पढ़े नहीं जा सके।</string>
+    <string name="scan_err_image_too_large">विश्लेषण के लिए छवि बहुत बड़ी है।</string>
+    <string name="scan_err_analyze_image">चयनित छवि का विश्लेषण नहीं किया जा सका।</string>
+    <string name="scan_banner_decoded_cues">टेक्स्ट से %1$d देखभाल संकेत डिकोड हुए।</string>
+    <string name="scan_banner_saved_card">\"%1$s\" डिजिटल वार्डरोब में सहेजा गया।</string>
+    <string name="scan_banner_free_limit">मुफ़्त वार्डरोब सीमा (15 कार्ड) पूरी हुई। असीमित कार्ड के लिए सेटिंग्स में Pro अपग्रेड करें।</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">दाग़ और प्रतीक लैब</string>
+    <string name="stain_subtitle">दाग़ × कपड़ा रसायन ट्राइएज और ISO 3758 संदर्भ</string>
+    <string name="stain_tab_triage">स्टेन SOS</string>
+    <string name="stain_tab_glossary">प्रतीक शब्दकोश</string>
+    <string name="stain_glossary_empty_format">\"%1$s\" से कोई केयर प्रतीक या कपड़ा मेल नहीं खाता।</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$dm भिगोएं</string>
+    <string name="stain_btn_active_notif">सूचना में सक्रिय</string>
+    <string name="stain_btn_pin_alert">चरण अलर्ट पिन करें</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · अधिकतम %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. दाग़ का प्रकार</string>
+    <string name="stain_selector_fabric_heading">2. कपड़े का प्रकार</string>
+    <string name="stain_silk_warning">नाज़ुक रेशम + तेल/रंग चेतावनी: घरेलू उपचार से पहले ड्राई-क्लीनिंग पर विचार करें।</string>
+    <string name="stain_pro_complex_title">जटिल दाग़ और विंटेज सलाहकार</string>
+    <string name="stain_pro_complex_summary">बहु-दाग़ टकराव, मिश्रित रेशे, नाज़ुक ट्रिम और वैकल्पिक व्यक्तिगत Gemini AI।</string>
+    <string name="stain_complex_title">जटिल और विंटेज वस्त्र सलाहकार (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">एकल दाग़</string>
+    <string name="stain_complex_blend_format">मिश्रण: %1$s</string>
+    <string name="stain_complex_no_second_fiber">कोई दूसरा रेशा नहीं</string>
+    <string name="stain_complex_btn_run">ऑफ़लाइन रसायन योजना चलाएं</string>
+    <string name="stain_complex_asking_gemini">Gemini से पूछ रहे हैं...</string>
+    <string name="stain_complex_btn_ask_gemini">व्यक्तिगत Gemini से पूछें</string>
+    <string name="stain_glossary_search_label">प्रतीक, °C, या कपड़े खोजें</string>
+    <string name="stain_err_gemini_format">Gemini से संपर्क नहीं हो सका: %1$s</string>
+    <string name="stain_err_request_failed">अनुरोध विफल रहा</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">डिजिटल वार्डरोब</string>
+    <string name="wardrobe_subtitle_pro">%1$d कार्ड · Pro असीमित</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d मुफ़्त कार्ड</string>
+    <string name="wardrobe_tab_closet">क्लॉज़ेट कार्ड</string>
+    <string name="wardrobe_tab_load_check">लोड चेकर</string>
+    <string name="wardrobe_delete_title">कपड़ा हटाएं?</string>
+    <string name="wardrobe_delete_body">अपने डिजिटल वार्डरोब से \"%1$s\" को हटाएं?</string>
+    <string name="wardrobe_filter_empty">आपकी वर्तमान खोज या चक्र फ़िल्टर से कोई कपड़ा मेल नहीं खाता।</string>
+    <string name="wardrobe_pro_export_title">असीमित क्लॉज़ेट + निर्यात</string>
+    <string name="wardrobe_pro_export_summary">असीमित केयर कार्ड, मौसमी चेकलिस्ट और Markdown केयर शीट अनलॉक करें।</string>
+    <string name="wardrobe_empty_title">अभी कोई कपड़ा सहेजा नहीं गया</string>
+    <string name="wardrobe_empty_subtitle">डिकोड किए गए केयर लेबल यहां सहेजें या लोड चेकर आज़माने के लिए 4 नमूना कपड़े लोड करें।</string>
+    <string name="wardrobe_btn_scan_tag">टैग स्कैन करें</string>
+    <string name="wardrobe_btn_load_samples">4 नमूने लोड करें</string>
+    <string name="wardrobe_search_label">कपड़ा या रेशा खोजें</string>
+    <string name="wardrobe_btn_export_backup">बैकअप निर्यात</string>
+    <string name="wardrobe_btn_import_backup">बैकअप आयात</string>
+    <string name="wardrobe_btn_care_sheet">केयर शीट</string>
+    <string name="wardrobe_cd_unpin_format">विजेट से %1$s अनपिन करें</string>
+    <string name="wardrobe_cd_pin_format">विजेट पर %1$s पिन करें</string>
+    <string name="wardrobe_cd_remove_format">%1$s हटाएं</string>
+    <string name="wardrobe_no_symbols">कोई केयर प्रतीक डिकोड नहीं हुआ</string>
+    <string name="wardrobe_seasonal_checklist_format">मौसमी भंडारण चेकलिस्ट (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">स्मार्ट लॉन्ड्री लोड चेकर</string>
+    <string name="wardrobe_pro_load_summary">धोने से पहले ऊन/गर्मी से सिकुड़ने या रंग छूटने के टकराव पकड़ने हेतु 2–6 कपड़े चुनें।</string>
+    <string name="wardrobe_load_select_heading">ढेर में कपड़े चुनें (%1$d)</string>
+    <string name="wardrobe_btn_select_all">सभी चुनें</string>
+    <string name="wardrobe_load_min_hint">अनुकूलता जांचने के लिए ऊपर कम से कम 2 कपड़े चुनें।</string>
+    <string name="wardrobe_load_suggested_split">सुझाया गया विभाजन:</string>
+    <string name="wardrobe_btn_pin_load">लोड सारांश विजेट पर पिन करें</string>
+    <string name="wardrobe_import_title">बैकअप आयात करें</string>
+    <string name="wardrobe_import_field_label">बैकअप टेक्स्ट पेस्ट करें</string>
+    <string name="wardrobe_banner_pinned_widget">लोड योजना होम विजेट पर पिन की गई।</string>
+    <string name="wardrobe_banner_removed_format">\"%1$s\" हटाया गया।</string>
+    <string name="wardrobe_banner_restored_format">\"%1$s\" पुनर्स्थापित किया गया।</string>
+    <string name="wardrobe_banner_seeded">4 नमूना वार्डरोब कार्ड जोड़े गए।</string>
+    <string name="wardrobe_chooser_care_sheet">वार्डरोब केयर शीट निर्यात करें</string>
+    <string name="wardrobe_chooser_backup">वार्डरोब बैकअप निर्यात करें</string>
+    <string name="wardrobe_err_write_export">निर्यात फ़ाइल नहीं लिखी जा सकी (%1$s)।</string>
+    <string name="wardrobe_err_no_share_target">%1$s के लिए कोई संगत शेयर लक्ष्य नहीं मिला।</string>
+    <string name="wardrobe_import_partial">%2$d में से %1$d कार्ड आयात किए गए (मुफ़्त सीमा %3$d)।</string>
+    <string name="wardrobe_import_success">%1$d कपड़ा केयर कार्ड आयात किए गए।</string>
+    <string name="wardrobe_import_limit">मुफ़्त सीमा (%1$d कार्ड) पूरी हुई। असीमित के लिए Pro अनलॉक करें।</string>
+    <string name="wardrobe_import_empty">बैकअप टेक्स्ट में कोई मान्य केयर कार्ड नहीं मिला।</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_period">प्रति माह</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_period">प्रति वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">44% बचाएं</string>
+    <string name="plan_lifetime_title">आजीवन</string>
+    <string name="plan_lifetime_period">एकमुश्त अनलॉक</string>
+    <string name="plan_lifetime_badge">सर्वोत्तम मूल्य</string>
+    <string name="plans_top_title">प्लान और Pro सुविधाएं</string>
+    <string name="plans_hero_pro_title">LoomTag Pro सक्रिय</string>
+    <string name="plans_hero_free_title">LoomTag मुफ़्त प्लान</string>
+    <string name="plans_hero_pro_subtitle">असीमित वार्डरोब कार्ड, लोड अनुकूलता चेकर और विंटेज दाग़ सलाहकार अनलॉक।</string>
+    <string name="plans_hero_free_subtitle">हर मुख्य स्कैनर, दाग़ प्रोटोकॉल और 15 वार्डरोब कार्ड हमेशा मुफ़्त हैं। कभी भी अपग्रेड करें।</string>
+    <string name="plans_comparison_title">मुफ़्त बनाम Pro तुलना</string>
+    <string name="plans_avail_free_pro">मुफ़्त और Pro</string>
+    <string name="plans_avail_cards">15 मुफ़्त · असीमित Pro</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">मैक्रो कैमरा + उच्च-कंट्रास्ट बूस्ट + टॉर्च</string>
+    <string name="plans_feature_2">ISO 3758 प्रतीक डिकोडर और टम्बलर डायल</string>
+    <string name="plans_feature_3">दाग़ × कपड़ा ट्राइएज + सिंक टाइमर अलर्ट</string>
+    <string name="plans_feature_4">होम स्क्रीन विजेट और शेयर लक्ष्य</string>
+    <string name="plans_feature_5">डिजिटल वार्डरोब केयर कार्ड</string>
+    <string name="plans_feature_6">बहुभाषी फ़ाइबर-ब्लेंड और चेतावनी पार्सर</string>
+    <string name="plans_feature_7">स्मार्ट लोड अनुकूलता चेकर और विभाजन</string>
+    <string name="plans_feature_8">मौसमी भंडारण चेकलिस्ट और केयर शीट</string>
+    <string name="plans_feature_9">जटिल दाग़ और विंटेज ट्रिम सलाहकार</string>
+    <string name="plans_choose_title">अपना प्लान चुनें</string>
+    <string name="plans_switch_preview">सक्रिय पूर्वावलोकन बदलें (%1$s)</string>
+    <string name="plans_unlock_pro">LoomTag Pro अनलॉक करें (%1$s)</string>
+    <string name="plans_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="plans_btn_manage">सदस्यता प्रबंधित करें</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">ईमेल और पासवर्ड</string>
+    <string name="auth_method_local">स्थानीय प्रोफ़ाइल</string>
+    <string name="auth_hero_cloud_title">वैकल्पिक क्लाउड बैकअप</string>
+    <string name="auth_hero_offline_title">ऑफ़लाइन-प्रथम गोपनीयता</string>
+    <string name="auth_hero_cloud_subtitle">सभी डिवाइसों पर केयर कार्ड व प्राथमिकताएं बैकअप करें। मुख्य स्कैनिंग के लिए साइन-इन आवश्यक नहीं।</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">ओपन-सोर्स बिल्ड: शून्य इंटरनेट एक्सेस, शून्य ट्रैकर और 100% स्थानीय Room भंडारण।</string>
+    <string name="auth_btn_continue_offline_later">ऑफ़लाइन जारी रखें (अभी नहीं)</string>
+    <string name="auth_top_title">खाता</string>
+    <string name="auth_btn_skip">छोड़ें</string>
+    <string name="auth_google_card_title">1-टैप क्लाउड सिंक</string>
+    <string name="auth_google_desc_live">एन्क्रिप्टेड क्लाउड वार्डरोब बैकअप के लिए Google से साइन इन करें।</string>
+    <string name="auth_google_desc_preview">इस बिल्ड में क्लाउड सेवाएं स्थानीय पूर्वावलोकन मोड में हैं — कभी भी साइन-इन जांचें।</string>
+    <string name="auth_btn_continue_google">Google के साथ जारी रखें</string>
+    <string name="auth_tab_sign_in">साइन इन</string>
+    <string name="auth_tab_create_account">खाता बनाएं</string>
+    <string name="auth_field_display_name">प्रदर्शित नाम (वैकल्पिक)</string>
+    <string name="auth_field_email">ईमेल पता</string>
+    <string name="auth_field_password_create">पासवर्ड (6+ अक्षर)</string>
+    <string name="auth_field_password">पासवर्ड</string>
+    <string name="auth_btn_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_foss_card_title" formatted="false">100% स्थानीय FOSS संस्करण</string>
+    <string name="auth_foss_card_desc">यह ओपन-सोर्स संस्करण नेटवर्क अनुमतियां और क्लाउड SDK पूरी तरह हटा देता है। डिवाइसों के बीच कार्ड ले जाने हेतु वार्डरोब या सेटिंग्स में JSON बैकअप उपयोग करें।</string>
+    <string name="auth_foss_field_label">स्थानीय क्लॉज़ेट लेबल (वैकल्पिक)</string>
+    <string name="auth_foss_btn_save">लेबल सहेजें</string>
+    <string name="auth_foss_btn_continue">ऑफ़लाइन जारी रखें</string>
+    <string name="auth_reset_title">पासवर्ड रीसेट करें</string>
+    <string name="auth_reset_desc">अपना खाता ईमेल दर्ज करें और हम पासवर्ड रीसेट लिंक भेजेंगे।</string>
+    <string name="auth_reset_btn_send">रीसेट लिंक भेजें</string>
+    <string name="auth_err_invalid_email">मान्य ईमेल पता दर्ज करें।</string>
+    <string name="auth_err_empty_password">अपना पासवर्ड दर्ज करें।</string>
+    <string name="auth_err_short_password">कम से कम 6 अक्षरों वाला पासवर्ड चुनें।</string>
+    <string name="auth_err_reset_email">पासवर्ड रीसेट करने हेतु ईमेल पता दर्ज करें।</string>
+    <string name="auth_info_reset_sent">%1$s पर पासवर्ड रीसेट लिंक भेजा गया (इनबॉक्स या स्पैम देखें)।</string>
+    <string name="auth_err_google_failed">Google साइन-इन पूरा नहीं हो सका।</string>
+    <string name="auth_err_auth_failed">प्रमाणीकरण पूरा नहीं हो सका।</string>
+    <string name="auth_err_reset_failed">पासवर्ड रीसेट ईमेल नहीं भेजा जा सका।</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_subtitle_format">वितरण: %1$s</string>
+    <string name="settings_account_cloud_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_account_local_title">स्थानीय ऑफ़लाइन प्रोफ़ाइल</string>
+    <string name="settings_account_cloud_desc">वार्डरोब केयर कार्ड व लॉन्ड्री प्राथमिकताओं का बैकअप लेने हेतु वैकल्पिक रूप से Google या ईमेल से साइन इन करें।</string>
+    <string name="settings_account_foss_desc">ओपन-सोर्स बिल्ड: बिना ट्रैकर या नेटवर्क एक्सेस के पूरी तरह ऑफ़लाइन। वैकल्पिक स्थानीय क्लॉज़ेट लेबल।</string>
+    <string name="settings_btn_sign_in_create">साइन इन / खाता बनाएं</string>
+    <string name="settings_btn_set_local_label">स्थानीय क्लॉज़ेट लेबल सेट करें</string>
+    <string name="settings_signed_in_via">%1$s के माध्यम से साइन इन</string>
+    <string name="settings_syncing">सिंक हो रहा है...</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_btn_delete_account">खाता हटाएं</string>
+    <string name="settings_prefs_title">ऐप प्राथमिकताएं</string>
+    <string name="settings_dynamic_color_title">Material You गतिशील रंग</string>
+    <string name="settings_dynamic_color_subtitle">वैकल्पिक वॉलपेपर रंग (Android 12+); बंद करने पर लिनन व इंडिगो डेनिम थीम रहती है।</string>
+    <string name="settings_haptics_title">टम्बलर-क्लिक हैप्टिक्स</string>
+    <string name="settings_haptics_subtitle">सुधार डायल में केयर प्रतीक स्नैप करते समय स्पष्ट यांत्रिक क्लिक।</string>
+    <string name="settings_clahe_title">उच्च-कंट्रास्ट लेबल बूस्ट</string>
+    <string name="settings_clahe_subtitle">स्कैनिंग के दौरान फीके या कम-कंट्रास्ट बुने लेबल को स्वतः बेहतर बनाएं।</string>
+    <string name="settings_fahrenheit_title">तापमान फ़ारेनहाइट (°F) में दिखाएं</string>
+    <string name="settings_fahrenheit_subtitle">ISO सेल्सियस सीमाओं के साथ अमेरिकी फ़ारेनहाइट मान दिखाएं।</string>
+    <string name="settings_sub_title">सदस्यता और प्लान</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag मुफ़्त</string>
+    <string name="settings_sub_pro_desc">असीमित वार्डरोब कार्ड (%1$d सहेजे गए), लोड चेकर, फ़ाइबर पार्सर और विंटेज दाग़ सलाहकार।</string>
+    <string name="settings_sub_free_desc">मुफ़्त टूल सक्रिय (%1$d / 15 वार्डरोब कार्ड)। प्लान तुलना करें या Pro अनलॉक करें।</string>
+    <string name="settings_btn_manage_plan">प्लान प्रबंधित करें और तुलना करें</string>
+    <string name="settings_byok_title">व्यक्तिगत Gemini API कुंजी (वैकल्पिक)</string>
+    <string name="settings_byok_subtitle">केवल इस डिवाइस पर संग्रहीत और क्लाउड बैकअप में कभी सिंक नहीं होती।</string>
+    <string name="settings_byok_field_label">Gemini API कुंजी</string>
+    <string name="settings_cd_hide_api_key">API कुंजी छिपाएं</string>
+    <string name="settings_cd_show_api_key">API कुंजी दिखाएं</string>
+    <string name="settings_byok_btn_save">स्थानीय रूप से सहेजें</string>
+    <string name="settings_data_privacy_title">डेटा और गोपनीयता</string>
+    <string name="settings_data_privacy_desc" formatted="false">मुख्य केयर-प्रतीक विज़न, दाग़ रसायन और वार्डरोब भंडारण बिना विज्ञापनों के 100% डिवाइस पर चलते हैं।</string>
+    <string name="settings_btn_clear_cache">कैश साफ़ करें</string>
+    <string name="settings_btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_btn_terms">सेवा की शर्तें</string>
+    <string name="settings_about_title">परिचय और समुदाय</string>
+    <string name="settings_btn_rate_app">ऐप रेट करें</string>
+    <string name="settings_btn_share_app">LoomTag साझा करें</string>
+    <string name="settings_btn_send_feedback">प्रतिक्रिया भेजें</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">लाइसेंस</string>
+    <string name="settings_dev_title">डेवलपर और पूर्वावलोकन</string>
+    <string name="settings_dev_cd_collapse">डेवलपर और पूर्वावलोकन समेटें</string>
+    <string name="settings_dev_cd_expand">डेवलपर और पूर्वावलोकन फैलाएं</string>
+    <string name="settings_dev_pro_active">Pro पूर्वावलोकन सक्रिय</string>
+    <string name="settings_dev_free_active">मुफ़्त स्तर सक्रिय</string>
+    <string name="settings_dev_subtitle">परीक्षण हेतु मुफ़्त और Pro सुविधाओं के बीच बदलें</string>
+    <string name="share_app_text">LoomTag देखें — ऑफ़लाइन कपड़े केयर लेबल स्कैनर और दाग़ रसायन लैब: %1$s</string>
+    <string name="share_app_chooser">LoomTag साझा करें</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_terms_title">सेवा की शर्तें</string>
+    <string name="legal_licenses_title">ओपन-सोर्स लाइसेंस</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. 100% ऑफ़लाइन FOSS गारंटी: ओपन-सोर्स LoomTag बिल्ड Android INTERNET अनुमति पूरी तरह हटा देता है। कोई कैमरा फ़्रेम, केयर टैग, वार्डरोब कार्ड या टेलीमेट्री कभी आपके डिवाइस से बाहर नहीं जाता।</string>
+    <string name="legal_privacy_foss_p2">2. केवल स्थानीय भंडारण: आपके वार्डरोब केयर कार्ड, दाग़ टाइमर स्थिति और प्राथमिकताएं स्थानीय रूप से Android Room और DataStore में संग्रहीत होती हैं।</string>
+    <string name="legal_privacy_foss_p3">3. शून्य विज्ञापन और ट्रैकर: LoomTag में कोई एनालिटिक्स SDK, कोई विज्ञापन नेटवर्क और कोई तृतीय-पक्ष ट्रैकिंग नहीं है।</string>
+    <string name="legal_privacy_foss_p4">4. उपयोगकर्ता डेटा नियंत्रण: कभी भी अपने वार्डरोब को JSON के रूप में निर्यात या आयात करें, या सेटिंग्स से अस्थायी कैश साफ़ करें।</string>
+    <string name="legal_privacy_play_p1">1. ऑफ़लाइन-प्रथम डिज़ाइन: केयर-प्रतीक स्कैनिंग, OCR, दाग़ रसायन ट्राइएज और वार्डरोब भंडारण बिना खाते के सीधे आपके डिवाइस पर चलते हैं।</string>
+    <string name="legal_privacy_play_p2">2. वैकल्पिक क्लाउड सिंक: यदि आप Google साइन-इन या ईमेल और पासवर्ड चुनते हैं, तो आपका वार्डरोब स्नैपशॉट और प्राथमिकताएं आपकी उपयोगकर्ता ID के तहत LoomTag के अलग डेटाबेस (loom-tag) में निजी रूप से संग्रहीत होती हैं।</string>
+    <string name="legal_privacy_play_p3">3. व्यक्तिगत Gemini कुंजी: यदि आप व्यक्तिगत Gemini API कुंजी दर्ज करते हैं, तो वह आपके डिवाइस पर एन्क्रिप्टेड/बैकअप से बाहर रहती है और कभी LoomTag क्लाउड पर अपलोड नहीं होती।</string>
+    <string name="legal_privacy_play_p4">4. खाता और डेटा विलोपन: आप सेटिंग्स -&gt; खाता हटाएं के माध्यम से कभी भी अपने क्लाउड बैकअप और प्रमाणीकरण खाते को स्थायी रूप से हटा सकते हैं।</string>
+    <string name="legal_terms_p1">1. वस्त्र देखभाल मार्गदर्शन: LoomTag सूचनात्मक मार्गदर्शन हेतु ISO 3758 / ASTM D5489 केयर प्रतीकों को डिकोड करता है और रसायन-आधारित दाग़ ट्राइएज देता है। घिसे टैग हमेशा जांचें और पूरे उपचार से पहले नाज़ुक, रंगे या विंटेज कपड़ों के छिपे हिस्से पर स्पॉट-टेस्ट करें।</string>
+    <string name="legal_terms_p2">2. कोई वारंटी नहीं: LoomTag Apache License 2.0 के तहत लाइसेंस प्राप्त है और कपड़ों की घिसावट, रंग छूटने या सिकुड़न के दायित्व के बिना यथावत प्रदान किया जाता है।</string>
+    <string name="legal_terms_p3">3. सदस्यता और ओपन सोर्स: मुख्य स्कैनिंग, दाग़ ट्राइएज और 15 तक वार्डरोब कार्ड मुफ़्त हैं। Google Play पर वैकल्पिक Pro अपग्रेड असीमित कार्ड और उन्नत प्लानर अनलॉक करते हैं।</string>
+    <string name="legal_licenses_p1">• LoomTag अनुप्रयोग — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android और tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition और Firebase SDKs — Google Play शर्तें</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque और Figtree फ़ॉन्ट — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">लॉग आउट करें?</string>
+    <string name="settings_logout_body">आपके स्थानीय वार्डरोब कार्ड और प्राथमिकताएं इस डिवाइस पर सुरक्षित रहेंगी। जब तक आप दोबारा साइन इन नहीं करते, क्लाउड सिंक रुका रहेगा।</string>
+    <string name="settings_delete_title_step1">क्लाउड खाता हटाएं?</string>
+    <string name="settings_delete_title_step2">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="settings_delete_body_step1">इससे आपका क्लाउड खाता (%1$s) स्थायी रूप से हट जाएगा और सभी सिंक किए गए क्लाउड वार्डरोब बैकअप व प्राथमिकताएं मिट जाएंगी। अनइंस्टॉल न करने तक डिवाइस के स्थानीय कार्ड बने रहेंगे।</string>
+    <string name="settings_delete_body_step2">अंतिम पुष्टि: हटाने के बाद आपका क्लाउड खाता और सिंक किए गए बैकअप पुनर्प्राप्त नहीं किए जा सकते।</string>
+    <string name="settings_deleting">हटाया जा रहा है...</string>
+    <string name="settings_delete_forever">हमेशा के लिए हटाएं</string>
+    <string name="settings_reauth_title">अपना साइन-इन सत्यापित करें</string>
+    <string name="settings_reauth_body">आपकी सुरक्षा के लिए, कृपया क्लाउड बैकअप और खाता हटाने से पहले अपना %1$s साइन-इन सत्यापित करें।</string>
+    <string name="settings_reauth_current_password">वर्तमान पासवर्ड</string>
+    <string name="settings_cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="settings_cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="settings_reauth_verify_google">Google से सत्यापित करें</string>
+    <string name="settings_reauth_verify_delete">सत्यापित करें और हटाएं</string>
+    <string name="settings_clear_cache_title">निर्यात कैश साफ़ करें?</string>
+    <string name="settings_clear_cache_body">कैश से अस्थायी निर्यात फ़ाइलें हटाता है। आपका सहेजा गया डिजिटल वार्डरोब और प्राथमिकताएं प्रभावित नहीं होंगी।</string>
+    <string name="settings_import_title">वार्डरोब बैकअप आयात करें</string>
+    <string name="settings_import_field_label">निर्यातित JSON बैकअप पेस्ट करें</string>
+    <string name="settings_banner_synced_restored">%1$d कार्ड सिंक हुए और क्लाउड से %2$d पुनर्स्थापित हुए।</string>
+    <string name="settings_banner_backup_updated">क्लाउड बैकअप अद्यतन (%1$d केयर कार्ड)।</string>
+    <string name="settings_banner_signed_out">साइन आउट हो गया। आपका स्थानीय वार्डरोब इस डिवाइस पर सुरक्षित है।</string>
+    <string name="settings_banner_reauth_failed">साइन-इन सत्यापन विफल रहा।</string>
+    <string name="settings_chooser_export_backup">LoomTag वार्डरोब बैकअप निर्यात करें</string>
+    <string name="settings_banner_backup_write_failed">बैकअप फ़ाइल नहीं लिखी जा सकी।</string>
+    <string name="settings_banner_no_share_app">बैकअप कैश में लिखा गया, पर कोई शेयर ऐप नहीं मिला।</string>
+    <string name="settings_banner_backup_shared">वार्डरोब JSON बैकअप के लिए शेयर शीट खोली गई।</string>
+    <string name="settings_banner_cache_cleared">अस्थायी निर्यात कैश साफ़ किया गया (~%1$d KB)। सहेजा गया वार्डरोब सुरक्षित है।</string>
+    <string name="settings_banner_cache_already_clean">कैश पहले से साफ़ है। सहेजा गया वार्डरोब सुरक्षित है।</string>
+    <string name="settings_banner_account_deleted">खाता और क्लाउड बैकअप स्थायी रूप से हटाए गए। ऑफ़लाइन मोड में लौट आए।</string>
+    <string name="settings_banner_byok_removed">इस डिवाइस से व्यक्तिगत Gemini कुंजी हटाई गई।</string>
+    <string name="settings_banner_byok_saved">इस डिवाइस पर व्यक्तिगत Gemini कुंजी सहेजी गई।</string>
+</resources>

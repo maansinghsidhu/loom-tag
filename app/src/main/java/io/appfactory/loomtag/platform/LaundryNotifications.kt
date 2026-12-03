@@ -39,10 +39,10 @@ object LaundryTimerNotificationHelper {
         val channel =
             NotificationChannel(
                 CHANNEL_ID,
-                "Stain Triage Timer",
+                context.getString(R.string.notif_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT,
             ).apply {
-                description = "Step-by-step hands-free stain treatment reminders"
+                description = context.getString(R.string.notif_channel_desc)
             }
         try {
             manager.createNotificationChannel(channel)
@@ -66,20 +66,32 @@ object LaundryTimerNotificationHelper {
         val openAppPending = createOpenAppPendingIntent(context, stain)
         val nextPending = createActionPendingIntent(context, ACTION_NEXT_STEP, requestCode = 101)
         val donePending = createActionPendingIntent(context, ACTION_DONE, requestCode = 102)
-        val nextLabel = if (stepIndex + 1 >= totalSteps) "Finish" else "Next step"
-        val header = "${stain.label} on ${fabric.label} · Step ${stepIndex + 1}/$totalSteps"
+        val nextLabel =
+            if (stepIndex + 1 >= totalSteps) {
+                context.getString(R.string.notif_action_finish)
+            } else {
+                context.getString(R.string.notif_action_next_step)
+            }
+        val header =
+            context.getString(
+                R.string.notif_step_header_format,
+                context.getString(stain.labelRes),
+                context.getString(fabric.labelRes),
+                stepIndex + 1,
+                totalSteps,
+            )
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification_loom)
-                .setContentTitle("$header: $stepTitle")
+                .setContentTitle(context.getString(R.string.notif_step_title_format, header, stepTitle))
                 .setContentText(stepDetail)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(stepDetail))
                 .setContentIntent(openAppPending)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .addAction(0, nextLabel, nextPending)
-                .addAction(0, "Done", donePending)
+                .addAction(0, context.getString(R.string.action_done), donePending)
                 .build()
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)

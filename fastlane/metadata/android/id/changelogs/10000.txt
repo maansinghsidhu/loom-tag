@@ -1,0 +1,6 @@
+Rilis awal LoomTag: Pemindai Label Cuci.
+- Pemindai simbol cuci offline & dekoder lencana berjahit ISO 3758 / ASTM D5489
+- Pengurai campuran serat multibahasa (katun, linen, viskosa, wol, sutra, sintetis)
+- Triase Noda SOS berbasis kimia untuk 11 noda & 6 jenis kain dengan aksi timer notifikasi
+- Pemeriksa kecocokan muatan cuci, widget Glance, Share Target & pintasan aplikasi
+- Build FOSS 100% offline dengan nol izin INTERNET dan nol pelacak

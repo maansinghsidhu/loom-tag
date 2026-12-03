@@ -1,0 +1,6 @@
+Lanzamiento inicial de LoomTag: Etiquetas de Ropa.
+- Escáner sin conexión de símbolos de lavado y decodificador ISO 3758 / ASTM D5489
+- Analizador multilingüe de mezclas de fibras (algodón, lino, viscosa, lana, seda, sintéticos)
+- Triaje químico Manchas SOS en 11 manchas y 6 tejidos con acciones de temporizador en notificación
+- Comprobador de carga de colada, widget Glance, objetivo Share y accesos directos
+- Compilación FOSS 100 % sin conexión, sin permiso INTERNET ni rastreadores

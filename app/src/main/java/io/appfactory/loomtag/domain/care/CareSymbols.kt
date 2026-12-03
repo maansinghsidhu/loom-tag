@@ -1,5 +1,8 @@
 package io.appfactory.loomtag.domain.care
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
+
 /**
  * ISO 3758 mandates this left-to-right order on every care label:
  * Wash → Bleach → Dry (tumble / natural) → Iron → Professional care.
@@ -11,6 +14,19 @@ enum class CareCategory(val label: String, val isoOrder: Int) {
     NATURAL_DRY("Natural dry", 3),
     IRON("Iron", 4),
     DRY_CLEAN("Professional care", 5),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                WASH -> R.string.care_category_wash
+                BLEACH -> R.string.care_category_bleach
+                TUMBLE_DRY -> R.string.care_category_tumble_dry
+                NATURAL_DRY -> R.string.care_category_natural_dry
+                IRON -> R.string.care_category_iron
+                DRY_CLEAN -> R.string.care_category_dry_clean
+            }
 }
 
 /** How the stitched-badge glyph is drawn on Canvas. */
@@ -27,6 +43,17 @@ enum class Agitation(val bars: Int, val label: String) {
     PERMANENT_PRESS(1, "Gentle / synthetics cycle"),
     DELICATE(2, "Very gentle / wool cycle"),
     HAND(3, "Hand wash only"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                NORMAL -> R.string.agitation_normal
+                PERMANENT_PRESS -> R.string.agitation_permanent_press
+                DELICATE -> R.string.agitation_delicate
+                HAND -> R.string.agitation_hand
+            }
 }
 
 data class CareSymbol(

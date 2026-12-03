@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoomTag</string>
+    <string name="widget_description">Yıkama Yükü &amp; Leke SOS hızlı başlatıcısı</string>
+    <string name="shortcut_scan_short">Etiket tara</string>
+    <string name="shortcut_scan_long">Bakım etiketini tara</string>
+    <string name="shortcut_stain_short">Leke SOS</string>
+    <string name="shortcut_stain_long">Leke SOS rehberini aç</string>
+    <string name="shortcut_load_short">Yük kontrolü</string>
+    <string name="shortcut_load_long">Çamaşır yükünü kontrol et</string>
+
+    <!-- Navigation Destinations -->
+    <string name="nav_scan">Tara</string>
+    <string name="nav_stain">Leke SOS</string>
+    <string name="nav_wardrobe">Gardırop</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Common Actions -->
+    <string name="action_ok">Tamam</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_import">İçe Aktar</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="pro_banner_title_format">%1$s · Pro</string>
+    <string name="pro_banner_plans">Planlar</string>
+
+    <!-- Theme Preferences -->
+    <string name="theme_system">Sistemi İzle</string>
+    <string name="theme_light">Ham Keten</string>
+    <string name="theme_dark">İndigo Denim</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_subtitle">Yıkama Yükü &amp; Leke SOS</string>
+    <string name="widget_no_load_planned">Henüz yıkama yükü planlanmadı</string>
+    <string name="widget_delicates_pinned_format">%1$d hassas sabitlendi · %2$s</string>
+    <string name="widget_no_pinned_delicates">Henüz sabitlenmiş hassas giysi yok</string>
+    <string name="widget_action_scan">Tara</string>
+    <string name="widget_action_wine">Şarap</string>
+    <string name="widget_action_grease">Yağ</string>
+    <string name="widget_action_blood">Kan</string>
+    <string name="notif_channel_name">Leke Müdahale Zamanlayıcısı</string>
+    <string name="notif_channel_desc">Adım adım eller serbest leke müdahale hatırlatıcıları</string>
+    <string name="notif_action_finish">Bitir</string>
+    <string name="notif_action_next_step">Sonraki adım</string>
+    <string name="notif_step_header_format">%2$s üzerinde %1$s · Adım %3$d/%4$d</string>
+    <string name="notif_step_title_format">%1$s: %2$s</string>
+
+    <!-- Domain: Care Categories & Agitation -->
+    <string name="care_category_wash">Yıkama</string>
+    <string name="care_category_bleach">Ağartıcı</string>
+    <string name="care_category_tumble_dry">Kurutma makinesi</string>
+    <string name="care_category_natural_dry">Doğal kurutma</string>
+    <string name="care_category_iron">Ütü</string>
+    <string name="care_category_dry_clean">Profesyonel bakım</string>
+    <string name="agitation_normal">Normal program</string>
+    <string name="agitation_permanent_press">Hassas / sentetik programı</string>
+    <string name="agitation_delicate">Çok hassas / yünlü programı</string>
+    <string name="agitation_hand">Yalnızca elde yıkama</string>
+
+    <!-- Domain: ISO Care Symbols -->
+    <string name="symbol_wash_title">Makinede yıkama %1$d °C</string>
+    <string name="symbol_wash_title_gentle">Makinede yıkama %1$d °C · hassas</string>
+    <string name="symbol_wash_title_very_gentle">Makinede yıkama %1$d °C · çok hassas</string>
+    <string name="symbol_wash_desc">%1$d °C veya altında makinede yıkayın. %2$s.</string>
+    <string name="symbol_wash_desc_reduced_spin">%1$d °C veya altında makinede yıkayın. %2$s. Düşük sıkma, hafif çalkalama.</string>
+    <string name="symbol_wash_hand_title">Yalnızca elde yıkama</string>
+    <string name="symbol_wash_hand_desc">En fazla 40 °C ılık suda elde yıkayın. Sıkmayın; nazikçe bastırın.</string>
+    <string name="symbol_wash_no_title">Yıkamayın</string>
+    <string name="symbol_wash_no_desc">Su ile yıkanamaz. Yalnızca profesyonel temizlik veya bölgesel temizleme.</string>
+    <string name="symbol_bleach_any_title">Her türlü ağartıcı serbest</string>
+    <string name="symbol_bleach_any_desc">Gerektiğinde klorlu veya oksijenli ağartıcı kullanılabilir.</string>
+    <string name="symbol_bleach_oxygen_title">Yalnızca oksijenli / klorsuz ağartıcı</string>
+    <string name="symbol_bleach_oxygen_desc">Yalnızca oksijenli (peroksit / perkarbonat) ağartıcı kullanın. Klor yasak.</string>
+    <string name="symbol_bleach_no_title">Ağartıcı kullanmayın</string>
+    <string name="symbol_bleach_no_desc">Ağartıcı içeren deterjanlar dahil klorlu veya oksijenli ağartıcı kullanmayın.</string>
+    <string name="symbol_tumble_high_title">Kurutma makinesi, normal ısı</string>
+    <string name="symbol_tumble_high_desc">Normal sıcaklıkta makinede kurutun (maks. çıkış 80 °C).</string>
+    <string name="symbol_tumble_low_title">Kurutma makinesi, düşük ısı</string>
+    <string name="symbol_tumble_low_desc">Yalnızca düşük / hassas ısıda makinede kurutun (maks. çıkış 60 °C).</string>
+    <string name="symbol_tumble_no_title">Kurutma makinesine atmayın</string>
+    <string name="symbol_tumble_no_desc">Makinede kurutma bu giysiyi çeker veya yıpratır. Bunun yerine havada kurutun.</string>
+    <string name="symbol_dry_line_title">Asarak kurutma</string>
+    <string name="symbol_dry_line_desc">Kuruması için ipe veya askılığa asın.</string>
+    <string name="symbol_dry_drip_title">Sıkmadan asarak kurutma</string>
+    <string name="symbol_dry_drip_desc">Sıkmadan veya santrifüj yapmadan sırılsıklam asın.</string>
+    <string name="symbol_dry_flat_title">Sererek kurutma</string>
+    <string name="symbol_dry_flat_desc">Formunu korumak için havlu üzerine düz serin — triko ve yünlüler için idealdir.</string>
+    <string name="symbol_dry_shade_title">Gölgede kurutma</string>
+    <string name="symbol_dry_shade_desc">Solmayı ve sararmayı önlemek için doğrudan güneş ışığından uzakta kurutun.</string>
+    <string name="symbol_iron_high_title">Ütü, yüksek ısı (200 °C)</string>
+    <string name="symbol_iron_high_desc">200 °C\'ye kadar ütüleyin — pamuk ve keten ayarı.</string>
+    <string name="symbol_iron_medium_title">Ütü, orta ısı (150 °C)</string>
+    <string name="symbol_iron_medium_desc">150 °C\'ye kadar ütüleyin — yün, polyester ve ipek ayarı.</string>
+    <string name="symbol_iron_low_title">Ütü, düşük ısı (110 °C)</string>
+    <string name="symbol_iron_low_desc">Buharsız 110 °C\'ye kadar ütüleyin — akrilik, naylon, asetat ayarı.</string>
+    <string name="symbol_iron_no_title">Ütülemeyin</string>
+    <string name="symbol_iron_no_desc">Isı lifleri eritir veya parlatır. Ütülemeyin veya buhar tutmayın.</string>
+    <string name="symbol_dryclean_p_title">Kuru temizleme (P)</string>
+    <string name="symbol_dryclean_p_desc">Perkloretilen veya hidrokarbon çözücülerle profesyonel kuru temizleme.</string>
+    <string name="symbol_dryclean_f_title">Kuru temizleme (F)</string>
+    <string name="symbol_dryclean_f_desc">Yalnızca hidrokarbon çözücülerle profesyonel kuru temizleme — hassas işlem.</string>
+    <string name="symbol_wetclean_w_title">Profesyonel ıslak temizleme (W)</string>
+    <string name="symbol_wetclean_w_desc">Kontrollü su işlemleriyle profesyonel ıslak temizleme.</string>
+    <string name="symbol_dryclean_no_title">Kuru temizleme yapmayın</string>
+    <string name="symbol_dryclean_no_desc">Çözücüler bu giysiye zarar verir — profesyonel kuru temizleme yapılmaz.</string>
+
+    <!-- Domain: Fibers & Fabric Guides -->
+    <string name="fiber_cotton">Pamuk</string>
+    <string name="fiber_linen">Keten</string>
+    <string name="fiber_viscose">Viskoz</string>
+    <string name="fiber_wool">Yün</string>
+    <string name="fiber_cashmere">Kaşmir</string>
+    <string name="fiber_silk">İpek</string>
+    <string name="fiber_polyester">Polyester</string>
+    <string name="fiber_polyamide">Poliamid</string>
+    <string name="fiber_elastane">Elastan</string>
+    <string name="fiber_acrylic">Akrilik</string>
+    <string name="fiber_acetate">Asetat</string>
+    <string name="fiber_share_format">%%%1$d %2$s</string>
+
+    <string name="fabric_guide_cotton_cycle">Normal 40–60 °C yıkama (düz beyazlar için 95 °C; koyular veya denim için 30 °C).</string>
+    <string name="fabric_guide_cotton_detergent">Standart biyo/enzimli deterjan; beyazlar ve rengi akmayanlar için oksijenli ağartıcı güvenlidir.</string>
+    <string name="fabric_guide_cotton_dry_iron">Asarak veya düşük–normal kurutma; nemliyken yüksek ısıda (200 °C\'ye kadar) ütüleyin.</string>
+    <string name="fabric_guide_linen_cycle">Hassas 40 °C yıkama (boyasız için 60 °C\'ye kadar); kırışmayı azaltmak için tamburu aşırı doldurmayın.</string>
+    <string name="fabric_guide_linen_detergent">Hafif sıvı deterjan; keten liflerini zayıflatan klorlu ağartıcıdan kaçının.</string>
+    <string name="fabric_guide_linen_dry_iron">Gölgede asarak veya sererek kurutun; nemliyken buharla yüksek ısıda (200 °C) ütüleyin.</string>
+    <string name="fabric_guide_viscose_cycle">Düşük sıkmalı hassas 30 °C program; selüloz lifler ıslandığında dayanımını kaybeder.</string>
+    <string name="fabric_guide_viscose_detergent">Hafif sıvı deterjan; klorlu ağartıcı kullanmayın ve sert çalkalamadan kaçının.</string>
+    <string name="fabric_guide_viscose_dry_iron">Makinede kurutmayın; nemliyken şekil verip düz sererek veya geniş askıda kurutun; tersten ılık ütüleyin.</string>
+    <string name="fabric_guide_wool_cycle">Soğuk 30 °C yün/çok hassas program veya elde yıkama; ani ısı değişimleri keçeleşmeye yol açar.</string>
+    <string name="fabric_guide_wool_detergent">Yalnızca pH nötr yün deterjanı — asla enzimli (biyo) deterjan veya ağartıcı kullanmayın.</string>
+    <string name="fabric_guide_wool_dry_iron">Suyunu almak için havluya sarıp bastırın, düz sererek kurutun; hafif buharlayın veya nemli bezle ütüleyin.</string>
+    <string name="fabric_guide_cashmere_cycle">Soğuk elde yıkama (maks. 30 °C) veya sıkmadan sertifikalı yün programı.</string>
+    <string name="fabric_guide_cashmere_detergent">Yalnızca pH nötr kaşmir/yün şampuanı; enzim, parlatıcı veya yumuşatıcı kullanmayın.</string>
+    <string name="fabric_guide_cashmere_dry_iron">Havluda nazikçe bastırın ve radyatörden uzakta düz kurutun; asla ıslak asmayın.</string>
+    <string name="fabric_guide_silk_cycle">Soğuk elde yıkama (maks. 30 °C) veya file torbada hassas program; 5 dakikadan uzun ıslatmayın.</string>
+    <string name="fabric_guide_silk_detergent">pH nötr ipek şampuanı; asla enzimli deterjan, sirke banyosu veya ağartıcı kullanmayın.</string>
+    <string name="fabric_guide_silk_dry_iron">Doğrudan güneşten uzak gölgede düz kurutun; tersten kuru veya hafif nemliyken düşük/orta ısıda ütüleyin.</string>
+    <string name="fabric_guide_polyester_cycle">Sentetik / kırışık önleyici 30–40 °C; kalıcı kırışıklığı önlemek için hemen çıkarın.</string>
+    <string name="fabric_guide_polyester_detergent">Standart sıvı deterjan; teknik veya spor örgülerde yumuşatıcı kullanmayın.</string>
+    <string name="fabric_guide_polyester_dry_iron">Düşük ısıda kurutma veya asarak kurutma; gerekirse orta/düşük ütü (maks. 150 °C).</string>
+    <string name="fabric_guide_polyamide_cycle">Hassas 30–40 °C yıkama; takılma riski varsa file torba içinde yıkayın.</string>
+    <string name="fabric_guide_polyamide_detergent">Hafif sıvı deterjan; naylonu sarartan klorlu ağartıcıdan kaçının.</string>
+    <string name="fabric_guide_polyamide_dry_iron">Havada veya yalnızca düşük ısıda makinede kurutun; buharsız soğuk ütü (maks. 110 °C).</string>
+    <string name="fabric_guide_elastane_cycle">Soğuk 30 °C hassas yıkama; yüksek ısı esneklik geri kazanımını kalıcı olarak bozar.</string>
+    <string name="fabric_guide_elastane_detergent">Hafif deterjan; klorlu ağartıcı ve yumuşatıcılardan kesinlikle kaçının.</string>
+    <string name="fabric_guide_elastane_dry_iron">Gölgede havada kurutun; asla sıcak kurutmayın ve esnek bölgeleri ütülemeyin.</string>
+    <string name="fabric_guide_acrylic_cycle">Tüylenmeyi azaltmak için tersten hassas 30–40 °C yıkama; kısa düşük devirli sıkma.</string>
+    <string name="fabric_guide_acrylic_detergent">Hafif deterjan; yalnızca etiket izin veriyorsa oksijenli ağartıcı.</string>
+    <string name="fabric_guide_acrylic_dry_iron">Düz sererek veya düşük ısıda kurutun; asla yüksek ısı yok — akrilik kolayca yumuşar ve parlar.</string>
+    <string name="fabric_guide_acetate_cycle">Kuru temizleme (F/P) önerilir veya etiket izin veriyorsa burmadan soğuk elde yıkama.</string>
+    <string name="fabric_guide_acetate_detergent">Yalnızca hafif nötr yıkama; aseton, alkol ve güçlü alkalilerden kesinlikle kaçının.</string>
+    <string name="fabric_guide_acetate_dry_iron">Asla makinede kurutmayın; gölgede düz kurutun ve ütü beziyle düşük ısıda (110 °C) bastırın.</string>
+
+    <!-- Domain: Stains, Fabrics & Trims -->
+    <string name="stain_red_wine">Kırmızı şarap</string>
+    <string name="stain_coffee_tea">Kahve &amp; çay</string>
+    <string name="stain_blood">Kan</string>
+    <string name="stain_grease">Yağ &amp; gres</string>
+    <string name="stain_ink">Mürekkep</string>
+    <string name="stain_grass">Çimen</string>
+    <string name="stain_chocolate">Çikolata</string>
+    <string name="stain_makeup">Makyaj</string>
+    <string name="stain_sweat">Ter &amp; deodorant</string>
+    <string name="stain_mud">Çamur</string>
+    <string name="stain_tomato">Domates sosu</string>
+
+    <string name="fabric_cotton">Pamuk &amp; denim</string>
+    <string name="fabric_linen">Keten</string>
+    <string name="fabric_synthetic">Polyester &amp; naylon</string>
+    <string name="fabric_viscose">Viskoz &amp; rayon</string>
+    <string name="fabric_wool">Yün &amp; kaşmir</string>
+    <string name="fabric_silk">İpek</string>
+
+    <string name="trim_vintage">Vintage / hassas</string>
+    <string name="trim_metallic">Metalik süs / aksesuar</string>
+    <string name="trim_acetate">Asetat astar</string>
+    <string name="trim_beaded">Boncuklu / payetli</string>
+    <string name="trim_raw_indigo">Ham indigo denim</string>
+
+    <!-- Domain: Wardrobe & Demo Presets -->
+    <string name="cycle_everyday_40">Günlük 40°C</string>
+    <string name="cycle_whites_60">Beyazlar 60°C</string>
+    <string name="cycle_darks_cold">Koyular Soğuk</string>
+    <string name="cycle_delicates">Hassaslar</string>
+    <string name="cycle_wool_hand">Yün / Elde</string>
+    <string name="cycle_dry_clean_only">Kuru Temizleme</string>
+
+    <string name="seasonal_clean_before_store">Kaldırmadan önce yıkayın veya kuru temizletin</string>
+    <string name="seasonal_treat_stains">Gizli ter/yemek lekelerini kontrol edip müdahale edin</string>
+    <string name="seasonal_dry_completely">Tamamen kurutun (sıfır nem)</string>
+    <string name="seasonal_breathable_storage">Nefes alan pamuk torbada / sedirle saklayın</string>
+    <string name="seasonal_no_wire_hangers">Trikolarda tel askı kullanmayın</string>
+
+    <string name="demo_merino_title">Merinos Yün Kazak</string>
+    <string name="demo_merino_subtitle" formatted="false">%100 Yün · Soğuk elde yıkama · Sererek kurutma</string>
+    <string name="demo_denim_title">Ham Selvedge Denim</string>
+    <string name="demo_denim_subtitle" formatted="false">%98 Pamuk, %2 Elastan · Soğuk hassas · Asarak kurutma</string>
+    <string name="demo_linen_title">Şık Keten Oxford Gömlek</string>
+    <string name="demo_linen_subtitle" formatted="false">%62 Keten, %38 Viskoz · 40 °C hassas · Gölgede kurutma</string>
+    <string name="demo_silk_title">Kalıplı İpek Blazer</string>
+    <string name="demo_silk_subtitle" formatted="false">%70 İpek, %30 Asetat · Kuru temizleme (P)</string>
+
+    <!-- Components: Badge & Tumbler -->
+    <string name="badge_a11y_assigned">%1$s: %2$s. %3$s</string>
+    <string name="badge_a11y_unassigned">%1$s: Atanmadı</string>
+    <string name="badge_adjust_cd">%1$s sembolünü ayarla</string>
+    <string name="badge_tap_to_assign">Atamak için dokunun</string>
+    <string name="slot_source_glyph">Simge</string>
+    <string name="slot_source_text">Metin</string>
+    <string name="slot_source_fused">Eşleşti</string>
+    <string name="slot_source_manual">Düzenlendi</string>
+    <string name="tumbler_title_format">%1$s Sembolünü Ayarla</string>
+    <string name="tumbler_subtitle">Yıpranmış veya katlanmış etiketlerde tam ISO sembolünü seçmek için döner kutucuğa dokunun.</string>
+    <string name="tumbler_clear_slot">Yuvayı Temizle</string>
+    <string name="tumbler_lock_symbol">Sembolü Kilitle</string>
+    <string name="tumbler_empty_title">Bu yuvaya sembol atanmadı</string>
+    <string name="tumbler_empty_desc">Giysi etiketi bu bakım adımını içermiyorsa yuvayı temizleyin.</string>
+    <string name="text_preview_header">METİN BAKIM ETİKETİ</string>
+    <string name="text_preview_fallback">Bakım etiketi metni çözüldü</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_header_title">LoomTag Laboratuvarı</string>
+    <string name="scan_header_subtitle_format">%1$s · Çevrimdışı Bakım Çözücü</string>
+    <string name="scan_engine_vision_bench">Dokunsal Görüntü Tezgâhı</string>
+    <string name="scan_engine_care_bench">Bakım Etiketi Tezgâhı</string>
+    <string name="scan_engine_text_decoder">Bakım Metni Çözücü</string>
+    <string name="scan_cd_save_card">Bakım kartını kaydet</string>
+    <string name="scan_btn_save_wardrobe">Bakım Kartını Gardıroba Kaydet (%1$d)</string>
+    <string name="scan_cd_live_viewfinder">Canlı bakım etiketi kamera vizörü</string>
+    <string name="scan_cd_label_preview">Yüksek kontrastlı bakım etiketi önizlemesi</string>
+    <string name="scan_clarity_format">Etiket netliği: %1$d → %2$d</string>
+    <string name="scan_text_decoder_active">Metin etiketi çözücü aktif</string>
+    <string name="scan_cd_clahe_on">Yüksek kontrast artırma açık</string>
+    <string name="scan_cd_clahe_off">Yüksek kontrast artırma kapalı</string>
+    <string name="scan_cd_torch_on">Kamera flaşı açık</string>
+    <string name="scan_cd_torch_off">Kamera flaşı kapalı</string>
+    <string name="scan_cd_resume_scan">Canlı taramayı sürdür</string>
+    <string name="scan_cd_freeze_frame">Kareyi dondur</string>
+    <string name="scan_btn_demo_bench">Demo Tezgâhı</string>
+    <string name="scan_btn_macro_camera">Makro Kamera</string>
+    <string name="scan_btn_photo">Fotoğraf</string>
+    <string name="scan_btn_tag_text">Etiket Metni</string>
+    <string name="scan_verdict_caution_format">Dikkat: %1$s</string>
+    <string name="scan_verdict_decoded_format">%1$d bakım sembolü çözüldü · Ayarlamak için bir kutucuğa dokunun</string>
+    <string name="scan_verdict_ready">Çözmeye hazır: bir bakım etiketine tutun, fotoğraf seçin veya etiket metnini yapıştırın.</string>
+    <string name="scan_pro_fiber_title">Çoklu Etiket &amp; Lif Karışımı Çözümleyici</string>
+    <string name="scan_pro_fiber_summary" formatted="false">Lif yüzdelerini (örn. %62 Viskoz / %38 Keten) ve gizli uyarıları çıkarın.</string>
+    <string name="scan_fiber_section_title">Lif Karışımı &amp; Etiket Uyarıları (Pro)</string>
+    <string name="scan_fiber_empty_hint" formatted="false">Karışımı ayrıştırmak için yüzdeli (örn. %80 Yün, %20 Naylon) bakım metni tarayın veya yapıştırın.</string>
+    <string name="scan_paste_dialog_title">Bakım Etiketi Metnini Çöz</string>
+    <string name="scan_paste_field_label">Basılı etiket metnini yapıştırın</string>
+    <string name="scan_paste_btn_decode">Çöz</string>
+    <string name="scan_save_dialog_title">Bakım Kartını Kaydet</string>
+    <string name="scan_save_default_category">Kazak</string>
+    <string name="scan_save_field_name">Giysi Adı</string>
+    <string name="scan_save_field_category">Kategori (Üst, Triko, Kaban)</string>
+    <string name="scan_save_pin_delicate">Hassas uyarısını Widget\'a sabitle</string>
+    <string name="scan_save_btn_save">Kartı Kaydet</string>
+    <string name="scan_err_decode_image">Seçilen bakım etiketi görseli çözülemedi.</string>
+    <string name="scan_err_read_pixels">Seçilen görselden pikseller okunamadı.</string>
+    <string name="scan_err_image_too_large">Görsel analiz için çok büyük.</string>
+    <string name="scan_err_analyze_image">Seçilen görsel analiz edilemedi.</string>
+    <string name="scan_banner_decoded_cues">Metinden %1$d bakım ipucu çözüldü.</string>
+    <string name="scan_banner_saved_card">\"%1$s\" Dijital Gardıroba kaydedildi.</string>
+    <string name="scan_banner_free_limit">Ücretsiz gardırop sınırına (15 kart) ulaşıldı. Sınırsız kart için Ayarlar\'dan Pro\'ya geçin.</string>
+
+    <!-- Stain Screen -->
+    <string name="stain_title">Leke &amp; Sembol Lab</string>
+    <string name="stain_subtitle">Leke × Kumaş kimyası rehberi &amp; ISO 3758 referansı</string>
+    <string name="stain_tab_triage">Leke SOS</string>
+    <string name="stain_tab_glossary">Sembol Sözlüğü</string>
+    <string name="stain_glossary_empty_format">\"%1$s\" ile eşleşen bakım sembolü veya kumaş yok.</string>
+    <string name="stain_step_title_format">%1$d. %2$s</string>
+    <string name="stain_soak_minutes_format">%1$d dk beklet</string>
+    <string name="stain_btn_active_notif">Bildirimde Aktif</string>
+    <string name="stain_btn_pin_alert">Adım Uyarısını Sabitle</string>
+    <string name="stain_glossary_symbol_subtitle_format">%1$s · %2$s</string>
+    <string name="stain_glossary_temp_f_format">%1$d °F (%2$d °C)</string>
+    <string name="stain_glossary_temp_c_format">%1$d °C</string>
+    <string name="stain_glossary_fabric_header_format">%1$s · Maks. %2$s</string>
+    <string name="stain_glossary_fabric_footer_format">%1$s · %2$s</string>
+    <string name="stain_selector_stain_heading">1. Leke Türü</string>
+    <string name="stain_selector_fabric_heading">2. Kumaş Türü</string>
+    <string name="stain_silk_warning">Hassas ipek + yağ/boya uyarısı: evde müdahaleden önce kuru temizlemeyi düşünün.</string>
+    <string name="stain_pro_complex_title">Karmaşık Leke &amp; Vintage Danışmanı</string>
+    <string name="stain_pro_complex_summary">Çoklu leke çakışmaları, karışık lifler, hassas süsler ve isteğe bağlı kişisel Gemini AI.</string>
+    <string name="stain_complex_title">Karmaşık &amp; Vintage Giysi Danışmanı (Pro)</string>
+    <string name="stain_complex_add_stain_format">+ %1$s</string>
+    <string name="stain_complex_single_stain">Tek Leke</string>
+    <string name="stain_complex_blend_format">Karışım: %1$s</string>
+    <string name="stain_complex_no_second_fiber">2. Lif Yok</string>
+    <string name="stain_complex_btn_run">Çevrimdışı Kimya Planını Çalıştır</string>
+    <string name="stain_complex_asking_gemini">Gemini\'ye soruluyor...</string>
+    <string name="stain_complex_btn_ask_gemini">Kişisel Gemini\'ye Sor</string>
+    <string name="stain_glossary_search_label">Sembol, °C veya kumaş ara</string>
+    <string name="stain_err_gemini_format">Gemini\'ye ulaşılamadı: %1$s</string>
+    <string name="stain_err_request_failed">İstek başarısız oldu</string>
+
+    <!-- Wardrobe Screen -->
+    <string name="wardrobe_title">Dijital Gardırop</string>
+    <string name="wardrobe_subtitle_pro">%1$d kart · Pro Sınırsız</string>
+    <string name="wardrobe_subtitle_free">%1$d / %2$d ücretsiz kart</string>
+    <string name="wardrobe_tab_closet">Gardırop Kartları</string>
+    <string name="wardrobe_tab_load_check">Yük Denetleyici</string>
+    <string name="wardrobe_delete_title">Giysi Kaldırılsın mı?</string>
+    <string name="wardrobe_delete_body">\"%1$s\" Dijital Gardırobunuzdan kaldırılsın mı?</string>
+    <string name="wardrobe_filter_empty">Mevcut arama veya program filtrenizle eşleşen giysi yok.</string>
+    <string name="wardrobe_pro_export_title">Sınırsız Gardırop + Dışa Aktarma</string>
+    <string name="wardrobe_pro_export_summary">Sınırsız bakım kartı, mevsimlik kontrol listeleri ve Markdown bakım sayfalarının kilidini açın.</string>
+    <string name="wardrobe_empty_title">Henüz kaydedilmiş giysi yok</string>
+    <string name="wardrobe_empty_subtitle">Çözülmüş bakım etiketlerini buraya kaydedin veya Yük Denetleyici\'yi denemek için 4 örnek giysi yükleyin.</string>
+    <string name="wardrobe_btn_scan_tag">Etiket Tara</string>
+    <string name="wardrobe_btn_load_samples">4 Örnek Yükle</string>
+    <string name="wardrobe_search_label">Giysi veya lif ara</string>
+    <string name="wardrobe_btn_export_backup">Yedeği Dışa Aktar</string>
+    <string name="wardrobe_btn_import_backup">Yedeği İçe Aktar</string>
+    <string name="wardrobe_btn_care_sheet">Bakım Sayfası</string>
+    <string name="wardrobe_cd_unpin_format">%1$s sabitlemesini widget\'tan kaldır</string>
+    <string name="wardrobe_cd_pin_format">%1$s öğesini widget\'a sabitle</string>
+    <string name="wardrobe_cd_remove_format">%1$s öğesini kaldır</string>
+    <string name="wardrobe_no_symbols">Bakım sembolü çözülmedi</string>
+    <string name="wardrobe_seasonal_checklist_format">Mevsimlik Saklama Listesi (%1$d/%2$d)</string>
+    <string name="wardrobe_pro_load_title">Akıllı Çamaşır Yük Denetleyici</string>
+    <string name="wardrobe_pro_load_summary">Yıkamadan önce yün/ısı çekmesi veya boya akması çakışmalarını yakalamak için 2–6 giysi seçin.</string>
+    <string name="wardrobe_load_select_heading">Yığındaki giysileri seçin (%1$d)</string>
+    <string name="wardrobe_btn_select_all">Tümünü Seç</string>
+    <string name="wardrobe_load_min_hint">Uyumluluğu kontrol etmek için yukarıdan en az 2 giysi seçin.</string>
+    <string name="wardrobe_load_suggested_split">Önerilen Ayırma:</string>
+    <string name="wardrobe_btn_pin_load">Yük Özetini Widget\'a Sabitle</string>
+    <string name="wardrobe_import_title">Yedeği İçe Aktar</string>
+    <string name="wardrobe_import_field_label">Yedek metnini yapıştırın</string>
+    <string name="wardrobe_banner_pinned_widget">Yıkama planı Ana Ekran Widget\'ına sabitlendi.</string>
+    <string name="wardrobe_banner_removed_format">\"%1$s\" kaldırıldı.</string>
+    <string name="wardrobe_banner_restored_format">\"%1$s\" geri yüklendi.</string>
+    <string name="wardrobe_banner_seeded">4 örnek gardırop kartı eklendi.</string>
+    <string name="wardrobe_chooser_care_sheet">Gardırop Bakım Sayfasını Dışa Aktar</string>
+    <string name="wardrobe_chooser_backup">Gardırop Yedeğini Dışa Aktar</string>
+    <string name="wardrobe_err_write_export">Dışa aktarma dosyası yazılamadı (%1$s).</string>
+    <string name="wardrobe_err_no_share_target">%1$s için uyumlu paylaşım hedefi bulunamadı.</string>
+    <string name="wardrobe_import_partial">%2$d karttan %1$d tanesi içe aktarıldı (Ücretsiz sınır %3$d).</string>
+    <string name="wardrobe_import_success">%1$d giysi bakım kartı içe aktarıldı.</string>
+    <string name="wardrobe_import_limit">Ücretsiz sınıra (%1$d kart) ulaşıldı. Sınırsız için Pro\'yu açın.</string>
+    <string name="wardrobe_import_empty">Yedek metninde geçerli giysi bakım kartı bulunamadı.</string>
+
+    <!-- Subscription Screen & Billing Plans -->
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_period">aylık</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_period">yıllık</string>
+    <string name="plan_yearly_badge" formatted="false">%44 Tasarruf</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_period">tek seferlik</string>
+    <string name="plan_lifetime_badge">En İyi Değer</string>
+    <string name="plans_top_title">Planlar &amp; Pro Özellikler</string>
+    <string name="plans_hero_pro_title">LoomTag Pro Etkin</string>
+    <string name="plans_hero_free_title">LoomTag Ücretsiz Plan</string>
+    <string name="plans_hero_pro_subtitle">Sınırsız gardırop kartı, yük uyumluluk denetleyicisi ve vintage leke danışmanı açık.</string>
+    <string name="plans_hero_free_subtitle">Tüm temel tarayıcılar, leke protokolleri ve 15 gardırop kartı sonsuza dek ücretsizdir. İstediğiniz zaman yükseltin.</string>
+    <string name="plans_comparison_title">Ücretsiz ve Pro Karşılaştırması</string>
+    <string name="plans_avail_free_pro">Ücretsiz &amp; Pro</string>
+    <string name="plans_avail_cards">15 Ücretsiz · Pro Sınırsız</string>
+    <string name="plans_avail_pro">Pro</string>
+    <string name="plans_feature_1">Makro Kamera + Yüksek Kontrast Artırma + Flaş</string>
+    <string name="plans_feature_2">ISO 3758 Sembol Çözücü &amp; Döner Kadran</string>
+    <string name="plans_feature_3">Leke × Kumaş Rehberi + Lavabo Zamanlayıcı Uyarıları</string>
+    <string name="plans_feature_4">Ana Ekran Widget\'ı &amp; Paylaşım Hedefi</string>
+    <string name="plans_feature_5">Dijital Gardırop Bakım Kartları</string>
+    <string name="plans_feature_6">Çok Dilli Lif Karışımı &amp; Uyarı Çözümleyici</string>
+    <string name="plans_feature_7">Akıllı Yük Uyumluluk Denetleyici &amp; Ayırıcı</string>
+    <string name="plans_feature_8">Mevsimlik Saklama Listeleri &amp; Bakım Sayfası</string>
+    <string name="plans_feature_9">Karmaşık Leke &amp; Vintage Süs Danışmanı</string>
+    <string name="plans_choose_title">Planınızı Seçin</string>
+    <string name="plans_switch_preview">Etkin Önizlemeyi Değiştir (%1$s)</string>
+    <string name="plans_unlock_pro">LoomTag Pro\'yu Aç (%1$s)</string>
+    <string name="plans_btn_restore">Satın Alımları Geri Yükle</string>
+    <string name="plans_btn_manage">Aboneliği Yönet</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_method_google">Google</string>
+    <string name="auth_method_email">E-posta &amp; Şifre</string>
+    <string name="auth_method_local">Yerel Profil</string>
+    <string name="auth_hero_cloud_title">İsteğe Bağlı Bulut Yedekleme</string>
+    <string name="auth_hero_offline_title">Önce Çevrimdışı Gizlilik</string>
+    <string name="auth_hero_cloud_subtitle">Bakım kartlarını ve tercihleri cihazlar arasında yedekleyin. Temel tarama asla giriş gerektirmez.</string>
+    <string name="auth_hero_offline_subtitle" formatted="false">Açık kaynaklı sürüm: sıfır internet erişimi, sıfır izleyici ve %100 yerel Room depolama.</string>
+    <string name="auth_btn_continue_offline_later">Çevrimdışı Devam Et (Şimdi Değil)</string>
+    <string name="auth_top_title">Hesap</string>
+    <string name="auth_btn_skip">Atla</string>
+    <string name="auth_google_card_title">Tek Dokunuşla Bulut Eşitleme</string>
+    <string name="auth_google_desc_live">Şifreli bulut gardırop yedeği için Google ile oturum açın.</string>
+    <string name="auth_google_desc_preview">Bu derlemede bulut hizmetleri yerel önizleme modundadır — girişi istediğiniz zaman test edin.</string>
+    <string name="auth_btn_continue_google">Google ile Devam Et</string>
+    <string name="auth_tab_sign_in">Giriş Yap</string>
+    <string name="auth_tab_create_account">Hesap Oluştur</string>
+    <string name="auth_field_display_name">Görünen Ad (İsteğe Bağlı)</string>
+    <string name="auth_field_email">E-posta Adresi</string>
+    <string name="auth_field_password_create">Şifre (6+ karakter)</string>
+    <string name="auth_field_password">Şifre</string>
+    <string name="auth_btn_forgot_password">Şifremi Unuttum?</string>
+    <string name="auth_foss_card_title" formatted="false">%100 Yerel FOSS Sürümü</string>
+    <string name="auth_foss_card_desc">Bu açık kaynak sürümü ağ izinlerini ve bulut SDK\'larını tamamen kaldırır. Kartları cihazlar arasında taşımak için Gardırop veya Ayarlar\'da JSON Yedekleme\'yi kullanın.</string>
+    <string name="auth_foss_field_label">Yerel Gardırop Etiketi (İsteğe Bağlı)</string>
+    <string name="auth_foss_btn_save">Etiketi Kaydet</string>
+    <string name="auth_foss_btn_continue">Çevrimdışı Devam Et</string>
+    <string name="auth_reset_title">Şifreyi Sıfırla</string>
+    <string name="auth_reset_desc">Hesap e-postanızı girin, size bir şifre sıfırlama bağlantısı gönderelim.</string>
+    <string name="auth_reset_btn_send">Sıfırlama Bağlantısı Gönder</string>
+    <string name="auth_err_invalid_email">Geçerli bir e-posta adresi girin.</string>
+    <string name="auth_err_empty_password">Şifrenizi girin.</string>
+    <string name="auth_err_short_password">En az 6 karakterlik bir şifre seçin.</string>
+    <string name="auth_err_reset_email">Şifrenizi sıfırlamak için e-posta adresinizi girin.</string>
+    <string name="auth_info_reset_sent">%1$s adresine şifre sıfırlama bağlantısı gönderildi (gelen kutusunu veya spam\'i kontrol edin).</string>
+    <string name="auth_err_google_failed">Google ile oturum açma tamamlanamadı.</string>
+    <string name="auth_err_auth_failed">Kimlik doğrulama tamamlanamadı.</string>
+    <string name="auth_err_reset_failed">Şifre sıfırlama e-postası gönderilemedi.</string>
+
+    <!-- Settings Screen & Cards -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_subtitle_format">Dağıtım: %1$s</string>
+    <string name="settings_account_cloud_title">Hesap &amp; Bulut Eşitleme</string>
+    <string name="settings_account_local_title">Yerel Çevrimdışı Profil</string>
+    <string name="settings_account_cloud_desc">Gardırop bakım kartlarınızı ve yıkama tercihlerinizi yedeklemek için isteğe bağlı olarak Google veya e-posta ile giriş yapın.</string>
+    <string name="settings_account_foss_desc">Açık kaynak sürüm: izleyici veya ağ erişimi olmadan tamamen çevrimdışı. İsteğe bağlı yerel gardırop etiketi.</string>
+    <string name="settings_btn_sign_in_create">Giriş Yap / Hesap Oluştur</string>
+    <string name="settings_btn_set_local_label">Yerel Gardırop Etiketi Belirle</string>
+    <string name="settings_signed_in_via">%1$s ile giriş yapıldı</string>
+    <string name="settings_syncing">Eşitleniyor...</string>
+    <string name="settings_btn_sync_now">Şimdi Eşitle</string>
+    <string name="settings_btn_log_out">Çıkış Yap</string>
+    <string name="settings_btn_delete_account">Hesabı Sil</string>
+    <string name="settings_prefs_title">Uygulama Tercihleri</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">İsteğe bağlı duvar kağıdı tonu (Android 12+); kapalıyken Keten &amp; İndigo Denim imzası korunur.</string>
+    <string name="settings_haptics_title">Kadrana Dokunuş Titreşimi</string>
+    <string name="settings_haptics_subtitle">Düzeltme kadranında bakım sembollerini yerleştirirken net mekanik tıklamalar.</string>
+    <string name="settings_clahe_title">Yüksek Kontrastlı Etiket Artırma</string>
+    <string name="settings_clahe_subtitle">Tarama sırasında soluk veya düşük kontrastlı dokuma etiketleri otomatik olarak netleştirin.</string>
+    <string name="settings_fahrenheit_title">Sıcaklıkları Fahrenhayt (°F) Göster</string>
+    <string name="settings_fahrenheit_subtitle">ISO Santigrat sınırlarının yanında ABD Fahrenhayt dönüşümlerini gösterin.</string>
+    <string name="settings_sub_title">Abonelik &amp; Plan</string>
+    <string name="settings_tier_pro">LoomTag Pro</string>
+    <string name="settings_tier_free">LoomTag Ücretsiz</string>
+    <string name="settings_sub_pro_desc">Sınırsız gardırop kartı (%1$d kayıtlı), Yük Denetleyici, lif çözümleyici ve vintage leke danışmanı.</string>
+    <string name="settings_sub_free_desc">Ücretsiz araçlar etkin (%1$d / 15 gardırop kartı). Planları karşılaştırın veya Pro\'yu açın.</string>
+    <string name="settings_btn_manage_plan">Planı Yönet &amp; Özellikleri Karşılaştır</string>
+    <string name="settings_byok_title">Kişisel Gemini API Anahtarı (İsteğe Bağlı)</string>
+    <string name="settings_byok_subtitle">Yalnızca bu cihazda saklanır ve asla bulut yedeklerine eşitlenmez.</string>
+    <string name="settings_byok_field_label">Gemini API Anahtarı</string>
+    <string name="settings_cd_hide_api_key">API anahtarını gizle</string>
+    <string name="settings_cd_show_api_key">API anahtarını göster</string>
+    <string name="settings_byok_btn_save">Yerel Kaydet</string>
+    <string name="settings_data_privacy_title">Veri &amp; Gizlilik</string>
+    <string name="settings_data_privacy_desc" formatted="false">Temel bakım sembolü görüntüsü, leke kimyası ve gardırop depolama reklamsız olarak %100 cihazda çalışır.</string>
+    <string name="settings_btn_clear_cache">Önbelleği Temizle</string>
+    <string name="settings_btn_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_btn_terms">Hizmet Şartları</string>
+    <string name="settings_about_title">Hakkında &amp; Topluluk</string>
+    <string name="settings_btn_rate_app">Uygulamayı Değerlendir</string>
+    <string name="settings_btn_share_app">LoomTag\'i Paylaş</string>
+    <string name="settings_btn_send_feedback">Geri Bildirim Gönder</string>
+    <string name="settings_version_format">v%1$s (%2$d) · %3$s</string>
+    <string name="settings_btn_licenses">Lisanslar</string>
+    <string name="settings_dev_title">Geliştirici &amp; Önizleme</string>
+    <string name="settings_dev_cd_collapse">Geliştirici &amp; Önizleme\'yi Daralt</string>
+    <string name="settings_dev_cd_expand">Geliştirici &amp; Önizleme\'yi Genişlet</string>
+    <string name="settings_dev_pro_active">Pro Önizleme Etkin</string>
+    <string name="settings_dev_free_active">Ücretsiz Katman Etkin</string>
+    <string name="settings_dev_subtitle">Test için Ücretsiz &amp; Pro özellikleri arasında geçiş yapın</string>
+    <string name="share_app_text">LoomTag\'i inceleyin — çevrimdışı çamaşır bakım etiketi tarayıcısı &amp; leke kimyası laboratuvarı: %1$s</string>
+    <string name="share_app_chooser">LoomTag\'i Paylaş</string>
+
+    <!-- Legal, Account & Cache Dialogs -->
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_terms_title">Hizmet Şartları</string>
+    <string name="legal_licenses_title">Açık Kaynak Lisansları</string>
+    <string name="legal_privacy_foss_p1" formatted="false">1. %100 Çevrimdışı FOSS Garantisi: Açık kaynaklı LoomTag derlemesi Android INTERNET iznini tamamen kaldırır. Hiçbir kamera karesi, bakım etiketi, gardırop kartı veya telemetri cihazınızdan çıkmaz.</string>
+    <string name="legal_privacy_foss_p2">2. Yalnızca Yerel Depolama: Gardırop bakım kartlarınız, leke zamanlayıcı durumunuz ve tercihleriniz yerel olarak Android Room ve DataStore içinde saklanır.</string>
+    <string name="legal_privacy_foss_p3">3. Sıfır Reklam &amp; İzleyici: LoomTag sıfır analiz SDK\'sı, sıfır reklam ağı ve sıfır üçüncü taraf izleme içerir.</string>
+    <string name="legal_privacy_foss_p4">4. Kullanıcı Veri Kontrolü: İstediğiniz zaman gardırobunuzu JSON olarak dışa veya içe aktarın ya da Ayarlar\'dan geçici önbelleği temizleyin.</string>
+    <string name="legal_privacy_play_p1">1. Önce Çevrimdışı Tasarım: Bakım sembolü tarama, OCR, leke kimyası rehberi ve gardırop depolama hesap gerektirmeden cihazınızda yerel olarak çalışır.</string>
+    <string name="legal_privacy_play_p2">2. İsteğe Bağlı Bulut Eşitleme: Google ile Giriş veya E-posta &amp; Şifre seçeneğini etkinleştirirseniz gardırop anlık görüntünüz ve görüntüleme tercihleriniz LoomTag\'in izole veritabanında (loom-tag) kullanıcı kimliğiniz altında gizli olarak saklanır.</string>
+    <string name="legal_privacy_play_p3">3. Kişisel Gemini Anahtarı: Kişisel Gemini API anahtarı girerseniz cihazınızda şifreli/yedek dışı kalır ve asla LoomTag bulutuna yüklenmez.</string>
+    <string name="legal_privacy_play_p4">4. Hesap &amp; Veri Silme: İstediğiniz zaman Ayarlar -&gt; Hesabı Sil yoluyla bulut yedeklerinizi ve kimlik doğrulama hesabınızı kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_terms_p1">1. Giysi Bakım Rehberliği: LoomTag bilgilendirme amacıyla ISO 3758 / ASTM D5489 bakım sembollerini çözer ve kimya temelli leke rehberi sunar. Tam uygulamadan önce yıpranmış etiketleri her zaman doğrulayın ve hassas, boyalı veya vintage kumaşları görünmeyen bir dikişte test edin.</string>
+    <string name="legal_terms_p2">2. Garanti Yoktur: LoomTag Apache License 2.0 altında lisanslanmıştır ve giysi yıpranması, boya akması veya çekmesi için sorumluluk kabul edilmeksizin olduğu gibi sunulur.</string>
+    <string name="legal_terms_p3">3. Abonelikler &amp; Açık Kaynak: Temel tarama, leke rehberi ve 15 adede kadar gardırop kartı ücretsizdir. Google Play\'deki isteğe bağlı Pro yükseltmeleri sınırsız kart ve gelişmiş planlayıcıların kilidini açar.</string>
+    <string name="legal_licenses_p1">• LoomTag Uygulaması — Apache License 2.0</string>
+    <string name="legal_licenses_p2">• Jetpack Compose, Room, DataStore, CameraX, Glance — Apache License 2.0</string>
+    <string name="legal_licenses_p3_foss">• Tesseract4Android &amp; tessdata_fast (eng.traineddata) — Apache License 2.0</string>
+    <string name="legal_licenses_p3_play">• Google ML Kit Text Recognition &amp; Firebase SDK\'ları — Google Play Şartları</string>
+    <string name="legal_licenses_p4">• Bricolage Grotesque &amp; Figtree Yazı Tipleri — SIL Open Font License 1.1</string>
+    <string name="settings_logout_title">Çıkış Yapılsın mı?</string>
+    <string name="settings_logout_body">Yerel gardırop kartlarınız ve tercihleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar bulut eşitlemesi duraklatılır.</string>
+    <string name="settings_delete_title_step1">Bulut Hesabı Silinsin mi?</string>
+    <string name="settings_delete_title_step2">Kalıcı Silmeyi Onayla</string>
+    <string name="settings_delete_body_step1">Bu işlem bulut hesabınızı (%1$s) kalıcı olarak siler ve tüm eşitlenmiş bulut gardırop yedekleri ile tercihleri temizler. Uygulama kaldırılmadıkça cihazdaki yerel kartlar kalır.</string>
+    <string name="settings_delete_body_step2">Son onay: silindikten sonra bulut hesabınız ve eşitlenmiş yedekler kurtarılamaz.</string>
+    <string name="settings_deleting">Siliniyor...</string>
+    <string name="settings_delete_forever">Kalıcı Olarak Sil</string>
+    <string name="settings_reauth_title">Girişinizi Doğrulayın</string>
+    <string name="settings_reauth_body">Güvenliğiniz için bulut yedeklerinizi ve hesabınızı silmeden önce lütfen %1$s girişinizi doğrulayın.</string>
+    <string name="settings_reauth_current_password">Mevcut Şifre</string>
+    <string name="settings_cd_hide_password">Şifreyi gizle</string>
+    <string name="settings_cd_show_password">Şifreyi göster</string>
+    <string name="settings_reauth_verify_google">Google ile Doğrula</string>
+    <string name="settings_reauth_verify_delete">Doğrula &amp; Sil</string>
+    <string name="settings_clear_cache_title">Dışa Aktarma Önbelleği Temizlensin mi?</string>
+    <string name="settings_clear_cache_body">Geçici dışa aktarma dosyalarını önbellekten kaldırır. Kayıtlı Dijital Gardırobunuz ve tercihleriniz etkilenmez.</string>
+    <string name="settings_import_title">Gardırop Yedeğini İçe Aktar</string>
+    <string name="settings_import_field_label">Dışa aktarılan JSON yedeğini yapıştırın</string>
+    <string name="settings_banner_synced_restored">%1$d kart eşitlendi ve buluttan %2$d kart geri yüklendi.</string>
+    <string name="settings_banner_backup_updated">Bulut yedeği güncellendi (%1$d bakım kartı).</string>
+    <string name="settings_banner_signed_out">Çıkış yapıldı. Yerel gardırobunuz bu cihazda güvende.</string>
+    <string name="settings_banner_reauth_failed">Giriş doğrulaması başarısız.</string>
+    <string name="settings_chooser_export_backup">LoomTag Gardırop Yedeğini Dışa Aktar</string>
+    <string name="settings_banner_backup_write_failed">Yedek dosyası yazılamadı.</string>
+    <string name="settings_banner_no_share_app">Yedek önbelleğe yazıldı ancak paylaşım uygulaması bulunamadı.</string>
+    <string name="settings_banner_backup_shared">Gardırop JSON yedeği için paylaşım sayfası açıldı.</string>
+    <string name="settings_banner_cache_cleared">Geçici dışa aktarma önbelleği temizlendi (~%1$d KB). Kayıtlı gardırop korundu.</string>
+    <string name="settings_banner_cache_already_clean">Önbellek zaten temiz. Kayıtlı gardırop korundu.</string>
+    <string name="settings_banner_account_deleted">Hesap &amp; bulut yedekleri kalıcı olarak silindi. Çevrimdışı moda dönüldü.</string>
+    <string name="settings_banner_byok_removed">Kişisel Gemini anahtarı bu cihazdan kaldırıldı.</string>
+    <string name="settings_banner_byok_saved">Kişisel Gemini anahtarı bu cihaza kaydedildi.</string>
+</resources>

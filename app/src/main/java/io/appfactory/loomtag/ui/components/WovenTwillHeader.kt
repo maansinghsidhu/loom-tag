@@ -19,9 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.loomtag.R
 
 @Composable
 fun WovenTwillHeader(
@@ -108,7 +110,7 @@ fun ProPreviewBanner(
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = "$featureTitle · Pro",
+                    text = stringResource(R.string.pro_banner_title_format, featureTitle),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -119,7 +121,7 @@ fun ProPreviewBanner(
                 )
             }
             Text(
-                text = "Plans",
+                text = stringResource(R.string.pro_banner_plans),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

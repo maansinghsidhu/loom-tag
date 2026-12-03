@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -168,7 +169,7 @@ private fun AppScaffoldLayout(
                             selected = currentRoute == dest.route,
                             onClick = { navController.navigateSingleTop(dest.route) },
                             icon = { Icon(dest.icon, contentDescription = null) },
-                            label = { Text(dest.label) },
+                            label = { Text(stringResource(dest.labelRes)) },
                         )
                     }
                 }
@@ -190,7 +191,7 @@ private fun AppScaffoldLayout(
                             selected = currentRoute == dest.route,
                             onClick = { navController.navigateSingleTop(dest.route) },
                             icon = { Icon(dest.icon, contentDescription = null) },
-                            label = { Text(dest.label) },
+                            label = { Text(stringResource(dest.labelRes)) },
                         )
                     }
                 }
