@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.BuildConfig
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AccountState
 import io.appfactory.loomtag.platform.AppLocaleManager
@@ -236,11 +237,13 @@ private fun LazyListScope.settingsTailItems(
             onOpenLicenses = { onOpenLegal(LegalDocType.LICENSES) },
         )
     }
-    item {
-        DeveloperPreviewSection(
-            tier = state.tier,
-            onTogglePro = viewModel::toggleProPreview,
-        )
+    if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+        item {
+            DeveloperPreviewSection(
+                tier = state.tier,
+                onTogglePro = viewModel::toggleProPreview,
+            )
+        }
     }
 }
 

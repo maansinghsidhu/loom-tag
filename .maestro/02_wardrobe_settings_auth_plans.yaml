@@ -24,6 +24,7 @@ appId: io.appfactory.loomtag
     visible: "Merino Crewneck"
     timeout: 10000
 - assertVisible: "Merino Crewneck"
+- takeScreenshot: "maestro-artifacts/05_digital_wardrobe"
 
 # Navigate to Settings and open Plans & Pro Features
 - tapOn: "Settings"
@@ -43,6 +44,7 @@ appId: io.appfactory.loomtag
     timeout: 10000
 - assertVisible: "Plans & Pro Features"
 - assertVisible: "Free vs Pro Comparison"
+- takeScreenshot: "maestro-artifacts/06_plans_pro_features"
 
 - tapOn: "Back"
 - extendedWaitUntil:
@@ -89,3 +91,4 @@ appId: io.appfactory.loomtag
     visible: ".*Pro Preview Active.*"
     timeout: 10000
 - assertVisible: ".*Pro Preview Active.*"
+- takeScreenshot: "maestro-artifacts/07_settings_pro_preview"

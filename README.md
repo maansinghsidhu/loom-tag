@@ -1,16 +1,19 @@
 # LoomTag
 
+![LoomTag Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 > **Offline laundry care symbol scanner, fiber-blend reader, stain chemistry triage & wardrobe load checker — zero ads, zero trackers, zero mandatory sign-up.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
+[![Website](https://img.shields.io/badge/Website-Northfield_Software-0D9488?logo=googlechrome&logoColor=white)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/loom-tag.html)
 [![Google Play](https://img.shields.io/badge/Google_Play-LoomTag_(Play_Flavor)-1D4ED8?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.loomtag)
 [![F-Droid](https://img.shields.io/badge/F--Droid-FOSS_Flavor-1976D2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.loomtag/)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-FOSS_APK-0D9488?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.loomtag)
-[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Signed_FOSS_APK-121722?logo=github&logoColor=white)](../../releases)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Signed_FOSS_APK-121722?logo=github&logoColor=white)](https://github.com/maansinghsidhu/loom-tag/releases)
 [![License](https://img.shields.io/badge/License-Apache_2.0-1D4ED8)](LICENSE)
 
-**Package ID:** `io.appfactory.loomtag` · **Version:** `1.0.0` (`10000`) · **SDK:** `minSdk 26` / `targetSdk 35` · **Stack:** Kotlin, Jetpack Compose, Material 3, CameraX, Room, DataStore, Glance, Tesseract4Android / ML Kit
+**Product Page:** [Northfield Software — LoomTag](https://maansinghsidhu.github.io/northfield-software-ltd/apps/loom-tag.html) · **Releases:** [GitHub Releases](https://github.com/maansinghsidhu/loom-tag/releases) · **Package ID:** `io.appfactory.loomtag` · **Version:** `1.0.0` (`10000`) · **SDK:** `minSdk 26` / `targetSdk 35` · **Stack:** Kotlin, Jetpack Compose, Material 3, CameraX, Room, DataStore, Glance, Tesseract4Android / ML Kit
 
 ---
 

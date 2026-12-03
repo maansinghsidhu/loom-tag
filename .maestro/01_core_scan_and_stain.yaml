@@ -14,6 +14,7 @@ appId: io.appfactory.loomtag
 - extendedWaitUntil:
     visible: "Tag clarity: .*"
     timeout: 10000
+- takeScreenshot: "maestro-artifacts/01_scan_lab"
 
 # Scroll to WASH care badge, open Tumbler Correction Sheet, and lock symbol
 - scrollUntilVisible:
@@ -26,6 +27,7 @@ appId: io.appfactory.loomtag
     visible: "Adjust Wash Symbol"
     timeout: 10000
 - assertVisible: "Adjust Wash Symbol"
+- takeScreenshot: "maestro-artifacts/02_tumbler_correction"
 - tapOn: "Lock Symbol"
 
 - extendedWaitUntil:
@@ -38,9 +40,11 @@ appId: io.appfactory.loomtag
     visible: "Stain & Symbol Lab"
     timeout: 10000
 - assertVisible: "Stain & Symbol Lab"
+- takeScreenshot: "maestro-artifacts/03_stain_sos"
 
 - tapOn: "Symbol Glossary"
 - extendedWaitUntil:
     visible: "Search symbols, °C, or fabrics"
     timeout: 10000
 - assertVisible: "Search symbols, °C, or fabrics"
+- takeScreenshot: "maestro-artifacts/04_symbol_glossary"
