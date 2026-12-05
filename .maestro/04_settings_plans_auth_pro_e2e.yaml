@@ -118,9 +118,13 @@ appId: io.appfactory.loomtag
     direction: DOWN
     centerElement: true
 - tapOn: "Lifetime"
+- scrollUntilVisible:
+    element: "Unlock LoomTag Pro.*"
+    direction: DOWN
+    centerElement: true
 - tapOn: "Unlock LoomTag Pro.*"
 - extendedWaitUntil:
-    visible: "Switch Preview to Lifetime"
+    visible: "Switch Active Preview \\(Lifetime\\)"
     timeout: 10000
 - scrollUntilVisible:
     element: "LoomTag Pro Active"
