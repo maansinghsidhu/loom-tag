@@ -196,10 +196,16 @@ appId: io.appfactory.loomtag
     visible: "Select All"
     timeout: 10000
 - tapOn: "Select All"
-- extendedWaitUntil:
-    visible: "Pin Load Summary to Widget"
-    timeout: 10000
+- scrollUntilVisible:
+    element: ".*conflict.*found.*"
+    direction: DOWN
+    centerElement: true
 - assertVisible: ".*conflict.*found.*"
+- scrollUntilVisible:
+    element: "Pin Load Summary to Widget"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Pin Load Summary to Widget"
 - takeScreenshot: "40_wardrobe_pro_load_report"
 - tapOn: "Pin Load Summary to Widget"
 - extendedWaitUntil:
