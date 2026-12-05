@@ -215,8 +215,8 @@ class LaundryNotificationActionReceiver : BroadcastReceiver() {
                 fabric = fabric,
                 stepIndex = nextIndex,
                 totalSteps = protocol.steps.size,
-                stepTitle = step.title,
-                stepDetail = step.detail,
+                stepTitle = step.titleText?.resolve(context) ?: step.title,
+                stepDetail = step.detailText?.resolve(context) ?: step.detail,
             )
         }
     }

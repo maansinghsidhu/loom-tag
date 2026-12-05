@@ -57,13 +57,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
+import io.appfactory.loomtag.domain.care.CareGlossaryCatalog
 import io.appfactory.loomtag.domain.care.CareSymbol
+import io.appfactory.loomtag.domain.care.CareSymbolCatalog
 import io.appfactory.loomtag.domain.care.FabricGuideEntry
 import io.appfactory.loomtag.domain.care.Fiber
 import io.appfactory.loomtag.domain.stain.FabricType
@@ -189,10 +192,23 @@ private fun StainScreenBody(
 
 private fun LazyListScope.glossaryItems(state: StainUiState, viewModel: StainViewModel) {
     item {
+        val localizedSymbols =
+            CareSymbolCatalog.all.associate { sym ->
+                val txt =
+                    "${sym.localizedTitle()} ${sym.localizedDescription()} ${stringResource(sym.category.labelRes)}"
+                sym.id to txt
+            }
+        val localizedFabrics =
+            CareGlossaryCatalog.fabricGuides.associate { guide ->
+                val txt =
+                    "${stringResource(guide.fiber.labelRes)} ${guide.localizedCycleAdvice()} " +
+                        "${guide.localizedDetergentRule()} ${guide.localizedDryIronAdvice()}"
+                guide.fiber to txt
+            }
         GlossarySearchHeader(
             query = state.glossaryQuery,
             selectedCategory = state.glossaryCategory,
-            onQueryChange = viewModel::updateGlossarySearch,
+            onQueryChange = { viewModel.updateGlossarySearch(it, localizedSymbols, localizedFabrics) },
             onSelectCategory = viewModel::selectGlossaryCategory,
         )
     }
@@ -229,7 +245,12 @@ private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Uni
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.stain_tab_triage), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.stain_tab_triage),
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         SegmentedButton(
             selected = activeTab == StainTab.GLOSSARY,
@@ -237,7 +258,12 @@ private fun StainTabSelector(activeTab: StainTab, onSelectTab: (StainTab) -> Uni
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.stain_tab_glossary), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.stain_tab_glossary),
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -274,8 +300,9 @@ private fun StainStepCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val resolvedStepTitle = step.titleText?.resolve() ?: step.title
                 Text(
-                    text = stringResource(R.string.stain_step_title_format, index + 1, step.title),
+                    text = stringResource(R.string.stain_step_title_format, index + 1, resolvedStepTitle),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -287,8 +314,9 @@ private fun StainStepCard(
                     )
                 }
             }
-            Text(step.detail, style = MaterialTheme.typography.bodySmall)
-            step.caution?.let { caution ->
+            Text(step.detailText?.resolve() ?: step.detail, style = MaterialTheme.typography.bodySmall)
+            val resolvedCaution = step.cautionText?.resolve() ?: step.caution
+            resolvedCaution?.let { caution ->
                 Text(text = caution, style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
             }
             FlowRow(
@@ -443,10 +471,22 @@ private fun ProtocolSummaryCard(state: StainUiState) {
                     size = 24.dp,
                     tint = semantic.onIronRedContainer,
                 )
-                Text(state.protocol.title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    state.protocol.titleText?.resolve() ?: state.protocol.title,
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
-            Text(state.protocol.chemistryNote, style = MaterialTheme.typography.bodySmall)
-            state.protocol.neverDo.forEach { rule ->
+            Text(
+                state.protocol.chemistryNoteText?.resolve() ?: state.protocol.chemistryNote,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            val neverRules =
+                if (state.protocol.neverDoTexts.isNotEmpty()) {
+                    state.protocol.neverDoTexts.map { it.resolve() }
+                } else {
+                    state.protocol.neverDo
+                }
+            neverRules.forEach { rule ->
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
                     Icon(
                         Icons.Outlined.WarningAmber,
@@ -596,9 +636,21 @@ private fun ComplexAdvisorControls(
 @Composable
 private fun ComplexAdvisorResults(state: StainUiState) {
     state.complexAdvice?.let { advice ->
-        Text(advice.headline, style = MaterialTheme.typography.titleSmall)
-        advice.orderedSteps.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
-        advice.riskWarnings.forEach {
+        Text(advice.headlineText?.resolve() ?: advice.headline, style = MaterialTheme.typography.titleSmall)
+        val steps =
+            if (advice.orderedStepTexts.isNotEmpty()) {
+                advice.orderedStepTexts.map { it.resolve() }
+            } else {
+                advice.orderedSteps
+            }
+        steps.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+        val warnings =
+            if (advice.riskWarningTexts.isNotEmpty()) {
+                advice.riskWarningTexts.map { it.resolve() }
+            } else {
+                advice.riskWarnings
+            }
+        warnings.forEach {
             Text("! $it", style = MaterialTheme.typography.bodySmall, color = LoomTagTheme.semantic.ironRed)
         }
     }

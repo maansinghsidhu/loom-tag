@@ -1,5 +1,9 @@
 package io.appfactory.loomtag.domain.care
 
+import androidx.annotation.StringRes
+import io.appfactory.loomtag.R
+import io.appfactory.loomtag.ui.components.LocalizedText
+
 /** Garment entry fed into the laundry load compatibility analyzer. */
 data class LoadGarmentInput(val id: Long, val name: String, val tag: CareTag)
 
@@ -14,9 +18,17 @@ data class LoadConflictAlert(
     val title: String,
     val detail: String,
     val affectedGarments: List<String>,
+    val titleText: LocalizedText? = null,
+    val detailText: LocalizedText? = null,
 )
 
-data class SubLoadGroup(val label: String, val recommendedCycle: String, val garmentNames: List<String>)
+data class SubLoadGroup(
+    val label: String,
+    val recommendedCycle: String,
+    val garmentNames: List<String>,
+    val labelText: LocalizedText? = null,
+    val recommendedCycleText: LocalizedText? = null,
+)
 
 data class LoadCompatibilityReport(
     val isCompatible: Boolean,
@@ -27,14 +39,45 @@ data class LoadCompatibilityReport(
     val alerts: List<LoadConflictAlert>,
     val recommendedSubLoads: List<SubLoadGroup>,
     val summaryLine: String,
+    val summaryText: LocalizedText? = null,
 )
 
-private enum class SubLoadBucket(val label: String, val recommendedCycle: String) {
-    HAND_OR_DRY("Hand Wash / Dry Clean Only", "Hand wash cold or professional clean"),
-    BLEED("Separate Wash (Dye Bleed Risk)", "Cold 30 °C wash alone inside out"),
-    COLD_DELICATES("Cold Wool & Delicates", "30 °C very gentle / wool cycle"),
-    EVERYDAY("Everyday 30-40°C", "40 °C normal or gentle cycle"),
-    HOT_COTTONS("Hot Cottons 60°C+", "60 °C normal cotton cycle"),
+private enum class SubLoadBucket(
+    val label: String,
+    val recommendedCycle: String,
+    @StringRes val labelRes: Int,
+    @StringRes val cycleRes: Int,
+) {
+    HAND_OR_DRY(
+        "Hand Wash / Dry Clean Only",
+        "Hand wash cold or professional clean",
+        R.string.load_bucket_hand_dry_label,
+        R.string.load_bucket_hand_dry_cycle,
+    ),
+    BLEED(
+        "Separate Wash (Dye Bleed Risk)",
+        "Cold 30 °C wash alone inside out",
+        R.string.load_bucket_bleed_label,
+        R.string.load_bucket_bleed_cycle,
+    ),
+    COLD_DELICATES(
+        "Cold Wool & Delicates",
+        "30 °C very gentle / wool cycle",
+        R.string.load_bucket_delicates_label,
+        R.string.load_bucket_delicates_cycle,
+    ),
+    EVERYDAY(
+        "Everyday 30-40°C",
+        "40 °C normal or gentle cycle",
+        R.string.load_bucket_everyday_label,
+        R.string.load_bucket_everyday_cycle,
+    ),
+    HOT_COTTONS(
+        "Hot Cottons 60°C+",
+        "60 °C normal cotton cycle",
+        R.string.load_bucket_hot_label,
+        R.string.load_bucket_hot_cycle,
+    ),
 }
 
 private val LoadGarmentInput.isDoNotWash: Boolean
@@ -62,10 +105,11 @@ private val LoadGarmentInput.effectiveWashTemp: Int?
  * Checks whether a basket of garments can safely share one wash & dry cycle,
  * flags incompatibilities, and groups items into safe plain-English sub-loads.
  */
+private const val HOT_COTTON_TEMP_C = 50
+private const val COLD_DELICATE_MAX_C = 30
+
 object LoadCompatibilityEngine {
     private const val MAX_SAFE_TEMP_SPREAD_C = 15
-    private const val HOT_COTTON_TEMP_C = 50
-    private const val COLD_DELICATE_MAX_C = 30
 
     fun analyze(items: List<LoadGarmentInput>): LoadCompatibilityReport {
         if (items.isEmpty()) {
@@ -78,6 +122,7 @@ object LoadCompatibilityEngine {
                 alerts = emptyList(),
                 recommendedSubLoads = emptyList(),
                 summaryLine = "Select garments to check load compatibility.",
+                summaryText = LocalizedText(R.string.load_empty_summary),
             )
         }
         val washable = items.filterNot { it.isDoNotWash }
@@ -93,12 +138,20 @@ object LoadCompatibilityEngine {
             ).ifEmpty {
                 val tempLabel = safeMaxTemp?.let { "$it °C" } ?: "cold"
                 val cycleLabel = safestAgitation?.label ?: "gentle cycle"
+                val tempArg: Any =
+                    safeMaxTemp?.let { LocalizedText(R.string.stain_glossary_temp_c_format, listOf(it)) }
+                        ?: LocalizedText(R.string.load_safe_cold)
+                val cycleArg: Any =
+                    safestAgitation?.let { LocalizedText(it.labelRes) }
+                        ?: LocalizedText(R.string.load_safe_gentle_cycle)
                 listOf(
                     LoadConflictAlert(
                         severity = LoadConflictSeverity.SAFE,
                         title = "Load is compatible",
                         detail = "Wash together at max $tempLabel on $cycleLabel.",
                         affectedGarments = items.map { it.name },
+                        titleText = LocalizedText(R.string.load_safe_title),
+                        detailText = LocalizedText(R.string.load_safe_detail, listOf(tempArg, cycleArg)),
                     ),
                 )
             }
@@ -114,6 +167,7 @@ object LoadCompatibilityEngine {
             alerts = alerts,
             recommendedSubLoads = subLoads,
             summaryLine = buildSummaryLine(isCompatible, conflicts, safeMaxTemp, safestAgitation, subLoads.size),
+            summaryText = buildSummaryText(isCompatible, conflicts, safeMaxTemp, safestAgitation, subLoads.size),
         )
     }
 
@@ -127,6 +181,8 @@ object LoadCompatibilityEngine {
                     title = "Dry-clean / Do Not Wash mixed with water wash",
                     detail = "Remove non-washable items before running a water cycle.",
                     affectedGarments = doNotWash.map { it.name },
+                    titleText = LocalizedText(R.string.load_conflict_wash_no_title),
+                    detailText = LocalizedText(R.string.load_conflict_wash_no_detail),
                 )
             doNotWash.isNotEmpty() ->
                 LoadConflictAlert(
@@ -134,6 +190,8 @@ object LoadCompatibilityEngine {
                     title = "Not water-washable",
                     detail = "All selected items require professional cleaning or spot care only.",
                     affectedGarments = doNotWash.map { it.name },
+                    titleText = LocalizedText(R.string.load_caution_not_washable_title),
+                    detailText = LocalizedText(R.string.load_caution_not_washable_detail),
                 )
             else -> null
         }
@@ -151,6 +209,8 @@ object LoadCompatibilityEngine {
                     title = "Wool / silk mixed with hot 50 °C+ wash",
                     detail = "Hot water felts and shrinks protein fibres; split delicates into a cold load.",
                     affectedGarments = (proteinItems + hotItems).map { it.name }.distinct(),
+                    titleText = LocalizedText(R.string.load_conflict_protein_hot_title),
+                    detailText = LocalizedText(R.string.load_conflict_protein_hot_detail),
                 )
             spread > MAX_SAFE_TEMP_SPREAD_C ->
                 LoadConflictAlert(
@@ -158,6 +218,8 @@ object LoadCompatibilityEngine {
                     title = "Wide temperature spread ($spread °C)",
                     detail = "Mixing cold delicates with hot cottons risks shrinkage or under-washing.",
                     affectedGarments = washable.map { it.name },
+                    titleText = LocalizedText(R.string.load_conflict_temp_spread_title, listOf(spread)),
+                    detailText = LocalizedText(R.string.load_conflict_temp_spread_detail),
                 )
             else -> null
         }
@@ -176,6 +238,8 @@ object LoadCompatibilityEngine {
                 title = "Mixed tumble-dry rules",
                 detail = "Air dry or pull out Do Not Tumble Dry items before machine drying.",
                 affectedGarments = noTumble.map { it.name },
+                titleText = LocalizedText(R.string.load_caution_tumble_title),
+                detailText = LocalizedText(R.string.load_caution_tumble_detail),
             )
         } else {
             null
@@ -191,6 +255,8 @@ object LoadCompatibilityEngine {
                 title = "Bleach rule mismatch",
                 detail = "Skip chlorine and oxygen bleach — some garments strictly prohibit bleaching.",
                 affectedGarments = noBleach.map { it.name },
+                titleText = LocalizedText(R.string.load_caution_bleach_title),
+                detailText = LocalizedText(R.string.load_caution_bleach_detail),
             )
         } else {
             null
@@ -205,6 +271,8 @@ object LoadCompatibilityEngine {
             title = "Colour bleed / wash separately warning",
             detail = "Dyes may transfer onto other garments; wash bleeding items on their own.",
             affectedGarments = bleedItems.map { it.name },
+            titleText = LocalizedText(R.string.load_conflict_bleed_title),
+            detailText = LocalizedText(R.string.load_conflict_bleed_detail),
         )
     }
 
@@ -212,44 +280,68 @@ object LoadCompatibilityEngine {
         val grouped = items.groupBy { bucketFor(it, hasMultipleItems = items.size > 1) }
         return SubLoadBucket.entries.mapNotNull { bucket ->
             grouped[bucket]?.let { entries ->
-                SubLoadGroup(bucket.label, bucket.recommendedCycle, entries.map { it.name })
+                SubLoadGroup(
+                    label = bucket.label,
+                    recommendedCycle = bucket.recommendedCycle,
+                    garmentNames = entries.map { it.name },
+                    labelText = LocalizedText(bucket.labelRes),
+                    recommendedCycleText = LocalizedText(bucket.cycleRes),
+                )
             }
         }
     }
+}
 
-    private fun bucketFor(item: LoadGarmentInput, hasMultipleItems: Boolean): SubLoadBucket {
-        val wash = item.tag.symbol(CareCategory.WASH)
-        val temp = item.effectiveWashTemp ?: 40
-        val isDelicate = item.hasProteinFiber || wash?.agitation == Agitation.DELICATE
-        return when {
-            item.isDoNotWash || wash?.id == "wash_hand" -> SubLoadBucket.HAND_OR_DRY
-            item.hasBleedWarning && hasMultipleItems -> SubLoadBucket.BLEED
-            isDelicate || temp <= COLD_DELICATE_MAX_C -> SubLoadBucket.COLD_DELICATES
-            temp >= HOT_COTTON_TEMP_C -> SubLoadBucket.HOT_COTTONS
-            else -> SubLoadBucket.EVERYDAY
+private fun bucketFor(item: LoadGarmentInput, hasMultipleItems: Boolean): SubLoadBucket {
+    val wash = item.tag.symbol(CareCategory.WASH)
+    val temp = item.effectiveWashTemp ?: 40
+    val isDelicate = item.hasProteinFiber || wash?.agitation == Agitation.DELICATE
+    return when {
+        item.isDoNotWash || wash?.id == "wash_hand" -> SubLoadBucket.HAND_OR_DRY
+        item.hasBleedWarning && hasMultipleItems -> SubLoadBucket.BLEED
+        isDelicate || temp <= COLD_DELICATE_MAX_C -> SubLoadBucket.COLD_DELICATES
+        temp >= HOT_COTTON_TEMP_C -> SubLoadBucket.HOT_COTTONS
+        else -> SubLoadBucket.EVERYDAY
+    }
+}
+
+private fun computeSafestAgitation(washable: List<LoadGarmentInput>): Agitation? {
+    val candidates =
+        washable.mapNotNull { item ->
+            item.tag.symbol(CareCategory.WASH)?.agitation
+                ?: if (item.hasProteinFiber) Agitation.DELICATE else null
         }
-    }
+    return candidates.maxByOrNull { it.bars }
+}
 
-    private fun computeSafestAgitation(washable: List<LoadGarmentInput>): Agitation? {
-        val candidates =
-            washable.mapNotNull { item ->
-                item.tag.symbol(CareCategory.WASH)?.agitation
-                    ?: if (item.hasProteinFiber) Agitation.DELICATE else null
-            }
-        return candidates.maxByOrNull { it.bars }
-    }
+private fun buildSummaryLine(
+    isCompatible: Boolean,
+    conflicts: Int,
+    safeMaxTemp: Int?,
+    safestAgitation: Agitation?,
+    subLoadCount: Int,
+): String = if (isCompatible) {
+    val tempText = safeMaxTemp?.let { "$it °C" } ?: "careful cold"
+    val agitationText = safestAgitation?.label ?: "spot / dry care"
+    "Safe together at max $tempText ($agitationText)."
+} else {
+    "$conflicts conflict(s) found — split into $subLoadCount sub-load(s)."
+}
 
-    private fun buildSummaryLine(
-        isCompatible: Boolean,
-        conflicts: Int,
-        safeMaxTemp: Int?,
-        safestAgitation: Agitation?,
-        subLoadCount: Int,
-    ): String = if (isCompatible) {
-        val tempText = safeMaxTemp?.let { "$it °C" } ?: "careful cold"
-        val agitationText = safestAgitation?.label ?: "spot / dry care"
-        "Safe together at max $tempText ($agitationText)."
-    } else {
-        "$conflicts conflict(s) found — split into $subLoadCount sub-load(s)."
-    }
+private fun buildSummaryText(
+    isCompatible: Boolean,
+    conflicts: Int,
+    safeMaxTemp: Int?,
+    safestAgitation: Agitation?,
+    subLoadCount: Int,
+): LocalizedText = if (isCompatible) {
+    val tempArg =
+        safeMaxTemp?.let { LocalizedText(R.string.stain_glossary_temp_c_format, listOf(it)) }
+            ?: LocalizedText(R.string.load_safe_cold)
+    val agitationArg =
+        safestAgitation?.let { LocalizedText(it.labelRes) }
+            ?: LocalizedText(R.string.load_safe_spot_care)
+    LocalizedText(R.string.load_summary_safe, listOf(tempArg, agitationArg))
+} else {
+    LocalizedText(R.string.load_summary_conflict, listOf(conflicts, subLoadCount))
 }

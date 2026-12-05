@@ -11,6 +11,7 @@ import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareGlossaryCatalog
 import io.appfactory.loomtag.domain.care.CareSymbol
+import io.appfactory.loomtag.domain.care.CareSymbolCatalog
 import io.appfactory.loomtag.domain.care.FabricGuideEntry
 import io.appfactory.loomtag.domain.care.Fiber
 import io.appfactory.loomtag.domain.stain.ComplexStainAdvice
@@ -168,8 +169,8 @@ class StainViewModel(
                 fabric = state.selectedFabric,
                 stepIndex = stepIndex,
                 totalSteps = steps.size,
-                stepTitle = step.title,
-                stepDetail = step.detail,
+                stepTitle = step.titleText?.resolve(context) ?: step.title,
+                stepDetail = step.detailText?.resolve(context) ?: step.detail,
             )
             localState.update { it.copy(activeTimerStepIndex = stepIndex) }
         }
@@ -183,12 +184,44 @@ class StainViewModel(
         }
     }
 
-    fun updateGlossarySearch(query: String) {
+    fun updateGlossarySearch(
+        query: String,
+        localizedSymbolText: Map<String, String> = emptyMap(),
+        localizedFabricText: Map<Fiber, String> = emptyMap(),
+    ) {
         localState.update { state ->
+            val cleanQuery = query.trim().lowercase()
+            val baseSymbols = CareGlossaryCatalog.searchSymbols(query, state.glossaryCategory)
+            val symbols =
+                if (cleanQuery.isEmpty() || localizedSymbolText.isEmpty()) {
+                    baseSymbols
+                } else {
+                    val baseIds = baseSymbols.mapTo(hashSetOf()) { it.id }
+                    val extra =
+                        CareSymbolCatalog.all.filter { sym ->
+                            sym.id !in baseIds &&
+                                (state.glossaryCategory == null || sym.category == state.glossaryCategory) &&
+                                localizedSymbolText[sym.id]?.lowercase()?.contains(cleanQuery) == true
+                        }
+                    baseSymbols + extra
+                }
+            val baseFabrics = CareGlossaryCatalog.searchFabrics(query)
+            val fabrics =
+                if (cleanQuery.isEmpty() || localizedFabricText.isEmpty()) {
+                    baseFabrics
+                } else {
+                    val baseFibers = baseFabrics.mapTo(hashSetOf()) { it.fiber }
+                    val extra =
+                        CareGlossaryCatalog.fabricGuides.filter { guide ->
+                            guide.fiber !in baseFibers &&
+                                localizedFabricText[guide.fiber]?.lowercase()?.contains(cleanQuery) == true
+                        }
+                    baseFabrics + extra
+                }
             state.copy(
                 glossaryQuery = query,
-                filteredSymbols = CareGlossaryCatalog.searchSymbols(query, state.glossaryCategory),
-                filteredFabrics = CareGlossaryCatalog.searchFabrics(query),
+                filteredSymbols = symbols,
+                filteredFabrics = fabrics,
             )
         }
     }

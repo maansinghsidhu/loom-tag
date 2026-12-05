@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Checkroom
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Search
@@ -69,12 +70,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.repository.WardrobeRepository
 import io.appfactory.loomtag.domain.care.CareCategory
+import io.appfactory.loomtag.domain.care.Fiber
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
 import io.appfactory.loomtag.domain.wardrobe.SeasonalChecklistCatalog
@@ -233,9 +236,10 @@ private fun LazyListScope.closetItems(
     onRequestDelete: (GarmentCard) -> Unit,
 ) {
     item {
+        val fiberLabels = Fiber.entries.associateWith { stringResource(it.labelRes) }
         ClosetFilterControls(
             state = state,
-            onSearch = { viewModel.dispatch(WardrobeAction.UpdateSearch(it)) },
+            onSearch = { viewModel.dispatch(WardrobeAction.UpdateSearch(it, fiberLabels)) },
             onSelectCycle = { viewModel.dispatch(WardrobeAction.SelectCycleFilter(it)) },
             onExportMarkdown = { viewModel.exportMarkdownCareSheet(context) },
             onExportJson = { viewModel.exportJsonBackup(context) },
@@ -334,7 +338,12 @@ private fun WardrobeTabRow(activeTab: WardrobeTab, onSelectTab: (WardrobeTab) ->
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.wardrobe_tab_closet), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.wardrobe_tab_closet),
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         SegmentedButton(
             selected = activeTab == WardrobeTab.LOAD_CHECK,
@@ -342,7 +351,12 @@ private fun WardrobeTabRow(activeTab: WardrobeTab, onSelectTab: (WardrobeTab) ->
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.wardrobe_tab_load_check), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.wardrobe_tab_load_check),
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -398,6 +412,16 @@ private fun ClosetFilterControls(
             value = state.searchQuery,
             onValueChange = onSearch,
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            trailingIcon =
+            if (state.searchQuery.isNotEmpty()) {
+                {
+                    IconButton(onClick = { onSearch("") }) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_clear))
+                    }
+                }
+            } else {
+                null
+            },
             label = { Text(stringResource(R.string.wardrobe_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
@@ -626,8 +650,10 @@ private fun LoadCompatibilitySection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        val ctx = LocalContext.current
         state.loadReport?.let { report ->
-            LoadReportCard(report = report, onPinLoad = { onPinLoad(report.summaryLine) })
+            val resolvedSummary = report.summaryText?.resolve(ctx) ?: report.summaryLine
+            LoadReportCard(report = report, onPinLoad = { onPinLoad(resolvedSummary) })
         }
     }
 }
@@ -685,11 +711,13 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RinseDrumSpinner(isSpinning = true, size = 26.dp, tint = containerText)
-                Text(report.summaryLine, style = MaterialTheme.typography.titleSmall)
+                Text(report.summaryText?.resolve() ?: report.summaryLine, style = MaterialTheme.typography.titleSmall)
             }
             report.alerts.forEach { alert ->
+                val alertTitle = alert.titleText?.resolve() ?: alert.title
+                val alertDetail = alert.detailText?.resolve() ?: alert.detail
                 Text(
-                    text = "• ${alert.title}: ${alert.detail}",
+                    text = "• $alertTitle: $alertDetail",
                     style = MaterialTheme.typography.bodySmall,
                     color = containerText,
                 )
@@ -700,8 +728,10 @@ private fun LoadReportCard(report: LoadCompatibilityReport, onPinLoad: () -> Uni
                     style = MaterialTheme.typography.labelLarge,
                 )
                 report.recommendedSubLoads.forEach { group ->
+                    val groupLabel = group.labelText?.resolve() ?: group.label
+                    val groupCycle = group.recommendedCycleText?.resolve() ?: group.recommendedCycle
                     Text(
-                        text = "${group.label} (${group.recommendedCycle}): ${group.garmentNames.joinToString()}",
+                        text = "$groupLabel ($groupCycle): ${group.garmentNames.joinToString()}",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

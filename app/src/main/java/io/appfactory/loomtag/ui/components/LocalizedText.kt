@@ -1,5 +1,6 @@
 package io.appfactory.loomtag.ui.components
 
+import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -16,13 +17,52 @@ data class LocalizedText(
     val fallback: String = "",
 ) {
     @Composable
-    fun resolve(): String = when (formatArgs.size) {
-        0 -> stringResource(resId)
-        1 -> stringResource(resId, formatArgs[0])
-        2 -> stringResource(resId, formatArgs[0], formatArgs[1])
-        else -> stringResource(resId, formatArgs[0], formatArgs[1], formatArgs[2])
+    fun resolve(): String {
+        val resolvedArgs = formatArgs.map { if (it is LocalizedText) it.resolve() else it }
+        return when (resolvedArgs.size) {
+            0 -> stringResource(resId)
+            1 -> stringResource(resId, resolvedArgs[0])
+            2 -> stringResource(resId, resolvedArgs[0], resolvedArgs[1])
+            3 -> stringResource(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2])
+            else -> stringResource(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2], resolvedArgs[3])
+        }
+    }
+
+    fun resolve(context: Context): String {
+        val resolvedArgs = formatArgs.map { if (it is LocalizedText) it.resolve(context) else it }
+        return when (resolvedArgs.size) {
+            0 -> context.getString(resId)
+            1 -> context.getString(resId, resolvedArgs[0])
+            2 -> context.getString(resId, resolvedArgs[0], resolvedArgs[1])
+            3 -> context.getString(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2])
+            else -> context.getString(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2], resolvedArgs[3])
+        }
     }
 }
+
+@Composable
+fun localizedCareWarning(warning: String): String {
+    val resId = CARE_WARNING_RES[warning]
+    return if (resId != null) stringResource(resId) else warning
+}
+
+private val CARE_WARNING_RES =
+    mapOf(
+        "Wash separately — dye may bleed" to R.string.care_warn_wash_separately,
+        "Wash inside out" to R.string.care_warn_wash_inside_out,
+        "Colour may run — wash with darks" to R.string.care_warn_color_may_run,
+        "Wash before first wear" to R.string.care_warn_wash_before_wear,
+        "Reshape while damp" to R.string.care_warn_reshape_damp,
+        "Do not wring" to R.string.care_warn_do_not_wring,
+        "Do not soak" to R.string.care_warn_do_not_soak,
+        "Remove promptly after cycle" to R.string.care_warn_remove_promptly,
+        "Use mild / wool detergent" to R.string.care_warn_mild_detergent,
+        "No fabric softener" to R.string.care_warn_no_softener,
+        "Keep away from fire" to R.string.care_warn_keep_away_fire,
+        "Wash with like colours" to R.string.care_warn_like_colors,
+        "Dry clean only" to R.string.care_warn_dry_clean_only,
+        "Shrinkage risk — follow temperature exactly" to R.string.care_warn_shrinkage_risk,
+    )
 
 @Composable
 fun CareSymbol.localizedTitle(): String {

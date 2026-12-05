@@ -161,7 +161,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -454,9 +454,9 @@ internal fun DeveloperPreviewSection(tier: AppTier, onTogglePro: (Boolean) -> Un
 private fun launchRateApp(context: Context) {
     val url =
         if (DistributionInfo.IS_FOSS) {
-            "https://f-droid.org/packages/io.appfactory.loomtag/"
+            "https://f-droid.org/packages/${BuildConfig.APPLICATION_ID}/"
         } else {
-            "https://play.google.com/store/apps/details?id=io.appfactory.loomtag"
+            "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
         }
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         .onFailure { if (it is ActivityNotFoundException) return }

@@ -1,0 +1,114 @@
+appId: io.appfactory.loomtag
+---
+# Flow 1: Scan Lab — Every Button, Toggle, Preset, Text Decode, Tumbler Sheet & Save to Wardrobe
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Close app"
+    commands:
+      - tapOn: "Close app"
+
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Tag clarity: .*"
+    timeout: 10000
+- assertVisible: "LoomTag Lab"
+- takeScreenshot: "01_scan_launch"
+
+# Toggle High-Contrast CLAHE off and back on
+- tapOn: "High-contrast boost on"
+- extendedWaitUntil:
+    visible: "High-contrast boost off"
+    timeout: 5000
+- takeScreenshot: "02_scan_clahe_off"
+- tapOn: "High-contrast boost off"
+- extendedWaitUntil:
+    visible: "High-contrast boost on"
+    timeout: 5000
+
+# Select Demo Preset: Raw Selvedge Denim
+- tapOn: "Raw Selvedge Denim"
+- extendedWaitUntil:
+    visible: "Machine wash 30 °C · gentle"
+    timeout: 10000
+- assertVisible: "Machine wash 30 °C · gentle"
+- takeScreenshot: "03_scan_preset_denim"
+
+# Open Tag Text dialog and decode text care label
+- tapOn: "Tag Text"
+- extendedWaitUntil:
+    visible: "Decode Care Tag Text"
+    timeout: 5000
+- takeScreenshot: "04_scan_paste_dialog"
+- tapOn: "Decode"
+- extendedWaitUntil:
+    visible: "Care Text Decoder.*"
+    timeout: 10000
+- assertVisible: "Care Text Decoder.*"
+- takeScreenshot: "05_scan_text_decoded"
+
+# Open Tumbler Correction Sheet for WASH, pick Do not wash, and Lock Symbol
+- scrollUntilVisible:
+    element:
+      text: "WASH"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    text: "WASH"
+- extendedWaitUntil:
+    visible: "Adjust Wash Symbol"
+    timeout: 10000
+- takeScreenshot: "06_scan_tumbler_sheet"
+
+- swipe:
+    from:
+      id: "tumbler_row"
+    direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Do not wash"
+    commands:
+      - swipe:
+          from:
+            id: "tumbler_row"
+          direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Do not wash"
+    commands:
+      - swipe:
+          from:
+            id: "tumbler_row"
+          direction: LEFT
+- tapOn: "Do not wash"
+- tapOn: "Lock Symbol"
+- extendedWaitUntil:
+    notVisible: "Adjust Wash Symbol"
+    timeout: 10000
+- assertVisible: "Caution: Do not wash"
+- takeScreenshot: "07_scan_symbol_locked"
+
+# Open Save Care Card dialog, fill details, pin to widget, and save
+- scrollUntilVisible:
+    element: "Save Care Card to Wardrobe \\(0\\)"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Save Care Card to Wardrobe \\(0\\)"
+- extendedWaitUntil:
+    visible: "Save Care Card"
+    timeout: 5000
+- tapOn: "Garment Name"
+- inputText: "Indigo Denim Jacket"
+- hideKeyboard
+- tapOn: "Darks Cold"
+- tapOn: "Pin delicate alert to Widget"
+- takeScreenshot: "08_scan_save_dialog"
+- tapOn: "Save Card"
+- extendedWaitUntil:
+    visible: "Save Care Card to Wardrobe \\(1\\)"
+    timeout: 10000
+- assertVisible: "Save Care Card to Wardrobe \\(1\\)"
+- takeScreenshot: "09_scan_saved_to_wardrobe"

@@ -30,8 +30,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -104,6 +108,7 @@ private fun legalParagraphs(docType: LegalDocType): List<String> = when (docType
         )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     AlertDialog(
@@ -116,7 +121,14 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
             )
         },
         confirmButton = {
-            Button(onClick = onConfirmLogout, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = onConfirmLogout,
+                modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("dialog_confirm_logout"),
+            ) {
                 Text(stringResource(R.string.settings_btn_log_out))
             }
         },
@@ -293,6 +305,7 @@ private fun ReauthPasswordField(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(
@@ -305,7 +318,14 @@ fun ClearCacheConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
             )
         },
         confirmButton = {
-            Button(onClick = onConfirm, modifier = Modifier.heightIn(min = 48.dp)) {
+            Button(
+                onClick = onConfirm,
+                modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("dialog_confirm_clear_cache"),
+            ) {
                 Text(stringResource(R.string.settings_btn_clear_cache))
             }
         },

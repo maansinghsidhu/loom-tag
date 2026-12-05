@@ -105,6 +105,7 @@ import io.appfactory.loomtag.ui.components.ProPreviewBanner
 import io.appfactory.loomtag.ui.components.StitchedCareBadge
 import io.appfactory.loomtag.ui.components.TumblerCorrectionSheet
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
+import io.appfactory.loomtag.ui.components.localizedCareWarning
 import io.appfactory.loomtag.ui.components.localizedDisplay
 import io.appfactory.loomtag.ui.components.localizedTitle
 import io.appfactory.loomtag.ui.theme.LoomTagTheme
@@ -663,7 +664,7 @@ private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit)
                 }
                 state.currentTag.warnings.forEach { warning ->
                     Text(
-                        text = "• $warning",
+                        text = "• ${localizedCareWarning(warning)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = LoomTagTheme.semantic.ironRed,
                     )

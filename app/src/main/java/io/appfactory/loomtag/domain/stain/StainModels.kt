@@ -2,6 +2,7 @@ package io.appfactory.loomtag.domain.stain
 
 import androidx.annotation.StringRes
 import io.appfactory.loomtag.R
+import io.appfactory.loomtag.ui.components.LocalizedText
 
 /** Stain chemistry class drives agent choice and treatment order. */
 enum class StainClass(val label: String, val priority: Int) {
@@ -97,6 +98,9 @@ data class StainStep(
     val agent: CleaningAgent? = null,
     val caution: String? = null,
     val waitMinutes: Int? = null,
+    val titleText: LocalizedText? = null,
+    val detailText: LocalizedText? = null,
+    val cautionText: LocalizedText? = null,
 )
 
 data class StainProtocol(
@@ -106,6 +110,9 @@ data class StainProtocol(
     val neverDo: List<String>,
     val chemistryNote: String,
     val seeProfessional: Boolean,
+    val titleText: LocalizedText? = null,
+    val neverDoTexts: List<LocalizedText> = emptyList(),
+    val chemistryNoteText: LocalizedText? = null,
 ) {
     val title: String get() = "${stain.label} on ${fabric.label}"
 }

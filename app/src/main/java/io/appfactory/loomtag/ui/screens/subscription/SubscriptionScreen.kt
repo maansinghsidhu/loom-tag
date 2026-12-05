@@ -53,8 +53,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.loomtag.BuildConfig
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.BillingPlan
@@ -215,12 +217,14 @@ private fun FeatureComparisonCard() {
                     Text(
                         text = availability,
                         style = TabularBodyStyle,
+                        textAlign = TextAlign.End,
                         color =
                         if (isProBadge) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
+                        modifier = Modifier.widthIn(max = 148.dp),
                     )
                 }
                 if (idx < rows.lastIndex) {
@@ -366,7 +370,7 @@ private fun PlanUtilityActions(
 }
 
 private fun openPlaySubscriptions(context: Context) {
-    val uri = Uri.parse("https://play.google.com/store/account/subscriptions?package=io.appfactory.loomtag")
+    val uri = Uri.parse("https://play.google.com/store/account/subscriptions?package=${BuildConfig.APPLICATION_ID}")
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         .onFailure { err ->
             if (err !is ActivityNotFoundException) return

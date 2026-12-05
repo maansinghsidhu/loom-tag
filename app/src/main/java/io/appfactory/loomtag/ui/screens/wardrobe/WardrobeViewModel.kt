@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.repository.WardrobeRepository
+import io.appfactory.loomtag.domain.care.Fiber
 import io.appfactory.loomtag.domain.care.LoadCompatibilityEngine
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
 import io.appfactory.loomtag.domain.care.LoadGarmentInput
@@ -35,6 +36,7 @@ data class WardrobeUiState(
     val garments: List<GarmentCard> = emptyList(),
     val filteredGarments: List<GarmentCard> = emptyList(),
     val searchQuery: String = "",
+    val fiberSearchLabels: Map<Fiber, String> = emptyMap(),
     val selectedCycleFilter: WashCycleTag? = null,
     val selectedForLoadIds: Set<Long> = emptySet(),
     val loadReport: LoadCompatibilityReport? = null,
@@ -47,7 +49,7 @@ data class WardrobeUiState(
 sealed interface WardrobeAction {
     data class SetTab(val tab: WardrobeTab) : WardrobeAction
 
-    data class UpdateSearch(val query: String) : WardrobeAction
+    data class UpdateSearch(val query: String, val fiberLabels: Map<Fiber, String> = emptyMap()) : WardrobeAction
 
     data class SelectCycleFilter(val tag: WashCycleTag?) : WardrobeAction
 
@@ -82,7 +84,10 @@ class WardrobeViewModel(
                         q.isEmpty() ||
                             card.name.lowercase().contains(q) ||
                             card.categoryLabel.lowercase().contains(q) ||
-                            card.tag.fibers.any { it.fiber.label.lowercase().contains(q) }
+                            card.tag.fibers.any { share ->
+                                share.fiber.label.lowercase().contains(q) ||
+                                    state.fiberSearchLabels[share.fiber]?.lowercase()?.contains(q) == true
+                            }
                     matchesCycle && matchesQuery
                 }
             val validSelection = state.selectedForLoadIds.intersect(garments.map { it.id }.toSet())
@@ -117,7 +122,7 @@ class WardrobeViewModel(
             }
             is WardrobeAction.UpdateSearch -> {
                 savedStateHandle[KEY_QUERY] = action.query
-                localState.update { it.copy(searchQuery = action.query) }
+                localState.update { it.copy(searchQuery = action.query, fiberSearchLabels = action.fiberLabels) }
             }
             is WardrobeAction.SelectCycleFilter ->
                 localState.update { state ->

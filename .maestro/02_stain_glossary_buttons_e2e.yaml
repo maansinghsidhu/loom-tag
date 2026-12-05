@@ -1,0 +1,88 @@
+appId: io.appfactory.loomtag
+---
+# Flow 2: Stain SOS & Symbol Glossary — Stain/Fabric Chips, Notification Timer, Search & Category Filter
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Close app"
+    commands:
+      - tapOn: "Close app"
+
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 20000
+- tapOn: "Stain SOS"
+- extendedWaitUntil:
+    visible: "Stain & Symbol Lab"
+    timeout: 10000
+- assertVisible: "Red wine on Cotton & denim"
+- takeScreenshot: "10_stain_initial"
+
+# Select Blood stain + Wool & cashmere fabric -> verify protein/delicate substitution
+- tapOn: ".*Blood"
+- scrollUntilVisible:
+    element: "Wool & cashmere"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Wool & cashmere"
+- extendedWaitUntil:
+    visible: "Blood on Wool & cashmere"
+    timeout: 10000
+- scrollUntilVisible:
+    element: ".*Blot, never rub"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*Blot, never rub"
+- takeScreenshot: "11_stain_blood_wool"
+
+# Pin Step Alert (notification timer) & verify Active state, then stop with Done
+- scrollUntilVisible:
+    element: "Pin Step Alert"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Pin Step Alert"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Active in Notification"
+    timeout: 10000
+- assertVisible: "Done"
+- takeScreenshot: "12_stain_timer_active"
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Active in Notification"
+    timeout: 10000
+- takeScreenshot: "13_stain_timer_stopped"
+
+# Switch to Symbol Glossary, filter by Bleach category, then search "silk"
+- scrollUntilVisible:
+    element: "Symbol Glossary"
+    direction: UP
+    centerElement: true
+- tapOn: "Symbol Glossary"
+- extendedWaitUntil:
+    visible: "Search symbols, °C, or fabrics"
+    timeout: 10000
+- takeScreenshot: "14_glossary_initial"
+
+- tapOn: "Bleach"
+- extendedWaitUntil:
+    visible: "Any bleach allowed"
+    timeout: 5000
+- assertNotVisible: "Machine wash 95 °C"
+- takeScreenshot: "15_glossary_filter_bleach"
+- tapOn: "Bleach"
+
+- tapOn: "Search symbols, °C, or fabrics"
+- inputText: "silk"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Silk · Max.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Silk · Max.*"
+- takeScreenshot: "16_glossary_search_silk"
