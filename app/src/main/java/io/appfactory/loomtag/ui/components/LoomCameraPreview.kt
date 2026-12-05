@@ -199,11 +199,10 @@ private fun bindLoomCamera(
     )
 }
 
-private fun shouldSkipCameraFrame(config: CameraAnalyzerConfig, now: Long): Boolean =
-    config.isDisposed.get() ||
-        config.isFrozenProvider() ||
-        config.isProcessing.get() ||
-        now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
+private fun shouldSkipCameraFrame(config: CameraAnalyzerConfig, now: Long): Boolean = config.isDisposed.get() ||
+    config.isFrozenProvider() ||
+    config.isProcessing.get() ||
+    now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
 
 private fun decodeCameraFrameBitmap(imageProxy: ImageProxy): Bitmap? = try {
     ImageBitmapUtils.imageProxyToBitmap(imageProxy)

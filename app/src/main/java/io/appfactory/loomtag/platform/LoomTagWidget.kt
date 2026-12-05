@@ -33,7 +33,6 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.loomtag.AppContainer
-import java.io.IOException
 import io.appfactory.loomtag.MainActivity
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.stain.StainType
