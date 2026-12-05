@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutId="scan_tag"
+        android:shortcutLongLabel="@string/shortcut_scan_long"
+        android:shortcutShortLabel="@string/shortcut_scan_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.loomtag.MainActivity"
+            android:targetPackage="com.loomtag">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stain"
+        android:shortcutId="stain_sos"
+        android:shortcutLongLabel="@string/shortcut_stain_long"
+        android:shortcutShortLabel="@string/shortcut_stain_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.loomtag.MainActivity"
+            android:targetPackage="com.loomtag">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="stain_sos" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_load"
+        android:shortcutId="load_check"
+        android:shortcutLongLabel="@string/shortcut_load_long"
+        android:shortcutShortLabel="@string/shortcut_load_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="io.appfactory.loomtag.MainActivity"
+            android:targetPackage="com.loomtag">
+            <extra
+                android:name="extra_launch_mode"
+                android:value="load_check" />
+        </intent>
+    </shortcut>
+</shortcuts>

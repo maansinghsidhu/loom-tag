@@ -50,6 +50,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.loomtag"
             val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
             buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
             val tenantId = (project.findProperty("FIREBASE_TENANT_ID") as String?) ?: "loom-tag-hk233"
