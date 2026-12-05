@@ -206,93 +206,93 @@ object ComplexStainAdvisor {
         addTrimAndProfessionalWarnings(query, protocols, effectiveFabric, warnings)
         return warnings
     }
+}
 
-    private fun addTrimAndProfessionalWarnings(
-        query: ComplexStainQuery,
-        protocols: List<StainProtocol>,
-        effectiveFabric: FabricType,
-        warnings: MutableList<Pair<String, LocalizedText>>,
-    ) {
-        if (TrimFlag.VINTAGE in query.trims) {
-            warnings +=
-                "Vintage textile: avoid prolonged soaking; consider professional textile conservation." to
-                    LocalizedText(R.string.complex_warn_vintage)
-        }
-        if (TrimFlag.METALLIC_TRIM in query.trims) {
-            warnings +=
-                "Metallic trim: avoid vinegar, lemon, and hydrogen peroxide near metallic threads." to
-                    LocalizedText(R.string.complex_warn_metallic)
-        }
-        if (TrimFlag.BEADED_SEQUINED in query.trims) {
-            warnings +=
-                "Beads/sequins: avoid solvents and heat which dissolve adhesives or warp plastic sequins." to
-                    LocalizedText(R.string.complex_warn_beaded)
-        }
-        if (TrimFlag.RAW_INDIGO in query.trims) {
-            warnings +=
-                "Raw indigo: expect dye bleed; do not spot-bleach or scrub vigorously." to
-                    LocalizedText(R.string.complex_warn_indigo)
-        }
-        if (protocols.any { it.seeProfessional } || (effectiveFabric == FabricType.SILK && query.trims.isNotEmpty())) {
-            warnings +=
-                "High delicate risk — consult a dry cleaner before wet-treating stubborn dye or oil." to
-                    LocalizedText(R.string.complex_warn_high_delicate)
-        }
+private fun addTrimAndProfessionalWarnings(
+    query: ComplexStainQuery,
+    protocols: List<StainProtocol>,
+    effectiveFabric: FabricType,
+    warnings: MutableList<Pair<String, LocalizedText>>,
+) {
+    if (TrimFlag.VINTAGE in query.trims) {
+        warnings +=
+            "Vintage textile: avoid prolonged soaking; consider professional textile conservation." to
+                LocalizedText(R.string.complex_warn_vintage)
     }
-
-    private fun hasAcetateRisk(query: ComplexStainQuery): Boolean =
-        TrimFlag.ACETATE_LINING in query.trims || query.secondaryFiber == Fiber.ACETATE
-
-    private fun buildHeadline(
-        orderedStains: List<StainType>,
-        primaryFabric: FabricType,
-        secondaryFiber: Fiber?,
-    ): String {
-        val stainTitle = orderedStains.joinToString(" -> ") { it.label }
-        val blendSuffix = secondaryFiber?.let { " + ${it.label}" } ?: ""
-        return "$stainTitle on ${primaryFabric.label}$blendSuffix"
+    if (TrimFlag.METALLIC_TRIM in query.trims) {
+        warnings +=
+            "Metallic trim: avoid vinegar, lemon, and hydrogen peroxide near metallic threads." to
+                LocalizedText(R.string.complex_warn_metallic)
     }
+    if (TrimFlag.BEADED_SEQUINED in query.trims) {
+        warnings +=
+            "Beads/sequins: avoid solvents and heat which dissolve adhesives or warp plastic sequins." to
+                LocalizedText(R.string.complex_warn_beaded)
+    }
+    if (TrimFlag.RAW_INDIGO in query.trims) {
+        warnings +=
+            "Raw indigo: expect dye bleed; do not spot-bleach or scrub vigorously." to
+                LocalizedText(R.string.complex_warn_indigo)
+    }
+    if (protocols.any { it.seeProfessional } || (effectiveFabric == FabricType.SILK && query.trims.isNotEmpty())) {
+        warnings +=
+            "High delicate risk — consult a dry cleaner before wet-treating stubborn dye or oil." to
+                LocalizedText(R.string.complex_warn_high_delicate)
+    }
+}
 
-    private fun buildHeadlineText(
-        orderedStains: List<StainType>,
-        primaryFabric: FabricType,
-        secondaryFiber: Fiber?,
-    ): LocalizedText {
-        val fabricArg = LocalizedText(primaryFabric.labelRes)
-        return when {
-            orderedStains.size >= 2 && secondaryFiber != null ->
-                LocalizedText(
-                    R.string.complex_headline_2_stains_blend,
-                    listOf(
-                        LocalizedText(orderedStains[0].labelRes),
-                        LocalizedText(orderedStains[1].labelRes),
-                        fabricArg,
-                        LocalizedText(secondaryFiber.labelRes),
-                    ),
-                )
-            orderedStains.size >= 2 ->
-                LocalizedText(
-                    R.string.complex_headline_2_stains,
-                    listOf(
-                        LocalizedText(orderedStains[0].labelRes),
-                        LocalizedText(orderedStains[1].labelRes),
-                        fabricArg,
-                    ),
-                )
-            secondaryFiber != null ->
-                LocalizedText(
-                    R.string.complex_headline_1_stain_blend,
-                    listOf(
-                        LocalizedText(orderedStains[0].labelRes),
-                        fabricArg,
-                        LocalizedText(secondaryFiber.labelRes),
-                    ),
-                )
-            else ->
-                LocalizedText(
-                    R.string.complex_headline_1_stain,
-                    listOf(LocalizedText(orderedStains[0].labelRes), fabricArg),
-                )
-        }
+private fun hasAcetateRisk(query: ComplexStainQuery): Boolean =
+    TrimFlag.ACETATE_LINING in query.trims || query.secondaryFiber == Fiber.ACETATE
+
+private fun buildHeadline(
+    orderedStains: List<StainType>,
+    primaryFabric: FabricType,
+    secondaryFiber: Fiber?,
+): String {
+    val stainTitle = orderedStains.joinToString(" -> ") { it.label }
+    val blendSuffix = secondaryFiber?.let { " + ${it.label}" } ?: ""
+    return "$stainTitle on ${primaryFabric.label}$blendSuffix"
+}
+
+private fun buildHeadlineText(
+    orderedStains: List<StainType>,
+    primaryFabric: FabricType,
+    secondaryFiber: Fiber?,
+): LocalizedText {
+    val fabricArg = LocalizedText(primaryFabric.labelRes)
+    return when {
+        orderedStains.size >= 2 && secondaryFiber != null ->
+            LocalizedText(
+                R.string.complex_headline_2_stains_blend,
+                listOf(
+                    LocalizedText(orderedStains[0].labelRes),
+                    LocalizedText(orderedStains[1].labelRes),
+                    fabricArg,
+                    LocalizedText(secondaryFiber.labelRes),
+                ),
+            )
+        orderedStains.size >= 2 ->
+            LocalizedText(
+                R.string.complex_headline_2_stains,
+                listOf(
+                    LocalizedText(orderedStains[0].labelRes),
+                    LocalizedText(orderedStains[1].labelRes),
+                    fabricArg,
+                ),
+            )
+        secondaryFiber != null ->
+            LocalizedText(
+                R.string.complex_headline_1_stain_blend,
+                listOf(
+                    LocalizedText(orderedStains[0].labelRes),
+                    fabricArg,
+                    LocalizedText(secondaryFiber.labelRes),
+                ),
+            )
+        else ->
+            LocalizedText(
+                R.string.complex_headline_1_stain,
+                listOf(LocalizedText(orderedStains[0].labelRes), fabricArg),
+            )
     }
 }

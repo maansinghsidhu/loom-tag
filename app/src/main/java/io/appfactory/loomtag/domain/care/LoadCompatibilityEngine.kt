@@ -105,10 +105,11 @@ private val LoadGarmentInput.effectiveWashTemp: Int?
  * Checks whether a basket of garments can safely share one wash & dry cycle,
  * flags incompatibilities, and groups items into safe plain-English sub-loads.
  */
+private const val HOT_COTTON_TEMP_C = 50
+private const val COLD_DELICATE_MAX_C = 30
+
 object LoadCompatibilityEngine {
     private const val MAX_SAFE_TEMP_SPREAD_C = 15
-    private const val HOT_COTTON_TEMP_C = 50
-    private const val COLD_DELICATE_MAX_C = 30
 
     fun analyze(items: List<LoadGarmentInput>): LoadCompatibilityReport {
         if (items.isEmpty()) {
@@ -289,58 +290,58 @@ object LoadCompatibilityEngine {
             }
         }
     }
+}
 
-    private fun bucketFor(item: LoadGarmentInput, hasMultipleItems: Boolean): SubLoadBucket {
-        val wash = item.tag.symbol(CareCategory.WASH)
-        val temp = item.effectiveWashTemp ?: 40
-        val isDelicate = item.hasProteinFiber || wash?.agitation == Agitation.DELICATE
-        return when {
-            item.isDoNotWash || wash?.id == "wash_hand" -> SubLoadBucket.HAND_OR_DRY
-            item.hasBleedWarning && hasMultipleItems -> SubLoadBucket.BLEED
-            isDelicate || temp <= COLD_DELICATE_MAX_C -> SubLoadBucket.COLD_DELICATES
-            temp >= HOT_COTTON_TEMP_C -> SubLoadBucket.HOT_COTTONS
-            else -> SubLoadBucket.EVERYDAY
+private fun bucketFor(item: LoadGarmentInput, hasMultipleItems: Boolean): SubLoadBucket {
+    val wash = item.tag.symbol(CareCategory.WASH)
+    val temp = item.effectiveWashTemp ?: 40
+    val isDelicate = item.hasProteinFiber || wash?.agitation == Agitation.DELICATE
+    return when {
+        item.isDoNotWash || wash?.id == "wash_hand" -> SubLoadBucket.HAND_OR_DRY
+        item.hasBleedWarning && hasMultipleItems -> SubLoadBucket.BLEED
+        isDelicate || temp <= COLD_DELICATE_MAX_C -> SubLoadBucket.COLD_DELICATES
+        temp >= HOT_COTTON_TEMP_C -> SubLoadBucket.HOT_COTTONS
+        else -> SubLoadBucket.EVERYDAY
+    }
+}
+
+private fun computeSafestAgitation(washable: List<LoadGarmentInput>): Agitation? {
+    val candidates =
+        washable.mapNotNull { item ->
+            item.tag.symbol(CareCategory.WASH)?.agitation
+                ?: if (item.hasProteinFiber) Agitation.DELICATE else null
         }
-    }
+    return candidates.maxByOrNull { it.bars }
+}
 
-    private fun computeSafestAgitation(washable: List<LoadGarmentInput>): Agitation? {
-        val candidates =
-            washable.mapNotNull { item ->
-                item.tag.symbol(CareCategory.WASH)?.agitation
-                    ?: if (item.hasProteinFiber) Agitation.DELICATE else null
-            }
-        return candidates.maxByOrNull { it.bars }
-    }
+private fun buildSummaryLine(
+    isCompatible: Boolean,
+    conflicts: Int,
+    safeMaxTemp: Int?,
+    safestAgitation: Agitation?,
+    subLoadCount: Int,
+): String = if (isCompatible) {
+    val tempText = safeMaxTemp?.let { "$it °C" } ?: "careful cold"
+    val agitationText = safestAgitation?.label ?: "spot / dry care"
+    "Safe together at max $tempText ($agitationText)."
+} else {
+    "$conflicts conflict(s) found — split into $subLoadCount sub-load(s)."
+}
 
-    private fun buildSummaryLine(
-        isCompatible: Boolean,
-        conflicts: Int,
-        safeMaxTemp: Int?,
-        safestAgitation: Agitation?,
-        subLoadCount: Int,
-    ): String = if (isCompatible) {
-        val tempText = safeMaxTemp?.let { "$it °C" } ?: "careful cold"
-        val agitationText = safestAgitation?.label ?: "spot / dry care"
-        "Safe together at max $tempText ($agitationText)."
-    } else {
-        "$conflicts conflict(s) found — split into $subLoadCount sub-load(s)."
-    }
-
-    private fun buildSummaryText(
-        isCompatible: Boolean,
-        conflicts: Int,
-        safeMaxTemp: Int?,
-        safestAgitation: Agitation?,
-        subLoadCount: Int,
-    ): LocalizedText = if (isCompatible) {
-        val tempArg =
-            safeMaxTemp?.let { LocalizedText(R.string.stain_glossary_temp_c_format, listOf(it)) }
-                ?: LocalizedText(R.string.load_safe_cold)
-        val agitationArg =
-            safestAgitation?.let { LocalizedText(it.labelRes) }
-                ?: LocalizedText(R.string.load_safe_spot_care)
-        LocalizedText(R.string.load_summary_safe, listOf(tempArg, agitationArg))
-    } else {
-        LocalizedText(R.string.load_summary_conflict, listOf(conflicts, subLoadCount))
-    }
+private fun buildSummaryText(
+    isCompatible: Boolean,
+    conflicts: Int,
+    safeMaxTemp: Int?,
+    safestAgitation: Agitation?,
+    subLoadCount: Int,
+): LocalizedText = if (isCompatible) {
+    val tempArg =
+        safeMaxTemp?.let { LocalizedText(R.string.stain_glossary_temp_c_format, listOf(it)) }
+            ?: LocalizedText(R.string.load_safe_cold)
+    val agitationArg =
+        safestAgitation?.let { LocalizedText(it.labelRes) }
+            ?: LocalizedText(R.string.load_safe_spot_care)
+    LocalizedText(R.string.load_summary_safe, listOf(tempArg, agitationArg))
+} else {
+    LocalizedText(R.string.load_summary_conflict, listOf(conflicts, subLoadCount))
 }

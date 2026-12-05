@@ -24,16 +24,18 @@ data class LocalizedText(
             1 -> stringResource(resId, resolvedArgs[0])
             2 -> stringResource(resId, resolvedArgs[0], resolvedArgs[1])
             3 -> stringResource(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2])
-            else -> stringResource(resId, *resolvedArgs.toTypedArray())
+            else -> stringResource(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2], resolvedArgs[3])
         }
     }
 
     fun resolve(context: Context): String {
         val resolvedArgs = formatArgs.map { if (it is LocalizedText) it.resolve(context) else it }
-        return if (resolvedArgs.isEmpty()) {
-            context.getString(resId)
-        } else {
-            context.getString(resId, *resolvedArgs.toTypedArray())
+        return when (resolvedArgs.size) {
+            0 -> context.getString(resId)
+            1 -> context.getString(resId, resolvedArgs[0])
+            2 -> context.getString(resId, resolvedArgs[0], resolvedArgs[1])
+            3 -> context.getString(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2])
+            else -> context.getString(resId, resolvedArgs[0], resolvedArgs[1], resolvedArgs[2], resolvedArgs[3])
         }
     }
 }
