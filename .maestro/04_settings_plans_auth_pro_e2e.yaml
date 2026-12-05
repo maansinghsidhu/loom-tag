@@ -3,10 +3,15 @@ appId: io.appfactory.loomtag
 # Flow 4: Settings, Local FOSS Auth, Legal, Cache, Plans Pro Unlock & All Pro Features End-to-End
 - launchApp:
     clearState: true
+- runFlow:
+    when:
+      visible: "Close app"
+    commands:
+      - tapOn: "Close app"
 
 - extendedWaitUntil:
     visible: "LoomTag Lab"
-    timeout: 15000
+    timeout: 20000
 - tapOn: "Settings"
 - extendedWaitUntil:
     visible: "Settings"

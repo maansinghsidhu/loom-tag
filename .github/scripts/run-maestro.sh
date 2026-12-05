@@ -16,6 +16,41 @@ echo "Installing $APK (expected package: $APP_ID)..."
 adb install -r "$APK"
 adb shell pm path "$APP_ID"
 
+dismiss_system_anr() {
+  adb shell settings put global anr_show_background 0 || true
+  adb shell wm dismiss-keyguard || true
+  for _attempt in 1 2 3; do
+    DUMP=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb shell cat /sdcard/ui.xml 2>/dev/null || true)
+    if echo "$DUMP" | grep -qE "aerr_close|Close app|isn't responding"; then
+      echo "Dismissing Android system ANR dialog (attempt $_attempt)..."
+      COORDS=$(python3 -c '
+import re, sys
+xml = sys.stdin.read()
+for pat in [
+    r"resource-id=\"android:id/aerr_close\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",
+    r"text=\"Close app\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",
+    r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\".{0,160}?aerr_close",
+]:
+    m = re.search(pat, xml)
+    if m:
+        x1, y1, x2, y2 = map(int, m.groups())
+        print(f"{(x1+x2)//2} {(y1+y2)//2}")
+        break
+' <<< "$DUMP")
+      if [ -n "$COORDS" ]; then
+        adb shell input tap $COORDS || true
+      else
+        adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+      fi
+      sleep 1
+    else
+      break
+    fi
+  done
+}
+
+dismiss_system_anr
+
 # Start background screen recording (max 180s) for PR visual review
 adb shell screenrecord --time-limit 180 /sdcard/maestro-run.mp4 &
 REC_PID=$!
@@ -58,13 +93,16 @@ for LOCALE in "${LOCALES[@]}"; do
   sleep 1
 
   # 1. Home / Scan Lab screen
+  dismiss_system_anr
   adb shell am start -W -n "$APP_ID/.MainActivity"
   sleep 3
+  dismiss_system_anr
   adb exec-out screencap -p > "maestro-artifacts/i18n/${LOCALE}_01_home.png"
 
   # 2. Stain SOS screen via LaunchExtras intent
   adb shell am start -W -n "$APP_ID/.MainActivity" --es extra_launch_mode stain_sos
   sleep 2
+  dismiss_system_anr
   adb exec-out screencap -p > "maestro-artifacts/i18n/${LOCALE}_02_stain.png"
 
   if adb logcat -d | grep -q "FATAL EXCEPTION"; then

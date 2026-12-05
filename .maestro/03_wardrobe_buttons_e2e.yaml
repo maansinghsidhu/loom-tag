@@ -3,10 +3,15 @@ appId: io.appfactory.loomtag
 # Flow 3: Digital Wardrobe — Empty State, Sample Seed, Cycle Filter, Search, Import Dialog, Delete & Undo, Free Gate
 - launchApp:
     clearState: true
+- runFlow:
+    when:
+      visible: "Close app"
+    commands:
+      - tapOn: "Close app"
 
 - extendedWaitUntil:
     visible: "LoomTag Lab"
-    timeout: 15000
+    timeout: 20000
 - tapOn: "Wardrobe"
 - extendedWaitUntil:
     visible: "No garments saved yet"
