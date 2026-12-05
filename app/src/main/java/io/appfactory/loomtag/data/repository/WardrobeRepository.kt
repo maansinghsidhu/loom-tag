@@ -45,7 +45,7 @@ class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () 
 
     suspend fun toggleSeasonalStep(card: GarmentCard, itemId: String) {
         checklistMutex.withLock {
-            val latest = dao.getByIdSync(card.id)?.toDomain() ?: card
+            val latest = dao.getAllSync().firstOrNull { it.id == card.id }?.toDomain() ?: card
             val next =
                 if (itemId in latest.seasonalCheckedIds) {
                     latest.seasonalCheckedIds - itemId
@@ -68,7 +68,7 @@ class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () 
             DemoCareBenchCatalog.starterWardrobeCards.mapIndexed { index, card ->
                 GarmentEntity.fromDomain(card.copy(updatedAtEpochMs = now - index))
             }
-        if (dao.seedStarterIfEmpty(entities)) {
+        if (dao.importWithinLimit(entities, isFreeTier = false, freeLimit = Int.MAX_VALUE, onlyIfEmpty = true) > 0) {
             onChanged()
         }
     }

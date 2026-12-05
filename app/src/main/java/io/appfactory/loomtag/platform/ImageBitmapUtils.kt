@@ -46,11 +46,11 @@ object ImageBitmapUtils {
         } catch (e: IllegalArgumentException) {
             Log.w(TAG, "Invalid URI for bitmap decode", e)
             null
+        } catch (e: IllegalStateException) {
+            Log.w(TAG, "Invalid bitmap state decoding URI", e)
+            null
         } catch (e: OutOfMemoryError) {
             Log.w(TAG, "Out of memory decoding URI", e)
-            null
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "Unexpected error decoding URI", e)
             null
         } finally {
             if (raw != null && !raw.isRecycled) raw.recycle()
@@ -140,8 +140,11 @@ object ImageBitmapUtils {
     } catch (e: IOException) {
         Log.w(TAG, "Unable to read EXIF orientation", e)
         ExifInterface.ORIENTATION_NORMAL
-    } catch (e: RuntimeException) {
+    } catch (e: IllegalArgumentException) {
         Log.w(TAG, "Malformed EXIF metadata", e)
+        ExifInterface.ORIENTATION_NORMAL
+    } catch (e: IllegalStateException) {
+        Log.w(TAG, "Unavailable EXIF metadata", e)
         ExifInterface.ORIENTATION_NORMAL
     }
 

@@ -45,18 +45,23 @@ data class GarmentEntity(
 
     private fun decodeSeasonalIds(raw: String): Set<String> {
         val trimmed = raw.trim()
-        if (trimmed.isEmpty()) return emptySet()
-        if (trimmed.startsWith("[")) {
-            val arr = runCatching { JSONArray(trimmed) }.getOrNull()
-            if (arr != null) {
-                return buildSet {
-                    for (i in 0 until arr.length()) {
-                        arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let(::add)
+        val parsed =
+            if (trimmed.startsWith("[")) {
+                runCatching { JSONArray(trimmed) }.getOrNull()?.let { arr ->
+                    buildSet {
+                        for (i in 0 until arr.length()) {
+                            arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let(::add)
+                        }
                     }
                 }
+            } else {
+                null
             }
+        return when {
+            trimmed.isEmpty() -> emptySet()
+            parsed != null -> parsed
+            else -> trimmed.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
         }
-        return trimmed.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
     }
 
     private fun decodeFibers(raw: String): List<FiberShare> {

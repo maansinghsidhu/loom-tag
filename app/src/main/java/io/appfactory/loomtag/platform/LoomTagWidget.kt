@@ -262,8 +262,8 @@ object LoomTagWidgetUpdater {
             Log.w(TAG, "Widget update skipped (args)", e)
         } catch (e: SecurityException) {
             Log.w(TAG, "Widget update skipped (permission)", e)
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "Widget update skipped (runtime)", e)
+        } catch (e: SQLiteException) {
+            Log.w(TAG, "Widget update skipped (db)", e)
         }
     }
 }

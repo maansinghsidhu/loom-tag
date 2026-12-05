@@ -199,27 +199,31 @@ private fun bindLoomCamera(
     )
 }
 
+private fun shouldSkipCameraFrame(config: CameraAnalyzerConfig, now: Long): Boolean =
+    config.isDisposed.get() ||
+        config.isFrozenProvider() ||
+        config.isProcessing.get() ||
+        now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
+
+private fun decodeCameraFrameBitmap(imageProxy: ImageProxy): Bitmap? = try {
+    ImageBitmapUtils.imageProxyToBitmap(imageProxy)
+} catch (_: IllegalStateException) {
+    null
+} catch (_: IllegalArgumentException) {
+    null
+} catch (_: OutOfMemoryError) {
+    null
+} finally {
+    imageProxy.close()
+}
+
 private fun processCameraFrame(imageProxy: ImageProxy, config: CameraAnalyzerConfig) {
     val now = System.currentTimeMillis()
-    val shouldSkip =
-        config.isDisposed.get() ||
-            config.isFrozenProvider() ||
-            config.isProcessing.get() ||
-            now - config.lastProcessedMs.get() < FRAME_THROTTLE_MS
-    if (shouldSkip) {
+    if (shouldSkipCameraFrame(config, now)) {
         imageProxy.close()
         return
     }
-    val bitmap =
-        try {
-            ImageBitmapUtils.imageProxyToBitmap(imageProxy)
-        } catch (_: RuntimeException) {
-            null
-        } catch (_: OutOfMemoryError) {
-            null
-        } finally {
-            imageProxy.close()
-        } ?: return
+    val bitmap = decodeCameraFrameBitmap(imageProxy) ?: return
 
     if (!config.isDisposed.get() && config.isProcessing.compareAndSet(false, true)) {
         config.lastProcessedMs.set(now)
@@ -232,7 +236,7 @@ private fun processCameraFrame(imageProxy: ImageProxy, config: CameraAnalyzerCon
                 }
             } catch (_: CancellationException) {
                 // Frame cancelled during teardown
-            } catch (_: RuntimeException) {
+            } catch (_: IllegalStateException) {
                 // Skip frame rather than stopping analyzer
             } finally {
                 if (!bitmap.isRecycled) bitmap.recycle()

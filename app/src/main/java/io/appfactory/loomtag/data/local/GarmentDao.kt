@@ -14,9 +14,6 @@ interface GarmentDao {
     @Query("SELECT * FROM garments ORDER BY isPinnedDelicate DESC, updatedAtEpochMs DESC, id DESC")
     suspend fun getAllSync(): List<GarmentEntity>
 
-    @Query("SELECT * FROM garments WHERE id = :id LIMIT 1")
-    suspend fun getByIdSync(id: Long): GarmentEntity?
-
     @Query("SELECT COUNT(*) FROM garments")
     suspend fun countSync(): Int
 
@@ -36,20 +33,18 @@ interface GarmentDao {
     }
 
     @Transaction
-    suspend fun seedStarterIfEmpty(entities: List<GarmentEntity>): Boolean {
-        if (countSync() > 0) return false
-        upsertAll(entities)
-        return true
-    }
-
-    @Transaction
-    suspend fun importWithinLimit(entities: List<GarmentEntity>, isFreeTier: Boolean, freeLimit: Int): Int {
+    suspend fun importWithinLimit(
+        entities: List<GarmentEntity>,
+        isFreeTier: Boolean,
+        freeLimit: Int,
+        onlyIfEmpty: Boolean = false,
+    ): Int {
+        val currentCount = countSync()
         val batch =
-            if (isFreeTier) {
-                val remaining = (freeLimit - countSync()).coerceAtLeast(0)
-                entities.take(remaining)
-            } else {
-                entities
+            when {
+                onlyIfEmpty && currentCount > 0 -> emptyList()
+                isFreeTier -> entities.take((freeLimit - currentCount).coerceAtLeast(0))
+                else -> entities
             }
         if (batch.isEmpty()) return 0
         upsertAll(batch)

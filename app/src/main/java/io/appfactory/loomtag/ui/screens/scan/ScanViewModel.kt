@@ -542,12 +542,16 @@ private fun restoreScanState(savedStateHandle: SavedStateHandle, container: AppC
         val warnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
         val engineName = if (isStaticPreview) "Care Text Decoder" else "Tactile Vision Bench"
         val engineRes = if (isStaticPreview) R.string.scan_engine_text_decoder else R.string.scan_engine_vision_bench
+        val restoredSources =
+            restoredSymbols.keys.associateWith {
+                if (isStaticPreview) SlotSource.TEXT else SlotSource.MANUAL
+            }
         ScanUiState(
             useDemoBench = useDemo,
             isStaticPreview = isStaticPreview,
             activePresetId = presetId,
             currentTag = CareTag(symbols = restoredSymbols, fibers = fibers, warnings = warnings),
-            sources = restoredSymbols.keys.associateWith { if (isStaticPreview) SlotSource.TEXT else SlotSource.MANUAL },
+            sources = restoredSources,
             ocrEngineName = engineName,
             ocrEngineNameRes = engineRes,
             ocrText = restoredOcr,

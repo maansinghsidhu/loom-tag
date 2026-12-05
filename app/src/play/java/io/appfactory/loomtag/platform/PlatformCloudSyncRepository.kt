@@ -114,8 +114,13 @@ class PlatformCloudSyncRepository(
         val msg = "Could not update sync status. Local data is safe."
         _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
         CloudSyncResult.Failure(msg)
-    } catch (e: RuntimeException) {
-        Log.w(TAG, "Unexpected cloud sync error", e)
+    } catch (e: IllegalStateException) {
+        Log.w(TAG, "Unexpected cloud sync state", e)
+        val msg = "Cloud sync could not complete. Local data is safe."
+        _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
+        CloudSyncResult.Failure(msg)
+    } catch (e: SecurityException) {
+        Log.w(TAG, "Cloud sync permission error", e)
         val msg = "Cloud sync could not complete. Local data is safe."
         _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
         CloudSyncResult.Failure(msg)

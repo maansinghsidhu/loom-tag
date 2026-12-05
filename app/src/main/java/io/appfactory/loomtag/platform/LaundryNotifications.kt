@@ -179,8 +179,10 @@ class LaundryNotificationActionReceiver : BroadcastReceiver() {
             Log.w(TAG, "Notification action DB error", e)
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Notification action state error", e)
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "Notification action runtime error", e)
+        } catch (e: IllegalArgumentException) {
+            Log.w(TAG, "Notification action argument error", e)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Notification action permission error", e)
         }
     }
 

@@ -222,17 +222,6 @@ class AuthViewModel(
         localState.update { it.copy(authCompleted = false) }
     }
 
-    private fun validateCredentials(mode: AuthMode, email: String, password: String): Pair<String, LocalizedText>? =
-        when {
-            email.isEmpty() || !email.contains('@') || !email.substringAfter('@').contains('.') ->
-                "Enter a valid email address." to LocalizedText(R.string.auth_err_invalid_email)
-            password.isBlank() ->
-                "Enter your password." to LocalizedText(R.string.auth_err_empty_password)
-            mode == AuthMode.CREATE_ACCOUNT && password.length < 6 ->
-                "Choose a password with at least 6 characters." to LocalizedText(R.string.auth_err_short_password)
-            else -> null
-        }
-
     companion object {
         internal const val KEY_MODE = "auth_mode"
         internal const val KEY_NAME = "auth_name"
@@ -257,4 +246,14 @@ private fun restoreAuthState(savedStateHandle: SavedStateHandle, container: AppC
         supportsCloudAccounts = container.accountAuthRepository.supportsCloudAccounts,
         isFirebaseConfigured = container.accountAuthRepository.isFirebaseConfigured,
     )
+}
+
+private fun validateCredentials(mode: AuthMode, email: String, password: String): Pair<String, LocalizedText>? = when {
+    email.isEmpty() || !email.contains('@') || !email.substringAfter('@').contains('.') ->
+        "Enter a valid email address." to LocalizedText(R.string.auth_err_invalid_email)
+    password.isBlank() ->
+        "Enter your password." to LocalizedText(R.string.auth_err_empty_password)
+    mode == AuthMode.CREATE_ACCOUNT && password.length < 6 ->
+        "Choose a password with at least 6 characters." to LocalizedText(R.string.auth_err_short_password)
+    else -> null
 }
