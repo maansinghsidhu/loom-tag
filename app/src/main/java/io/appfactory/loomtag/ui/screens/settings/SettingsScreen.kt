@@ -149,7 +149,7 @@ private fun SettingsListBody(
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.widthIn(max = 720.dp).fillMaxSize().imePadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 12.dp, bottom = 32.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusTop + 12.dp, bottom = 72.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
@@ -157,14 +157,6 @@ private fun SettingsListBody(
                     title = stringResource(R.string.settings_title),
                     subtitle = stringResource(R.string.settings_subtitle_format, DistributionInfo.CHANNEL),
                 )
-            }
-            resolvedStatus?.let { msg ->
-                item {
-                    SettingsStatusBanner(
-                        message = msg,
-                        onDismiss = { viewModel.dispatch(SettingsAction.ClearStatus) },
-                    )
-                }
             }
             item {
                 AccountAndSyncCard(
@@ -201,6 +193,13 @@ private fun SettingsListBody(
                 onRequestClearCache = onRequestClearCache,
                 onOpenLegal = onOpenLegal,
                 viewModel = viewModel,
+            )
+        }
+        resolvedStatus?.let { msg ->
+            SettingsStatusBanner(
+                message = msg,
+                onDismiss = { viewModel.dispatch(SettingsAction.ClearStatus) },
+                modifier = Modifier.align(Alignment.BottomCenter).imePadding().padding(16.dp),
             )
         }
     }
@@ -372,12 +371,14 @@ private fun LanguagePickerDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun SettingsStatusBanner(message: String, onDismiss: () -> Unit) {
+private fun SettingsStatusBanner(message: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         shape = MaterialTheme.shapes.small,
-        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        modifier = modifier.widthIn(max = 720.dp).fillMaxWidth().semantics {
+            liveRegion = LiveRegionMode.Polite
+        },
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),

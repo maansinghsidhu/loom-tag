@@ -11,7 +11,7 @@ appId: io.appfactory.loomtag
 - extendedWaitUntil:
     visible: "No garments saved yet"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/17_wardrobe_empty"
+- takeScreenshot: "17_wardrobe_empty"
 
 # Seed 4 starter garments
 - tapOn: "Load 4 Samples"
@@ -19,18 +19,17 @@ appId: io.appfactory.loomtag
     visible: "Merino Crewneck"
     timeout: 10000
 - assertVisible: "4 / 15 free cards"
-- takeScreenshot: "maestro-artifacts/buttons/18_wardrobe_seeded"
+- takeScreenshot: "18_wardrobe_seeded"
 
-# Filter by Wool / Hand cycle
-- scrollUntilVisible:
-    element: "Wool / Hand"
-    direction: RIGHT
-    centerElement: true
-- tapOn: "Wool / Hand"
-- assertVisible: "Merino Crewneck"
-- assertNotVisible: "Heavy Oxford Shirt"
-- takeScreenshot: "maestro-artifacts/buttons/19_wardrobe_filter_cycle"
-- tapOn: "Wool / Hand"
+# Filter by Darks Cold cycle (visible directly in chip LazyRow)
+- tapOn: "Darks Cold"
+- assertVisible: "Selvedge Indigo Jeans"
+- assertNotVisible: "Merino Crewneck"
+- takeScreenshot: "19_wardrobe_filter_cycle"
+- tapOn: "Darks Cold"
+- extendedWaitUntil:
+    visible: "Merino Crewneck"
+    timeout: 5000
 
 # Search for Oxford
 - tapOn: "Search garment or fiber"
@@ -40,7 +39,7 @@ appId: io.appfactory.loomtag
     visible: "Heavy Oxford Shirt"
     timeout: 5000
 - assertNotVisible: "Merino Crewneck"
-- takeScreenshot: "maestro-artifacts/buttons/20_wardrobe_search"
+- takeScreenshot: "20_wardrobe_search"
 - tapOn: "Search garment or fiber"
 - eraseText: 10
 - hideKeyboard
@@ -51,7 +50,7 @@ appId: io.appfactory.loomtag
     visible: "Import Backup"
     timeout: 5000
 - assertVisible: "Paste backup text"
-- takeScreenshot: "maestro-artifacts/buttons/21_wardrobe_import_dialog"
+- takeScreenshot: "21_wardrobe_import_dialog"
 - tapOn: "Cancel"
 
 # Delete Merino Crewneck and Undo
@@ -63,17 +62,17 @@ appId: io.appfactory.loomtag
 - extendedWaitUntil:
     visible: "Remove Garment\\?"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/22_wardrobe_delete_dialog"
+- takeScreenshot: "22_wardrobe_delete_dialog"
 - tapOn: "Remove"
 - extendedWaitUntil:
     visible: "Undo"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/23_wardrobe_deleted_undo"
+- takeScreenshot: "23_wardrobe_deleted_undo"
 - tapOn: "Undo"
 - extendedWaitUntil:
     visible: "Merino Crewneck"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/24_wardrobe_restored"
+- takeScreenshot: "24_wardrobe_restored"
 
 # Switch to Load Checker tab (Free tier gate)
 - scrollUntilVisible:
@@ -84,4 +83,4 @@ appId: io.appfactory.loomtag
 - extendedWaitUntil:
     visible: "Smart Laundry Load Checker · Pro"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/25_wardrobe_load_free_gate"
+- takeScreenshot: "25_wardrobe_load_free_gate"

@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.loomtag.R
@@ -87,7 +88,7 @@ fun TumblerCorrectionSheet(
             )
             LazyRow(
                 state = listState,
-                modifier = Modifier.testTag("tumbler_row"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("tumbler_row"),
                 contentPadding = PaddingValues(vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {

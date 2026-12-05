@@ -11,14 +11,14 @@ appId: io.appfactory.loomtag
     visible: "Tag clarity: .*"
     timeout: 10000
 - assertVisible: "LoomTag Lab"
-- takeScreenshot: "maestro-artifacts/buttons/01_scan_launch"
+- takeScreenshot: "01_scan_launch"
 
 # Toggle High-Contrast CLAHE off and back on
 - tapOn: "High-contrast boost on"
 - extendedWaitUntil:
     visible: "High-contrast boost off"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/02_scan_clahe_off"
+- takeScreenshot: "02_scan_clahe_off"
 - tapOn: "High-contrast boost off"
 - extendedWaitUntil:
     visible: "High-contrast boost on"
@@ -30,43 +30,61 @@ appId: io.appfactory.loomtag
     visible: "Machine wash 30 °C · gentle"
     timeout: 10000
 - assertVisible: "Machine wash 30 °C · gentle"
-- takeScreenshot: "maestro-artifacts/buttons/03_scan_preset_denim"
+- takeScreenshot: "03_scan_preset_denim"
 
 # Open Tag Text dialog and decode text care label
 - tapOn: "Tag Text"
 - extendedWaitUntil:
     visible: "Decode Care Tag Text"
     timeout: 5000
-- takeScreenshot: "maestro-artifacts/buttons/04_scan_paste_dialog"
+- takeScreenshot: "04_scan_paste_dialog"
 - tapOn: "Decode"
 - extendedWaitUntil:
     visible: "Care Text Decoder.*"
     timeout: 10000
 - assertVisible: "Care Text Decoder.*"
-- takeScreenshot: "maestro-artifacts/buttons/05_scan_text_decoded"
+- takeScreenshot: "05_scan_text_decoded"
 
 # Open Tumbler Correction Sheet for WASH, pick Do not wash, and Lock Symbol
 - scrollUntilVisible:
-    element: ".*WASH.*"
+    element:
+      text: "WASH"
     direction: DOWN
     centerElement: true
-- tapOn: ".*WASH.*"
+- tapOn:
+    text: "WASH"
 - extendedWaitUntil:
     visible: "Adjust Wash Symbol"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/06_scan_tumbler_sheet"
+- takeScreenshot: "06_scan_tumbler_sheet"
 
-- scrollUntilVisible:
-    element: "Do not wash"
-    direction: RIGHT
-    centerElement: true
+- swipe:
+    from:
+      id: "tumbler_row"
+    direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Do not wash"
+    commands:
+      - swipe:
+          from:
+            id: "tumbler_row"
+          direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Do not wash"
+    commands:
+      - swipe:
+          from:
+            id: "tumbler_row"
+          direction: LEFT
 - tapOn: "Do not wash"
 - tapOn: "Lock Symbol"
 - extendedWaitUntil:
     notVisible: "Adjust Wash Symbol"
     timeout: 10000
 - assertVisible: "Caution: Do not wash"
-- takeScreenshot: "maestro-artifacts/buttons/07_scan_symbol_locked"
+- takeScreenshot: "07_scan_symbol_locked"
 
 # Open Save Care Card dialog, fill details, pin to widget, and save
 - scrollUntilVisible:
@@ -82,10 +100,10 @@ appId: io.appfactory.loomtag
 - hideKeyboard
 - tapOn: "Darks Cold"
 - tapOn: "Pin delicate alert to Widget"
-- takeScreenshot: "maestro-artifacts/buttons/08_scan_save_dialog"
+- takeScreenshot: "08_scan_save_dialog"
 - tapOn: "Save Card"
 - extendedWaitUntil:
     visible: "Save Care Card to Wardrobe \\(1\\)"
     timeout: 10000
 - assertVisible: "Save Care Card to Wardrobe \\(1\\)"
-- takeScreenshot: "maestro-artifacts/buttons/09_scan_saved_to_wardrobe"
+- takeScreenshot: "09_scan_saved_to_wardrobe"

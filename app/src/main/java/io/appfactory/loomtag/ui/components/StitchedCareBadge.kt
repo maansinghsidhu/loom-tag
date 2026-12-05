@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareSeverity
@@ -116,7 +117,7 @@ fun StitchedCareBadge(
                         ),
                     )
                 }
-                .padding(12.dp),
+                .padding(10.dp),
         ) {
             BadgeTileContent(
                 category = category,
@@ -151,7 +152,8 @@ private data class BadgePalette(
 @Composable
 private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source: SlotSource?, palette: BadgePalette) {
     val isLargeFont = LocalDensity.current.fontScale >= 1.3f
-    val maxTextLines = if (isLargeFont) 4 else 2
+    val maxTitleLines = if (isLargeFont) 4 else 3
+    val maxBodyLines = if (isLargeFont) 5 else 3
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -162,7 +164,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
                 text = stringResource(category.labelRes).uppercase(),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.categoryText,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
@@ -177,19 +179,19 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             CareSymbolGlyph(
                 symbol = symbol,
-                size = 40.dp,
+                size = 34.dp,
                 tint = if (symbol != null) palette.accent else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = symbol?.localizedTitle() ?: stringResource(R.string.badge_tap_to_assign),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp, lineHeight = 17.sp),
                     color = palette.titleText,
-                    maxLines = maxTextLines,
+                    maxLines = maxTitleLines,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (symbol != null) {
@@ -197,7 +199,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
                         text = symbol.localizedDescription(),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.bodyText,
-                        maxLines = maxTextLines,
+                        maxLines = maxBodyLines,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

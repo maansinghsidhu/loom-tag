@@ -26,10 +26,18 @@ if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
+  find . "$HOME/.maestro" -type f -name '[0-9][0-9]_*.png' -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 else
   echo "No .maestro/*.yaml flows found; capturing launch screenshot only."
   adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
   sleep 4
+fi
+
+BUTTON_COUNT=$(find maestro-artifacts/buttons -maxdepth 1 -name '*.png' | wc -l)
+echo "Collected $BUTTON_COUNT button screenshots in maestro-artifacts/buttons/"
+if [ "$BUTTON_COUNT" -eq 0 ]; then
+  echo "ERROR: No button screenshots were collected!"
+  MAESTRO_EXIT=1
 fi
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
@@ -69,18 +77,16 @@ done
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
 
 echo "=== Generating Contact Sheets ==="
-python3 - <<'PY' || true
+if ! python3 -c "import PIL" 2>/dev/null; then
+  (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil) \
+    || python3 -m pip install --break-system-packages --quiet pillow
+fi
+
+python3 - <<'PY'
 import glob
 import math
 import os
-import subprocess
-import sys
-
-try:
-    from PIL import Image, ImageDraw
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
-    from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw
 
 def make_contact_sheet(pattern: str, out_path: str, cols: int = 4) -> None:
     paths = sorted(glob.glob(pattern))
