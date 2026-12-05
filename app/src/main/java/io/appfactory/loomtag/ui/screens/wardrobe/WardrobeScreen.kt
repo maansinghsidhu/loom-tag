@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Checkroom
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Search
@@ -411,6 +412,16 @@ private fun ClosetFilterControls(
             value = state.searchQuery,
             onValueChange = onSearch,
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            trailingIcon =
+            if (state.searchQuery.isNotEmpty()) {
+                {
+                    IconButton(onClick = { onSearch("") }) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_clear))
+                    }
+                }
+            } else {
+                null
+            },
             label = { Text(stringResource(R.string.wardrobe_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),

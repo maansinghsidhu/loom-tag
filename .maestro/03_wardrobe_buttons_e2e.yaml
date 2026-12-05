@@ -45,9 +45,10 @@ appId: io.appfactory.loomtag
     timeout: 5000
 - assertNotVisible: "Merino Crewneck"
 - takeScreenshot: "20_wardrobe_search"
-- tapOn: "Search garment or fiber"
-- eraseText: 10
-- hideKeyboard
+- tapOn: "Clear"
+- extendedWaitUntil:
+    visible: "Merino Crewneck"
+    timeout: 5000
 
 # Open Import Backup dialog and dismiss
 - tapOn: "Import Backup"

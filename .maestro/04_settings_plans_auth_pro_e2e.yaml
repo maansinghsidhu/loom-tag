@@ -120,8 +120,13 @@ appId: io.appfactory.loomtag
 - tapOn: "Lifetime"
 - tapOn: "Unlock LoomTag Pro.*"
 - extendedWaitUntil:
-    visible: "LoomTag Pro Active"
+    visible: "Switch Preview to Lifetime"
     timeout: 10000
+- scrollUntilVisible:
+    element: "LoomTag Pro Active"
+    direction: UP
+    centerElement: true
+- assertVisible: "LoomTag Pro Active"
 - takeScreenshot: "36_plans_pro_unlocked"
 - tapOn: "Back"
 - extendedWaitUntil:
@@ -135,6 +140,10 @@ appId: io.appfactory.loomtag
     timeout: 10000
 - scrollUntilVisible:
     element: "Fiber Blend & Tag Warnings \\(Pro\\)"
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
+    element: "100% Wool"
     direction: DOWN
     centerElement: true
 - assertVisible: "100% Wool"
@@ -151,9 +160,11 @@ appId: io.appfactory.loomtag
 - tapOn: "Vintage / fragile"
 - tapOn: "\\+ Grease & oil"
 - tapOn: "Run Offline Chemistry Plan"
-- extendedWaitUntil:
-    visible: "Grease & oil → Red wine on Cotton & denim"
-    timeout: 5000
+- scrollUntilVisible:
+    element: "Grease & oil → Red wine on Cotton & denim"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Grease & oil → Red wine on Cotton & denim"
 - takeScreenshot: "38_stain_pro_complex_advisor"
 
 - tapOn: "Wardrobe"
@@ -165,9 +176,10 @@ appId: io.appfactory.loomtag
       visible: "Load 4 Samples"
     commands:
       - tapOn: "Load 4 Samples"
-- extendedWaitUntil:
-    visible: "Seasonal Storage Checklist.*"
-    timeout: 10000
+- scrollUntilVisible:
+    element: "Seasonal Storage Checklist.*"
+    direction: DOWN
+    centerElement: true
 - tapOn: "Seasonal Storage Checklist.*"
 - takeScreenshot: "39_wardrobe_pro_seasonal"
 
