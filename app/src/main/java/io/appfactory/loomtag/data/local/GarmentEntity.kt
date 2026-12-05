@@ -48,7 +48,7 @@ data class GarmentEntity(
         val parsed =
             if (trimmed.startsWith("[")) {
                 runCatching { JSONArray(trimmed) }.getOrNull()?.let { arr ->
-                    buildSet {
+                    buildSet<String> {
                         for (i in 0 until arr.length()) {
                             arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let(::add)
                         }
