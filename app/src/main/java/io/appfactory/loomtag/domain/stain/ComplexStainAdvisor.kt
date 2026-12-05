@@ -270,11 +270,7 @@ private fun addTrimAndProfessionalWarnings(
 private fun hasAcetateRisk(query: ComplexStainQuery): Boolean =
     TrimFlag.ACETATE_LINING in query.trims || query.secondaryFiber == Fiber.ACETATE
 
-private fun buildHeadline(
-    orderedStains: List<StainType>,
-    primaryFabric: FabricType,
-    secondaryFiber: Fiber?,
-): String {
+private fun buildHeadline(orderedStains: List<StainType>, primaryFabric: FabricType, secondaryFiber: Fiber?): String {
     val stainTitle = orderedStains.joinToString(" -> ") { it.label }
     val blendSuffix = secondaryFiber?.let { " + ${it.label}" } ?: ""
     return "$stainTitle on ${primaryFabric.label}$blendSuffix"
