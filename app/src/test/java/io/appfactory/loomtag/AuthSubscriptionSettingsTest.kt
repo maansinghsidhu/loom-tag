@@ -336,6 +336,20 @@ private class FakeAccountAuthRepository(initialAccount: AccountState, private va
         password: String,
     ): Result<AccountState.SignedIn> = Result.failure(UnsupportedOperationException())
 
+    override suspend fun saveLocalProfile(displayName: String): Result<AccountState.SignedIn> {
+        val local =
+            AccountState.SignedIn(
+                uid = "local-profile",
+                displayName = displayName.trim().ifEmpty { "Local Profile" },
+                email = "Stored on this device only",
+                provider = "Offline Profile",
+                isPreviewSession = true,
+                authMethod = AuthMethod.LOCAL,
+            )
+        _accountState.value = local
+        return Result.success(local)
+    }
+
     override suspend fun sendPasswordReset(email: String): Result<Unit> = Result.success(Unit)
 
     override suspend fun reauthenticateWithGoogle(activity: Activity?): Result<Unit> = Result.success(Unit)

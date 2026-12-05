@@ -26,6 +26,9 @@ class PlatformAccountAuthRepository : AccountAuthRepository {
         password: String,
     ): Result<AccountState.SignedIn> = activateLocalProfile(displayName.ifBlank { email })
 
+    override suspend fun saveLocalProfile(displayName: String): Result<AccountState.SignedIn> =
+        activateLocalProfile(displayName)
+
     override suspend fun sendPasswordReset(email: String): Result<Unit> =
         Result.failure(UnsupportedOperationException("Password reset is not applicable offline."))
 

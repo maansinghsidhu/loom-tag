@@ -52,6 +52,8 @@ interface AccountAuthRepository {
         password: String,
     ): Result<AccountState.SignedIn>
 
+    suspend fun saveLocalProfile(displayName: String): Result<AccountState.SignedIn>
+
     suspend fun sendPasswordReset(email: String): Result<Unit>
 
     suspend fun reauthenticateWithGoogle(activity: Activity? = null): Result<Unit>

@@ -117,12 +117,7 @@ class AuthViewModel(
             it.copy(isSubmitting = true, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
         }
         viewModelScope.launch {
-            val result =
-                container.accountAuthRepository.createAccountWithEmail(
-                    displayName = current.displayName,
-                    email = "",
-                    password = "",
-                )
+            val result = container.accountAuthRepository.saveLocalProfile(current.displayName)
             result.fold(
                 onSuccess = {
                     localState.update { it.copy(isSubmitting = false, authCompleted = true) }

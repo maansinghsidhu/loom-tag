@@ -35,7 +35,7 @@ object ImageBitmapUtils {
             raw = BitmapFactory.decodeFile(tempFile.absolutePath, options) ?: return@withContext null
             val orientation = readExifOrientation(tempFile)
             val upright = applyExifOrientation(raw, orientation)
-            if (upright !== raw) raw = null
+            raw = null
             upright
         } catch (e: IOException) {
             Log.w(TAG, "Failed to decode bitmap from URI", e)

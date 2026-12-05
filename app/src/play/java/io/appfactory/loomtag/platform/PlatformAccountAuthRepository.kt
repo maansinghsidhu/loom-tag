@@ -199,6 +199,17 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Could not create account.")))
     }
 
+    override suspend fun saveLocalProfile(displayName: String): Result<AccountState.SignedIn> {
+        val cleanName = displayName.trim().take(MAX_DISPLAY_NAME_LEN).ifEmpty { "Local Profile" }
+        return enterPreviewSession(
+            uid = "local-profile",
+            displayName = cleanName,
+            email = "Stored on this device only",
+            provider = "Offline Profile",
+            method = AuthMethod.LOCAL,
+        )
+    }
+
     override suspend fun sendPasswordReset(email: String): Result<Unit> {
         val cleanEmail = email.trim()
         return when {
