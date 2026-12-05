@@ -141,28 +141,38 @@ object ComplexStainAdvisor {
         val prep = mutableListOf<Pair<String, LocalizedText>>()
         if (TrimFlag.VINTAGE in trims) {
             prep +=
-                "Patch test inside an inconspicuous seam with cold water before applying any cleaner." to
-                    LocalizedText(R.string.complex_prep_vintage)
+                Pair(
+                    "Patch test inside an inconspicuous seam with cold water before applying any cleaner.",
+                    LocalizedText(R.string.complex_prep_vintage),
+                )
         }
         if (TrimFlag.BEADED_SEQUINED in trims) {
             prep +=
-                "Support fabric on a white towel and blot around beads/sequins — do not soak or twist." to
-                    LocalizedText(R.string.complex_prep_beaded)
+                Pair(
+                    "Support fabric on a white towel and blot around beads/sequins — do not soak or twist.",
+                    LocalizedText(R.string.complex_prep_beaded),
+                )
         }
         if (TrimFlag.RAW_INDIGO in trims) {
             prep +=
-                "Dab gently without scrubbing so indigo dye does not leave a pale halo." to
-                    LocalizedText(R.string.complex_prep_indigo)
+                Pair(
+                    "Dab gently without scrubbing so indigo dye does not leave a pale halo.",
+                    LocalizedText(R.string.complex_prep_indigo),
+                )
         }
         if (TrimFlag.METALLIC_TRIM in trims) {
             prep +=
-                "Shield metallic threads or hardware with a dry cloth; keep acids and oxidisers off metal." to
-                    LocalizedText(R.string.complex_prep_metallic)
+                Pair(
+                    "Shield metallic threads or hardware with a dry cloth; keep acids and oxidisers off metal.",
+                    LocalizedText(R.string.complex_prep_metallic),
+                )
         }
         if (effectiveFabric.isProtein && TrimFlag.ACETATE_LINING in trims) {
             prep +=
-                "Keep treatment strictly localized — do not immerse mixed protein/acetate layers." to
-                    LocalizedText(R.string.complex_prep_protein_acetate)
+                Pair(
+                    "Keep treatment strictly localized — do not immerse mixed protein/acetate layers.",
+                    LocalizedText(R.string.complex_prep_protein_acetate),
+                )
         }
         return prep
     }
@@ -184,24 +194,30 @@ object ComplexStainAdvisor {
         }
         if (forbidAlcohol) {
             warnings +=
-                "ACETATE ALERT: Never apply rubbing alcohol, acetone, or nail polish remover — it melts acetate." to
-                    LocalizedText(R.string.complex_warn_acetate)
+                Pair(
+                    "ACETATE ALERT: Never apply rubbing alcohol, acetone, or nail polish remover — it melts acetate.",
+                    LocalizedText(R.string.complex_warn_acetate),
+                )
         }
         if (query.secondaryFiber?.isProtein == true && !query.primaryFabric.isProtein) {
             warnings +=
-                "Protein blend (${query.secondaryFiber.label}): avoid enzyme detergents, chlorine, and hot water." to
+                Pair(
+                    "Protein blend (${query.secondaryFiber.label}): avoid enzyme detergents, chlorine, and hot water.",
                     LocalizedText(
                         R.string.complex_warn_protein_blend,
                         listOf(LocalizedText(query.secondaryFiber.labelRes)),
-                    )
+                    ),
+                )
         }
         if (query.secondaryFiber?.shrinkRisk == true) {
             warnings +=
-                "Shrink-sensitive blend (${query.secondaryFiber.label}): keep water <= 30 °C and air dry flat." to
+                Pair(
+                    "Shrink-sensitive blend (${query.secondaryFiber.label}): keep water <= 30 °C and air dry flat.",
                     LocalizedText(
                         R.string.complex_warn_shrink_blend,
                         listOf(LocalizedText(query.secondaryFiber.labelRes)),
-                    )
+                    ),
+                )
         }
         addTrimAndProfessionalWarnings(query, protocols, effectiveFabric, warnings)
         return warnings
@@ -216,28 +232,38 @@ private fun addTrimAndProfessionalWarnings(
 ) {
     if (TrimFlag.VINTAGE in query.trims) {
         warnings +=
-            "Vintage textile: avoid prolonged soaking; consider professional textile conservation." to
-                LocalizedText(R.string.complex_warn_vintage)
+            Pair(
+                "Vintage textile: avoid prolonged soaking; consider professional textile conservation.",
+                LocalizedText(R.string.complex_warn_vintage),
+            )
     }
     if (TrimFlag.METALLIC_TRIM in query.trims) {
         warnings +=
-            "Metallic trim: avoid vinegar, lemon, and hydrogen peroxide near metallic threads." to
-                LocalizedText(R.string.complex_warn_metallic)
+            Pair(
+                "Metallic trim: avoid vinegar, lemon, and hydrogen peroxide near metallic threads.",
+                LocalizedText(R.string.complex_warn_metallic),
+            )
     }
     if (TrimFlag.BEADED_SEQUINED in query.trims) {
         warnings +=
-            "Beads/sequins: avoid solvents and heat which dissolve adhesives or warp plastic sequins." to
-                LocalizedText(R.string.complex_warn_beaded)
+            Pair(
+                "Beads/sequins: avoid solvents and heat which dissolve adhesives or warp plastic sequins.",
+                LocalizedText(R.string.complex_warn_beaded),
+            )
     }
     if (TrimFlag.RAW_INDIGO in query.trims) {
         warnings +=
-            "Raw indigo: expect dye bleed; do not spot-bleach or scrub vigorously." to
-                LocalizedText(R.string.complex_warn_indigo)
+            Pair(
+                "Raw indigo: expect dye bleed; do not spot-bleach or scrub vigorously.",
+                LocalizedText(R.string.complex_warn_indigo),
+            )
     }
     if (protocols.any { it.seeProfessional } || (effectiveFabric == FabricType.SILK && query.trims.isNotEmpty())) {
         warnings +=
-            "High delicate risk — consult a dry cleaner before wet-treating stubborn dye or oil." to
-                LocalizedText(R.string.complex_warn_high_delicate)
+            Pair(
+                "High delicate risk — consult a dry cleaner before wet-treating stubborn dye or oil.",
+                LocalizedText(R.string.complex_warn_high_delicate),
+            )
     }
 }
 
