@@ -160,6 +160,7 @@ class ScanViewModel(
             } else {
                 it.copy(
                     useDemoBench = false,
+                    isCameraUnavailable = false,
                     isStaticPreview = false,
                     isFrozen = false,
                     previewBitmap = null,

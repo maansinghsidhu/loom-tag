@@ -1,0 +1,82 @@
+appId: io.appfactory.loomtag
+---
+# Flow 2: Stain SOS & Symbol Glossary — Stain/Fabric Chips, Notification Timer, Search & Category Filter
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 15000
+- tapOn: "Stain SOS"
+- extendedWaitUntil:
+    visible: "Stain & Symbol Lab"
+    timeout: 10000
+- assertVisible: "Red wine on Cotton & denim"
+- takeScreenshot: "maestro-artifacts/buttons/10_stain_initial"
+
+# Select Blood stain + Wool & cashmere fabric -> verify protein/delicate substitution
+- tapOn: ".*Blood"
+- scrollUntilVisible:
+    element: "Wool & cashmere"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Wool & cashmere"
+- extendedWaitUntil:
+    visible: "Blood on Wool & cashmere"
+    timeout: 10000
+- assertVisible: "Blot, never rub"
+- takeScreenshot: "maestro-artifacts/buttons/11_stain_blood_wool"
+
+# Pin Step Alert (notification timer) & verify Active state, then stop with Done
+- scrollUntilVisible:
+    element: "Pin Step Alert"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Pin Step Alert"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Active in Notification"
+    timeout: 10000
+- assertVisible: "Done"
+- takeScreenshot: "maestro-artifacts/buttons/12_stain_timer_active"
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Active in Notification"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/13_stain_timer_stopped"
+
+# Switch to Symbol Glossary, filter by Iron category, then search "silk"
+- scrollUntilVisible:
+    element: "Symbol Glossary"
+    direction: UP
+    centerElement: true
+- tapOn: "Symbol Glossary"
+- extendedWaitUntil:
+    visible: "Search symbols, °C, or fabrics"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/14_glossary_initial"
+
+- scrollUntilVisible:
+    element: "Iron"
+    direction: RIGHT
+    centerElement: true
+- tapOn: "Iron"
+- extendedWaitUntil:
+    visible: "Iron, high heat \\(200 °C\\)"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/15_glossary_filter_iron"
+- tapOn: "Iron"
+
+- tapOn: "Search symbols, °C, or fabrics"
+- inputText: "silk"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Silk · Max.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Silk · Max.*"
+- takeScreenshot: "maestro-artifacts/buttons/16_glossary_search_silk"

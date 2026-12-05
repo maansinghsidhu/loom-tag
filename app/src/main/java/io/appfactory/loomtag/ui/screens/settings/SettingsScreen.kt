@@ -70,6 +70,7 @@ import io.appfactory.loomtag.BuildConfig
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.platform.AccountState
 import io.appfactory.loomtag.platform.AppLocaleManager
+import io.appfactory.loomtag.platform.AuthMethod
 import io.appfactory.loomtag.platform.DistributionInfo
 import io.appfactory.loomtag.ui.components.WovenTwillHeader
 import io.appfactory.loomtag.ui.components.initialsFor
@@ -483,6 +484,24 @@ private fun SignedInAccountContent(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val displayName =
+            if (account.authMethod == AuthMethod.LOCAL && account.displayName == "Local Profile") {
+                stringResource(R.string.auth_method_local)
+            } else {
+                account.displayName
+            }
+        val emailSubtitle =
+            if (account.authMethod == AuthMethod.LOCAL) {
+                stringResource(R.string.auth_local_email_note)
+            } else {
+                account.email
+            }
+        val providerLabel =
+            if (account.authMethod == AuthMethod.LOCAL) {
+                stringResource(R.string.auth_method_local)
+            } else {
+                account.provider
+            }
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -490,14 +509,14 @@ private fun SignedInAccountContent(
             modifier = Modifier.size(44.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(initialsFor(account.displayName, account.email), style = MaterialTheme.typography.titleMedium)
+                Text(initialsFor(displayName, emailSubtitle), style = MaterialTheme.typography.titleMedium)
             }
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(account.displayName, style = MaterialTheme.typography.titleSmall)
-            Text(account.email, style = TabularBodyStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(displayName, style = MaterialTheme.typography.titleSmall)
+            Text(emailSubtitle, style = TabularBodyStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                text = stringResource(R.string.settings_signed_in_via, account.provider),
+                text = stringResource(R.string.settings_signed_in_via, providerLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
             )

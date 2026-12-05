@@ -147,12 +147,32 @@ class SettingsViewModel(
             is SettingsAction.ActivatePlan ->
                 viewModelScope.launch {
                     val message = container.entitlementRepository.activatePlanPreview(action.plan)
-                    internalState.update { it.copy(statusMessage = message, statusText = null) }
+                    val resId =
+                        if (container.entitlementRepository.isBillingLive) {
+                            R.string.plans_banner_activated_live
+                        } else {
+                            R.string.plans_banner_activated_preview
+                        }
+                    internalState.update {
+                        it.copy(
+                            statusMessage = message,
+                            statusText = LocalizedText(resId, listOf(LocalizedText(action.plan.titleRes))),
+                        )
+                    }
                 }
             SettingsAction.RestorePurchases ->
                 viewModelScope.launch {
                     val message = container.entitlementRepository.restorePurchases()
-                    internalState.update { it.copy(statusMessage = message, statusText = null) }
+                    val statusLoc =
+                        if (container.entitlementRepository.tier.value == AppTier.PRO) {
+                            LocalizedText(
+                                R.string.plans_banner_restored,
+                                listOf(LocalizedText(container.entitlementRepository.selectedPlan.value.titleRes)),
+                            )
+                        } else {
+                            LocalizedText(R.string.plans_banner_restore_empty)
+                        }
+                    internalState.update { it.copy(statusMessage = message, statusText = statusLoc) }
                 }
             SettingsAction.DismissReauthChallenge ->
                 internalState.update { it.copy(reauthChallenge = null, reauthError = null, isDeleting = false) }

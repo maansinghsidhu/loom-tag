@@ -1,0 +1,186 @@
+appId: io.appfactory.loomtag
+---
+# Flow 4: Settings, Local FOSS Auth, Legal, Cache, Plans Pro Unlock & All Pro Features End-to-End
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 15000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/26_settings_initial"
+
+# Local FOSS Profile: Open Auth, enter label, Save Label, then Log Out
+- tapOn: "Set Local Closet Label"
+- extendedWaitUntil:
+    visible: "100% Local FOSS Edition"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/27_auth_foss"
+- tapOn: "Local Closet Label \\(Optional\\)"
+- inputText: "Studio Closet"
+- hideKeyboard
+- tapOn: "Save Label"
+- extendedWaitUntil:
+    visible: "Studio Closet"
+    timeout: 10000
+- assertVisible: "Stored on this device only"
+- takeScreenshot: "maestro-artifacts/buttons/28_settings_local_profile_saved"
+
+- tapOn: "Log Out"
+- extendedWaitUntil:
+    visible: "Log Out\\?"
+    timeout: 5000
+- tapOn:
+    id: "dialog_confirm_logout"
+- extendedWaitUntil:
+    visible: "Set Local Closet Label"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/29_settings_logged_out"
+
+# Theme chips & Fahrenheit preference toggle
+- scrollUntilVisible:
+    element: "Indigo Denim"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Indigo Denim"
+- takeScreenshot: "maestro-artifacts/buttons/30_settings_dark_theme"
+- tapOn: "Unbleached Linen"
+- scrollUntilVisible:
+    element: "Show Temperatures in Fahrenheit \\(°F\\)"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Show Temperatures in Fahrenheit \\(°F\\)"
+- takeScreenshot: "maestro-artifacts/buttons/31_settings_prefs_toggled"
+
+# Language Picker dialog
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Language"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/32_settings_language_dialog"
+- tapOn: "Cancel"
+
+# Privacy Policy sheet
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: ".*100% Offline FOSS Guarantee.*"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/33_settings_privacy_sheet"
+- tapOn: "Close"
+
+# Clear Cache dialog
+- scrollUntilVisible:
+    element: "Clear Cache"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Clear Cache"
+- extendedWaitUntil:
+    visible: "Clear Export Cache\\?"
+    timeout: 5000
+- tapOn:
+    id: "dialog_confirm_clear_cache"
+- extendedWaitUntil:
+    visible: "Cache is already clean.*"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/34_settings_cache_cleared"
+
+# Open Plans & Pro Features, select Lifetime, Unlock Pro
+- scrollUntilVisible:
+    element: "Manage Plan & Compare Features"
+    direction: UP
+    centerElement: true
+- tapOn: "Manage Plan & Compare Features"
+- extendedWaitUntil:
+    visible: "Plans & Pro Features"
+    timeout: 10000
+- assertVisible: "Free vs Pro Comparison"
+- takeScreenshot: "maestro-artifacts/buttons/35_plans_comparison"
+
+- scrollUntilVisible:
+    element: "Lifetime"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Lifetime"
+- tapOn: "Unlock LoomTag Pro.*"
+- extendedWaitUntil:
+    visible: "LoomTag Pro Active"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/36_plans_pro_unlocked"
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+
+# Verify Pro features unlocked on Scan, Stain SOS, and Wardrobe
+- tapOn: "Scan"
+- extendedWaitUntil:
+    visible: "LoomTag Lab"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Fiber Blend & Tag Warnings \\(Pro\\)"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "100% Wool"
+- takeScreenshot: "maestro-artifacts/buttons/37_scan_pro_fibers"
+
+- tapOn: "Stain SOS"
+- extendedWaitUntil:
+    visible: "Stain & Symbol Lab"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Run Offline Chemistry Plan"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Vintage / fragile"
+- tapOn: "\\+ Grease & oil"
+- tapOn: "Run Offline Chemistry Plan"
+- extendedWaitUntil:
+    visible: "Grease & oil → Red wine on Cotton & denim"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/38_stain_pro_complex_advisor"
+
+- tapOn: "Wardrobe"
+- extendedWaitUntil:
+    visible: "Digital Wardrobe"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Load 4 Samples"
+    commands:
+      - tapOn: "Load 4 Samples"
+- extendedWaitUntil:
+    visible: "Seasonal Storage Checklist.*"
+    timeout: 10000
+- tapOn: "Seasonal Storage Checklist.*"
+- takeScreenshot: "maestro-artifacts/buttons/39_wardrobe_pro_seasonal"
+
+- scrollUntilVisible:
+    element: "Load Checker"
+    direction: UP
+    centerElement: true
+- tapOn: "Load Checker"
+- extendedWaitUntil:
+    visible: "Select All"
+    timeout: 10000
+- tapOn: "Select All"
+- extendedWaitUntil:
+    visible: "Pin Load Summary to Widget"
+    timeout: 10000
+- assertVisible: ".*conflict.*found.*"
+- takeScreenshot: "maestro-artifacts/buttons/40_wardrobe_pro_load_report"
+- tapOn: "Pin Load Summary to Widget"
+- extendedWaitUntil:
+    visible: "Pinned load plan to Home Widget."
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/41_wardrobe_pro_load_pinned"
