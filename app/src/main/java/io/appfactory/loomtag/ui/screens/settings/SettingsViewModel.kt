@@ -10,7 +10,6 @@ import io.appfactory.loomtag.AppContainer
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.data.preferences.UserPreferences
 import io.appfactory.loomtag.data.repository.WardrobeRepository
-import io.appfactory.loomtag.domain.wardrobe.WardrobeExportFormatter
 import io.appfactory.loomtag.platform.AccountAuthRepository
 import io.appfactory.loomtag.platform.AccountState
 import io.appfactory.loomtag.platform.AppTier
@@ -372,8 +371,7 @@ private fun importWardrobeBackup(
 ) {
     scope.launch {
         val tier = container.entitlementRepository.tier.value
-        val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
-        val imported = container.wardrobeRepository.importJson(rawJson, tier)
+        val (parsedCount, imported) = container.wardrobeRepository.importJsonDetailed(rawJson, tier)
         val (msg, text) =
             when {
                 imported > 0 && imported < parsedCount ->

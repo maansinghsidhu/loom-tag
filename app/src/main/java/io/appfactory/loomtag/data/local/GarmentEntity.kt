@@ -7,6 +7,7 @@ import io.appfactory.loomtag.domain.care.Fiber
 import io.appfactory.loomtag.domain.care.FiberShare
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
+import org.json.JSONArray
 
 @Entity(tableName = "garments")
 data class GarmentEntity(
@@ -28,7 +29,7 @@ data class GarmentEntity(
         val symbols = CareTag.decodeSymbols(symbolsEncoded)
         val fibers = decodeFibers(fibersEncoded)
         val warnings = warningsEncoded.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
-        val seasonalIds = seasonalCheckedEncoded.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        val seasonalIds = decodeSeasonalIds(seasonalCheckedEncoded)
         return GarmentCard(
             id = id,
             name = name,
@@ -40,6 +41,22 @@ data class GarmentEntity(
             seasonalCheckedIds = seasonalIds,
             updatedAtEpochMs = updatedAtEpochMs,
         )
+    }
+
+    private fun decodeSeasonalIds(raw: String): Set<String> {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return emptySet()
+        if (trimmed.startsWith("[")) {
+            val arr = runCatching { JSONArray(trimmed) }.getOrNull()
+            if (arr != null) {
+                return buildSet {
+                    for (i in 0 until arr.length()) {
+                        arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let(::add)
+                    }
+                }
+            }
+        }
+        return trimmed.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
     }
 
     private fun decodeFibers(raw: String): List<FiberShare> {
@@ -67,7 +84,7 @@ data class GarmentEntity(
                 .filter { it.isNotEmpty() }
                 .joinToString("\n"),
             isPinnedDelicate = card.isPinnedDelicate,
-            seasonalCheckedEncoded = card.seasonalCheckedIds.sorted().joinToString(","),
+            seasonalCheckedEncoded = JSONArray(card.seasonalCheckedIds.sorted()).toString(),
             updatedAtEpochMs = card.updatedAtEpochMs,
         )
     }

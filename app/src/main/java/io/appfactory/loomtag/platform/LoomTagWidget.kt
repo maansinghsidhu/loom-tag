@@ -33,6 +33,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.loomtag.AppContainer
+import java.io.IOException
 import io.appfactory.loomtag.MainActivity
 import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.stain.StainType
@@ -253,12 +254,16 @@ object LoomTagWidgetUpdater {
     suspend fun refreshAll(context: Context) {
         try {
             LoomTagWidget().updateAll(context)
+        } catch (e: IOException) {
+            Log.w(TAG, "Widget update skipped (io)", e)
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Widget update skipped (state)", e)
         } catch (e: IllegalArgumentException) {
             Log.w(TAG, "Widget update skipped (args)", e)
         } catch (e: SecurityException) {
             Log.w(TAG, "Widget update skipped (permission)", e)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Widget update skipped (runtime)", e)
         }
     }
 }

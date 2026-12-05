@@ -14,7 +14,6 @@ import io.appfactory.loomtag.domain.care.LoadCompatibilityEngine
 import io.appfactory.loomtag.domain.care.LoadCompatibilityReport
 import io.appfactory.loomtag.domain.care.LoadGarmentInput
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
-import io.appfactory.loomtag.domain.wardrobe.WardrobeExportFormatter
 import io.appfactory.loomtag.domain.wardrobe.WashCycleTag
 import io.appfactory.loomtag.platform.AppTier
 import io.appfactory.loomtag.platform.LoomTagWidgetUpdater
@@ -248,8 +247,7 @@ class WardrobeViewModel(
     fun importJsonBackup(rawJson: String) {
         viewModelScope.launch {
             val tier = container.entitlementRepository.tier.value
-            val parsedCount = WardrobeExportFormatter.fromJson(rawJson).size
-            val imported = container.wardrobeRepository.importJson(rawJson, tier)
+            val (parsedCount, imported) = container.wardrobeRepository.importJsonDetailed(rawJson, tier)
             val (msg, text) =
                 when {
                     imported > 0 && imported < parsedCount ->

@@ -11,6 +11,7 @@ import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseException
 import com.google.firebase.auth.AuthCredential
@@ -72,7 +73,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
 
     init {
         if (isFirebaseConfigured) {
-            tenantAuth().currentUser?.let { user ->
+            runCatching { tenantAuth().currentUser }.getOrNull()?.let { user ->
                 _accountState.value = user.toSignedInState()
                 user.metadata?.lastSignInTimestamp?.takeIf { it > 0L }?.let { lastAuthEpochMs.set(it) }
             }
@@ -115,9 +116,15 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
     } catch (e: GetCredentialException) {
         Log.w(TAG, "Credential Manager sign-in failed", e)
         Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Google Sign-In failed.")))
+    } catch (e: GoogleIdTokenParsingException) {
+        Log.w(TAG, "Google ID token parsing failed", e)
+        Result.failure(IllegalStateException("Google Sign-In returned an invalid credential token."))
     } catch (e: FirebaseException) {
         Log.w(TAG, "Firebase Google sign-in failed", e)
         Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Google Sign-In failed.")))
+    } catch (e: IllegalStateException) {
+        Log.w(TAG, "Google sign-in returned no user", e)
+        Result.failure(IllegalStateException("Google Sign-In could not complete."))
     }
 
     override suspend fun signInWithEmail(email: String, password: String): Result<AccountState.SignedIn> {
@@ -226,6 +233,8 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
                     reauthenticateUser(user, GoogleAuthProvider.getCredential(googleCred.idToken, null))
                 } catch (e: GetCredentialException) {
                     Result.failure(IllegalStateException(FirebaseErrorMapper.authMessage(e, "Verification cancelled.")))
+                } catch (_: GoogleIdTokenParsingException) {
+                    Result.failure(IllegalStateException("Google verification returned an invalid token."))
                 }
         }
     }

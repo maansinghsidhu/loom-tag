@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.loomtag.data.local.GarmentEntity
 import io.appfactory.loomtag.domain.care.CareCategory
 import io.appfactory.loomtag.domain.care.CareTag
 import io.appfactory.loomtag.domain.wardrobe.GarmentCard
@@ -137,6 +138,41 @@ class AuthViewModelValidationTest {
         } finally {
             collectorScope.cancel()
         }
+    }
+
+    @Test
+    fun authViewModel_saveOfflineProfile_succeedsWithoutEmailOrPasswordAndGarmentEntityPreservesCommas() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val viewModel = AuthViewModel(AppContainer(context))
+        val collectorScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        collectorScope.launch { viewModel.uiState.collect {} }
+
+        try {
+            viewModel.updateDisplayName("Winter Closet")
+            viewModel.saveOfflineProfile()
+            val completed = awaitUiState(viewModel.uiState) { it.authCompleted }
+            assertTrue(completed.authCompleted)
+            assertNull(completed.errorMessage)
+            val signedIn = completed.accountState as AccountState.SignedIn
+            assertEquals("Winter Closet", signedIn.displayName)
+            assertEquals(AuthMethod.LOCAL, signedIn.authMethod)
+        } finally {
+            collectorScope.cancel()
+        }
+
+        val card =
+            GarmentCard(
+                id = 1L,
+                name = "Wool Coat",
+                brandOrNote = "",
+                categoryLabel = "Outerwear",
+                cycleTag = WashCycleTag.WOOL,
+                tag = CareTag(),
+                seasonalCheckedIds = setOf("air_out,cedar", "moth_check"),
+                updatedAtEpochMs = 1_000L,
+            )
+        val roundTripped = GarmentEntity.fromDomain(card).toDomain()
+        assertEquals(setOf("air_out,cedar", "moth_check"), roundTripped.seasonalCheckedIds)
     }
 }
 

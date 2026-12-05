@@ -9,7 +9,10 @@ import io.appfactory.loomtag.platform.AppTier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 
 sealed interface SaveGarmentResult {
     data class Saved(val id: Long) : SaveGarmentResult
@@ -18,17 +21,19 @@ sealed interface SaveGarmentResult {
 }
 
 class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () -> Unit = {}) {
+    private val checklistMutex = Mutex()
     val garments: Flow<List<GarmentCard>> =
         dao.observeAll().map { entities -> entities.map { it.toDomain() } }
 
     suspend fun save(card: GarmentCard, tier: AppTier): SaveGarmentResult {
-        val isNew = card.id <= 0L
-        if (isNew && tier == AppTier.FREE && dao.countSync() >= FREE_LIMIT) {
-            return SaveGarmentResult.FreeLimitReached
-        }
         val timestamp = if (card.updatedAtEpochMs > 0L) card.updatedAtEpochMs else System.currentTimeMillis()
-        val rowId = dao.upsert(GarmentEntity.fromDomain(card.copy(updatedAtEpochMs = timestamp)))
-        val resolvedId = if (rowId > 0L) rowId else card.id
+        val resolvedId =
+            dao.saveWithFreeLimit(
+                entity = GarmentEntity.fromDomain(card.copy(updatedAtEpochMs = timestamp)),
+                isFreeTier = tier == AppTier.FREE,
+                freeLimit = FREE_LIMIT,
+            )
+        if (resolvedId < 0L) return SaveGarmentResult.FreeLimitReached
         onChanged()
         return SaveGarmentResult.Saved(resolvedId)
     }
@@ -39,13 +44,16 @@ class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () 
     }
 
     suspend fun toggleSeasonalStep(card: GarmentCard, itemId: String) {
-        val next =
-            if (itemId in card.seasonalCheckedIds) {
-                card.seasonalCheckedIds - itemId
-            } else {
-                card.seasonalCheckedIds + itemId
-            }
-        dao.updateSeasonalChecklist(card.id, next.sorted().joinToString(","))
+        checklistMutex.withLock {
+            val latest = dao.getByIdSync(card.id)?.toDomain() ?: card
+            val next =
+                if (itemId in latest.seasonalCheckedIds) {
+                    latest.seasonalCheckedIds - itemId
+                } else {
+                    latest.seasonalCheckedIds + itemId
+                }
+            dao.updateSeasonalChecklist(card.id, JSONArray(next.sorted()).toString())
+        }
         onChanged()
     }
 
@@ -55,14 +63,14 @@ class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () 
     }
 
     suspend fun seedStarterPile() {
-        if (dao.countSync() > 0) return
         val now = System.currentTimeMillis()
         val entities =
             DemoCareBenchCatalog.starterWardrobeCards.mapIndexed { index, card ->
                 GarmentEntity.fromDomain(card.copy(updatedAtEpochMs = now - index))
             }
-        dao.upsertAll(entities)
-        onChanged()
+        if (dao.seedStarterIfEmpty(entities)) {
+            onChanged()
+        }
     }
 
     suspend fun exportJson(): String {
@@ -70,24 +78,19 @@ class WardrobeRepository(private val dao: GarmentDao, private val onChanged: () 
         return withContext(Dispatchers.Default) { WardrobeExportFormatter.toJson(cards) }
     }
 
-    suspend fun importJson(raw: String, tier: AppTier): Int {
+    suspend fun importJson(raw: String, tier: AppTier): Int = importJsonDetailed(raw, tier).second
+
+    suspend fun importJsonDetailed(raw: String, tier: AppTier): Pair<Int, Int> {
         val parsed = withContext(Dispatchers.Default) { WardrobeExportFormatter.fromJson(raw) }
-        val toInsert =
-            if (tier == AppTier.FREE) {
-                val remaining = (FREE_LIMIT - dao.countSync()).coerceAtLeast(0)
-                parsed.take(remaining)
-            } else {
-                parsed
-            }
-        if (toInsert.isEmpty()) return 0
+        if (parsed.isEmpty()) return 0 to 0
         val now = System.currentTimeMillis()
         val entities =
-            toInsert.mapIndexed { index, card ->
+            parsed.mapIndexed { index, card ->
                 GarmentEntity.fromDomain(card.copy(id = 0L, updatedAtEpochMs = now + index))
             }
-        dao.upsertAll(entities)
-        onChanged()
-        return entities.size
+        val imported = dao.importWithinLimit(entities, isFreeTier = tier == AppTier.FREE, freeLimit = FREE_LIMIT)
+        if (imported > 0) onChanged()
+        return parsed.size to imported
     }
 
     suspend fun exportMarkdown(): String {

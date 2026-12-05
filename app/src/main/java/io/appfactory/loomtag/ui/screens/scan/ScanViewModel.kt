@@ -177,30 +177,32 @@ class ScanViewModel(
     }
 
     private fun restoreDemoPreviewBitmap(preset: DemoCareBenchPreset) {
-        viewModelScope.launch {
-            val clahe = localState.value.claheEnabled
-            val (before, after, bitmap) =
-                withContext(Dispatchers.Default) {
-                    val frame = SyntheticTagRasterizer.render(preset.symbolIds)
-                    val (fusion, enhanced) =
-                        VisionFusion.analyze(
-                            frame = frame,
-                            ocrText = preset.simulatedOcrText,
-                            includeFibersAndWarnings = false,
-                            applyClahe = clahe,
-                        )
-                    Triple(fusion.contrastBefore, fusion.contrastAfter, ImageBitmapUtils.lumaToBitmap(enhanced))
+        activeAnalysisJob?.cancel()
+        activeAnalysisJob =
+            viewModelScope.launch {
+                val clahe = localState.value.claheEnabled
+                val (before, after, bitmap) =
+                    withContext(Dispatchers.Default) {
+                        val frame = SyntheticTagRasterizer.render(preset.symbolIds)
+                        val (fusion, enhanced) =
+                            VisionFusion.analyze(
+                                frame = frame,
+                                ocrText = preset.simulatedOcrText,
+                                includeFibersAndWarnings = false,
+                                applyClahe = clahe,
+                            )
+                        Triple(fusion.contrastBefore, fusion.contrastAfter, ImageBitmapUtils.lumaToBitmap(enhanced))
+                    }
+                localState.update {
+                    it.copy(
+                        contrastBefore = before,
+                        contrastAfter = after,
+                        ocrEngineName = "Care Label Bench",
+                        ocrEngineNameRes = R.string.scan_engine_care_bench,
+                        previewBitmap = bitmap,
+                    )
                 }
-            localState.update {
-                it.copy(
-                    contrastBefore = before,
-                    contrastAfter = after,
-                    ocrEngineName = "Care Label Bench",
-                    ocrEngineNameRes = R.string.scan_engine_care_bench,
-                    previewBitmap = bitmap,
-                )
             }
-        }
     }
 
     private fun selectDemoPreset(preset: DemoCareBenchPreset) {
@@ -538,12 +540,16 @@ private fun restoreScanState(savedStateHandle: SavedStateHandle, container: AppC
         val decoded = CareTextDecoder.decode(restoredOcr)
         val fibers = if (tier == AppTier.PRO) FiberBlendParser.parse(restoredOcr) else emptyList()
         val warnings = if (tier == AppTier.PRO) decoded.warnings else emptyList()
+        val engineName = if (isStaticPreview) "Care Text Decoder" else "Tactile Vision Bench"
+        val engineRes = if (isStaticPreview) R.string.scan_engine_text_decoder else R.string.scan_engine_vision_bench
         ScanUiState(
             useDemoBench = useDemo,
             isStaticPreview = isStaticPreview,
             activePresetId = presetId,
             currentTag = CareTag(symbols = restoredSymbols, fibers = fibers, warnings = warnings),
-            sources = restoredSymbols.keys.associateWith { SlotSource.MANUAL },
+            sources = restoredSymbols.keys.associateWith { if (isStaticPreview) SlotSource.TEXT else SlotSource.MANUAL },
+            ocrEngineName = engineName,
+            ocrEngineNameRes = engineRes,
             ocrText = restoredOcr,
         )
     }

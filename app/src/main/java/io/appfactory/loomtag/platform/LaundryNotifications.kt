@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.sqlite.SQLiteException
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -19,6 +20,7 @@ import io.appfactory.loomtag.R
 import io.appfactory.loomtag.domain.stain.FabricType
 import io.appfactory.loomtag.domain.stain.StainTriageEngine
 import io.appfactory.loomtag.domain.stain.StainType
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -153,7 +155,11 @@ class LaundryNotificationActionReceiver : BroadcastReceiver() {
                 action == LaundryTimerNotificationHelper.ACTION_DONE
         if (!isSupported) return
         val pendingResult = goAsync()
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        val handler =
+            CoroutineExceptionHandler { _, throwable ->
+                Log.w(TAG, "Notification receiver failure", throwable)
+            }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO + handler).launch {
             try {
                 actionMutex.withLock {
                     handleActionSafe(context.applicationContext ?: context, action)
@@ -169,8 +175,12 @@ class LaundryNotificationActionReceiver : BroadcastReceiver() {
             handleAction(context, action)
         } catch (e: IOException) {
             Log.w(TAG, "Notification action I/O error", e)
+        } catch (e: SQLiteException) {
+            Log.w(TAG, "Notification action DB error", e)
         } catch (e: IllegalStateException) {
             Log.w(TAG, "Notification action state error", e)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Notification action runtime error", e)
         }
     }
 

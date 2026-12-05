@@ -752,4 +752,4 @@ private fun ImportBackupDialog(onDismiss: () -> Unit, onImport: (String) -> Unit
     )
 }
 
-private const val MAX_IMPORT_DIALOG_CHARS = 40_000
+private const val MAX_IMPORT_DIALOG_CHARS = 1_000_000

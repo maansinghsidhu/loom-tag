@@ -1,6 +1,7 @@
 package io.appfactory.loomtag.platform
 
 import android.content.Context
+import android.database.sqlite.SQLiteException
 import android.os.Build
 import android.util.Log
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -101,6 +102,21 @@ class PlatformCloudSyncRepository(
     } catch (e: FirebaseException) {
         Log.w(TAG, "Cloud sync failed", e)
         val msg = FirebaseErrorMapper.firestoreMessage(e, "Cloud sync failed. Local data is safe.")
+        _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
+        CloudSyncResult.Failure(msg)
+    } catch (e: SQLiteException) {
+        Log.w(TAG, "Local database read failed during sync", e)
+        val msg = "Could not read local wardrobe for sync. Local data is safe."
+        _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
+        CloudSyncResult.Failure(msg)
+    } catch (e: IOException) {
+        Log.w(TAG, "Preferences I/O failed during sync", e)
+        val msg = "Could not update sync status. Local data is safe."
+        _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
+        CloudSyncResult.Failure(msg)
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "Unexpected cloud sync error", e)
+        val msg = "Cloud sync could not complete. Local data is safe."
         _syncStatus.value = _syncStatus.value.copy(isSyncing = false, isError = true, lastSummary = msg)
         CloudSyncResult.Failure(msg)
     }

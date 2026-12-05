@@ -11,27 +11,32 @@ import androidx.exifinterface.media.ExifInterface
 import io.appfactory.loomtag.domain.vision.LumaImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
 import kotlin.math.max
 
 object ImageBitmapUtils {
     private const val TAG = "ImageBitmapUtils"
     private const val MAX_DECODE_EDGE = 1600
+    private const val MAX_URI_BYTES = 24 * 1024 * 1024L
 
     suspend fun decodeUprightBitmapFromUri(context: Context, uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
+        val tempFile = File.createTempFile("loom_uri_", ".img", context.cacheDir)
+        var raw: Bitmap? = null
         try {
-            val sampleSize = computeSampleSize(context, uri)
+            val copied =
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    copyStreamBounded(input, tempFile, MAX_URI_BYTES)
+                } ?: false
+            if (!copied) return@withContext null
+
+            val sampleSize = computeSampleSize(tempFile)
             val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-            val raw =
-                context.contentResolver.openInputStream(uri)?.use { stream ->
-                    BitmapFactory.decodeStream(stream, null, options)
-                }
-            if (raw == null) {
-                null
-            } else {
-                val orientation = readExifOrientation(context, uri)
-                applyExifOrientation(raw, orientation)
-            }
+            raw = BitmapFactory.decodeFile(tempFile.absolutePath, options) ?: return@withContext null
+            val orientation = readExifOrientation(tempFile)
+            val upright = applyExifOrientation(raw, orientation)
+            if (upright !== raw) raw = null
+            upright
         } catch (e: IOException) {
             Log.w(TAG, "Failed to decode bitmap from URI", e)
             null
@@ -41,7 +46,31 @@ object ImageBitmapUtils {
         } catch (e: IllegalArgumentException) {
             Log.w(TAG, "Invalid URI for bitmap decode", e)
             null
+        } catch (e: OutOfMemoryError) {
+            Log.w(TAG, "Out of memory decoding URI", e)
+            null
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Unexpected error decoding URI", e)
+            null
+        } finally {
+            if (raw != null && !raw.isRecycled) raw.recycle()
+            runCatching { tempFile.delete() }
         }
+    }
+
+    private fun copyStreamBounded(input: java.io.InputStream, dest: File, maxBytes: Long): Boolean {
+        var total = 0L
+        val buf = ByteArray(8_192)
+        dest.outputStream().use { out ->
+            while (true) {
+                val read = input.read(buf)
+                if (read < 0) break
+                total += read
+                if (total > maxBytes) return false
+                out.write(buf, 0, read)
+            }
+        }
+        return total > 0L
     }
 
     fun imageProxyToBitmap(image: ImageProxy): Bitmap? = try {
@@ -92,11 +121,9 @@ object ImageBitmapUtils {
         return Bitmap.createBitmap(argb, luma.width, luma.height, Bitmap.Config.ARGB_8888)
     }
 
-    private fun computeSampleSize(context: Context, uri: Uri): Int {
+    private fun computeSampleSize(file: File): Int {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri)?.use { stream ->
-            BitmapFactory.decodeStream(stream, null, bounds)
-        }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
         val longest = max(bounds.outWidth, bounds.outHeight)
         var sample = 1
         while (longest / sample > MAX_DECODE_EDGE) {
@@ -105,15 +132,16 @@ object ImageBitmapUtils {
         return sample
     }
 
-    private fun readExifOrientation(context: Context, uri: Uri): Int = try {
-        context.contentResolver.openInputStream(uri)?.use { stream ->
-            ExifInterface(stream).getAttributeInt(
-                ExifInterface.TAG_ORIENTATION,
-                ExifInterface.ORIENTATION_NORMAL,
-            )
-        } ?: ExifInterface.ORIENTATION_NORMAL
+    private fun readExifOrientation(file: File): Int = try {
+        ExifInterface(file.absolutePath).getAttributeInt(
+            ExifInterface.TAG_ORIENTATION,
+            ExifInterface.ORIENTATION_NORMAL,
+        )
     } catch (e: IOException) {
         Log.w(TAG, "Unable to read EXIF orientation", e)
+        ExifInterface.ORIENTATION_NORMAL
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "Malformed EXIF metadata", e)
         ExifInterface.ORIENTATION_NORMAL
     }
 

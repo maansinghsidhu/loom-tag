@@ -13,6 +13,7 @@ import io.appfactory.loomtag.platform.InAppReviewHelper
 import io.appfactory.loomtag.platform.LocalPreviewEntitlementRepository
 import io.appfactory.loomtag.platform.LoomTagWidgetUpdater
 import io.appfactory.loomtag.platform.TagOcrEngine
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,7 +22,8 @@ import java.lang.ref.WeakReference
 
 class AppContainer(context: Context) {
     private val appContext: Context = context.applicationContext ?: context
-    private val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val backgroundErrorHandler = CoroutineExceptionHandler { _, _ -> }
+    private val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO + backgroundErrorHandler)
 
     val database: LoomTagDatabase = LoomTagDatabase.getInstance(appContext)
     val preferencesRepository: LoomTagPreferencesRepository = LoomTagPreferencesRepository(appContext)

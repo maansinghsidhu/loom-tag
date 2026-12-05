@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -155,19 +155,19 @@ private fun WovenTagCanvas(modifier: Modifier = Modifier) {
  */
 @Composable
 fun LoomTagTextPreviewCard(ocrText: String, modifier: Modifier = Modifier) {
-    val stitchColor = LoomTagTheme.semantic.stitchThread
     val fallbackText = stringResource(R.string.text_preview_fallback)
     val excerpt = ocrText.trim().replace(Regex("\\s+"), " ").ifBlank { fallbackText }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxWidth().heightIn(min = 136.dp),
     ) {
         Box(
             modifier =
             Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .heightIn(min = 136.dp)
                 .padding(12.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
@@ -175,7 +175,7 @@ fun LoomTagTextPreviewCard(ocrText: String, modifier: Modifier = Modifier) {
                 Text(
                     text = stringResource(R.string.text_preview_header),
                     style = MaterialTheme.typography.labelSmall,
-                    color = stitchColor,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text = excerpt,

@@ -24,6 +24,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -110,11 +114,24 @@ import kotlinx.coroutines.delay
 fun ScanScreen(viewModel: ScanViewModel, onOpenPlans: () -> Unit, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var hasCameraPerm by rememberSaveable {
+    var hasCameraPerm by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
                 PackageManager.PERMISSION_GRANTED,
         )
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, context) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    hasCameraPerm =
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                        PackageManager.PERMISSION_GRANTED
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     var showPasteDialog by rememberSaveable { mutableStateOf(false) }
     var showSaveDialog by rememberSaveable { mutableStateOf(false) }
@@ -354,7 +371,7 @@ private fun ScannerPreviewBox(
         modifier =
         Modifier
             .fillMaxWidth()
-            .height(136.dp)
+            .heightIn(min = 136.dp)
             .clip(RoundedCornerShape(14.dp)),
         contentAlignment = Alignment.Center,
     ) {
@@ -368,7 +385,8 @@ private fun ScannerPreviewBox(
                     onCameraUnavailable = onCameraUnavailable,
                     modifier =
                     Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
+                        .height(136.dp)
                         .semantics { contentDescription = viewfinderDesc },
                 )
             }
@@ -377,7 +395,7 @@ private fun ScannerPreviewBox(
                     bitmap = state.previewBitmap.asImageBitmap(),
                     contentDescription = stringResource(R.string.scan_cd_label_preview),
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxWidth().height(136.dp),
                 )
             else -> LoomTagTextPreviewCard(ocrText = state.ocrText)
         }
@@ -656,7 +674,7 @@ private fun FiberAndWarningsSection(state: ScanUiState, onOpenPlans: () -> Unit)
 
 @Composable
 private fun PasteCareTextDialog(initialText: String, onDismiss: () -> Unit, onDecode: (String) -> Unit) {
-    var text by rememberSaveable(initialText) { mutableStateOf(initialText.take(8_000)) }
+    var text by rememberSaveable { mutableStateOf(initialText.take(8_000)) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.scan_paste_dialog_title)) },

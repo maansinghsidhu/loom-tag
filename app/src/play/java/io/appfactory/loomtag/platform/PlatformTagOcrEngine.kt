@@ -24,14 +24,21 @@ class PlatformTagOcrEngine : TagOcrEngine {
             return@withContext TagOcrResult(text = "", engineName = ENGINE_NAME)
         }
         mutex.withLock {
-            if (isClosed.get()) {
-                releaseRecognizer()
+            if (isClosed.get() || bitmap.isRecycled) {
+                if (isClosed.get()) releaseRecognizer()
                 return@withLock TagOcrResult(text = "", engineName = ENGINE_NAME)
             }
+            val safeBitmap =
+                if (bitmap.config == Bitmap.Config.HARDWARE) {
+                    runCatching { bitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+                        ?: return@withLock TagOcrResult(text = "", engineName = ENGINE_NAME)
+                } else {
+                    bitmap
+                }
             val text =
                 try {
                     val client = getOrCreateRecognizer()
-                    val image = InputImage.fromBitmap(bitmap, 0)
+                    val image = InputImage.fromBitmap(safeBitmap, 0)
                     client.process(image).await().text.trim()
                 } catch (e: MlKitException) {
                     Log.w(TAG, "ML Kit text recognition failed", e)
@@ -48,6 +55,10 @@ class PlatformTagOcrEngine : TagOcrEngine {
                 } catch (e: RuntimeException) {
                     Log.w(TAG, "ML Kit runtime failure", e)
                     ""
+                } finally {
+                    if (safeBitmap !== bitmap && !safeBitmap.isRecycled) {
+                        safeBitmap.recycle()
+                    }
                 }
             if (isClosed.get()) releaseRecognizer()
             TagOcrResult(text = text, engineName = ENGINE_NAME)

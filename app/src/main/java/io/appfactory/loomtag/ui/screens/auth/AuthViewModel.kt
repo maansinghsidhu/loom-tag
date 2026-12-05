@@ -111,6 +111,34 @@ class AuthViewModel(
         }
     }
 
+    fun saveOfflineProfile() {
+        val current = localState.value
+        localState.update {
+            it.copy(isSubmitting = true, errorMessage = null, errorText = null, infoMessage = null, infoText = null)
+        }
+        viewModelScope.launch {
+            val result =
+                container.accountAuthRepository.createAccountWithEmail(
+                    displayName = current.displayName,
+                    email = "",
+                    password = "",
+                )
+            result.fold(
+                onSuccess = {
+                    localState.update { it.copy(isSubmitting = false, authCompleted = true) }
+                },
+                onFailure = { err ->
+                    localState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            errorMessage = err.message ?: "Could not save local profile.",
+                        )
+                    }
+                },
+            )
+        }
+    }
+
     fun submitEmailAuth() {
         val current = localState.value
         val cleanEmail = current.email.trim()

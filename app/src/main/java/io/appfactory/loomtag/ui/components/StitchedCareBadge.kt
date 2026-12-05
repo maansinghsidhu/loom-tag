@@ -140,7 +140,13 @@ private fun badgeA11yDescription(categoryLabel: String, symbol: CareSymbol?): St
     stringResource(R.string.badge_a11y_unassigned, categoryLabel)
 }
 
-private data class BadgePalette(val background: Color, val accent: Color, val titleText: Color, val bodyText: Color)
+private data class BadgePalette(
+    val background: Color,
+    val accent: Color,
+    val categoryText: Color,
+    val titleText: Color,
+    val bodyText: Color,
+)
 
 @Composable
 private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source: SlotSource?, palette: BadgePalette) {
@@ -155,7 +161,7 @@ private fun BadgeTileContent(category: CareCategory, symbol: CareSymbol?, source
             Text(
                 text = stringResource(category.labelRes).uppercase(),
                 style = MaterialTheme.typography.labelSmall,
-                color = palette.accent,
+                color = palette.categoryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -219,6 +225,7 @@ private fun resolveBadgePalette(
         BadgePalette(
             background = semantic.ironRedContainer.copy(alpha = 0.78f),
             accent = semantic.ironRed,
+            categoryText = semantic.onIronRedContainer,
             titleText = semantic.onIronRedContainer,
             bodyText = semantic.onIronRedContainer.copy(alpha = 0.84f),
         )
@@ -226,6 +233,7 @@ private fun resolveBadgePalette(
         BadgePalette(
             background = semantic.safeMintContainer.copy(alpha = 0.78f),
             accent = semantic.safeMint,
+            categoryText = semantic.onSafeMintContainer,
             titleText = semantic.onSafeMintContainer,
             bodyText = semantic.onSafeMintContainer.copy(alpha = 0.84f),
         )
@@ -233,6 +241,7 @@ private fun resolveBadgePalette(
         BadgePalette(
             background = MaterialTheme.colorScheme.surfaceContainer,
             accent = semantic.cobalt,
+            categoryText = semantic.cobalt,
             titleText = MaterialTheme.colorScheme.onSurface,
             bodyText = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -240,6 +249,7 @@ private fun resolveBadgePalette(
         BadgePalette(
             background = MaterialTheme.colorScheme.surfaceContainerLowest,
             accent = MaterialTheme.colorScheme.onSurfaceVariant,
+            categoryText = MaterialTheme.colorScheme.onSurfaceVariant,
             titleText = MaterialTheme.colorScheme.onSurface,
             bodyText = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -327,7 +327,7 @@ fun SettingsImportBackupDialog(onDismiss: () -> Unit, onImport: (String) -> Unit
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = raw,
-                    onValueChange = { raw = it.take(40_000) },
+                    onValueChange = { raw = it.take(1_000_000) },
                     label = { Text(stringResource(R.string.settings_import_field_label)) },
                     minLines = 4,
                     maxLines = 10,

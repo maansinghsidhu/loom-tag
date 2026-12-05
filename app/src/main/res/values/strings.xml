@@ -399,7 +399,7 @@
     <string name="auth_top_title">Account</string>
     <string name="auth_btn_skip">Skip</string>
     <string name="auth_google_card_title">1-Tap Cloud Sync</string>
-    <string name="auth_google_desc_live">Sign in with Google for encrypted cloud wardrobe backup.</string>
+    <string name="auth_google_desc_live">Sign in with Google for cloud wardrobe backup (protected in transit via TLS and at rest by Google Cloud Firestore).</string>
     <string name="auth_google_desc_preview">Cloud services are in local preview mode on this build — test sign-in anytime.</string>
     <string name="auth_btn_continue_google">Continue with Google</string>
     <string name="auth_tab_sign_in">Sign In</string>
@@ -490,9 +490,9 @@
     <string name="legal_privacy_foss_p3">3. Zero Ads &amp; Trackers: LoomTag contains zero analytics SDKs, zero ad networks, and zero third-party tracking.</string>
     <string name="legal_privacy_foss_p4">4. User Data Control: Export or import your wardrobe as JSON anytime, or clear temporary cache from Settings.</string>
     <string name="legal_privacy_play_p1">1. Offline-First Design: Care-symbol scanning, OCR, stain chemistry triage, and wardrobe storage run locally on your device without requiring an account.</string>
-    <string name="legal_privacy_play_p2">2. Optional Cloud Sync: If you opt in to Google Sign-In or Email &amp; Password, your wardrobe snapshot and display preferences are stored privately under your user ID in LoomTag\'s isolated database (loom-tag).</string>
+    <string name="legal_privacy_play_p2">2. Optional Cloud Sync &amp; Firebase Scope: If you opt in to Google Sign-In or Email &amp; Password, your wardrobe snapshot and display preferences (protected in transit via TLS and encrypted at rest by Google Cloud Firestore) are stored privately under your user ID in LoomTag\'s isolated database (loom-tag). The Play build uses Firebase Authentication and Cloud Firestore only (no Firebase Crashlytics, Analytics, or Remote Config).</string>
     <string name="legal_privacy_play_p3">3. Personal Gemini Key: If you enter a personal Gemini API key, it remains encrypted/excluded from backups on your device and is never uploaded to LoomTag cloud storage.</string>
-    <string name="legal_privacy_play_p4">4. Account &amp; Data Deletion: You can permanently delete your cloud backups and authentication account anytime via Settings -&gt; Delete Account.</string>
+    <string name="legal_privacy_play_p4">4. Account Deletion &amp; Online Policy: Permanently delete your cloud backups and account anytime via Settings -&gt; Delete Account or https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#loom-tag. Full policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#loom-tag</string>
     <string name="legal_terms_p1">1. Garment Care Guidance: LoomTag decodes ISO 3758 / ASTM D5489 care symbols and provides chemistry-based stain triage for informational guidance. Always verify worn tags and spot-test delicate, dyed, or vintage fabrics in an inconspicuous seam before full treatment.</string>
     <string name="legal_terms_p2">2. No Warranty: LoomTag is licensed under Apache License 2.0 and provided as-is without liability for garment wear, dye transfer, or shrinkage.</string>
     <string name="legal_terms_p3">3. Subscriptions &amp; Open Source: Core scanning, stain triage, and up to 15 wardrobe cards are free. Optional Pro upgrades on Google Play unlock unlimited cards and advanced planners.</string>

@@ -147,7 +147,7 @@ private fun AuthScreenBody(
                     FossOfflineProfileCard(
                         displayName = state.displayName,
                         onDisplayNameChange = viewModel::updateDisplayName,
-                        onSaveLocal = viewModel::submitEmailAuth,
+                        onSaveLocal = viewModel::saveOfflineProfile,
                         onContinueOffline = onBack,
                     )
                 }

@@ -27,11 +27,14 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.appfactory.loomtag.platform.ImageBitmapUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -218,11 +221,17 @@ private fun processCameraFrame(imageProxy: ImageProxy, config: CameraAnalyzerCon
             imageProxy.close()
         } ?: return
 
-    if (config.isProcessing.compareAndSet(false, true)) {
+    if (!config.isDisposed.get() && config.isProcessing.compareAndSet(false, true)) {
         config.lastProcessedMs.set(now)
         config.scope.launch {
             try {
-                config.onFrameBitmap(bitmap)
+                if (!config.isDisposed.get()) {
+                    withContext(NonCancellable) {
+                        config.onFrameBitmap(bitmap)
+                    }
+                }
+            } catch (_: CancellationException) {
+                // Frame cancelled during teardown
             } catch (_: RuntimeException) {
                 // Skip frame rather than stopping analyzer
             } finally {
