@@ -166,7 +166,7 @@ class AuthViewModelValidationTest {
                 name = "Wool Coat",
                 brandOrNote = "",
                 categoryLabel = "Outerwear",
-                cycleTag = WashCycleTag.WOOL,
+                cycleTag = WashCycleTag.EVERYDAY_40,
                 tag = CareTag(),
                 seasonalCheckedIds = setOf("air_out,cedar", "moth_check"),
                 updatedAtEpochMs = 1_000L,
